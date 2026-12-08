@@ -475,6 +475,68 @@ renkaPlayableCanvas.height = 48;
     });
 })();
 
+const merivellePlayableCanvas = document.createElement("canvas");
+merivellePlayableCanvas.width = 32;
+merivellePlayableCanvas.height = 48;
+(function() {
+    const mCtx = merivellePlayableCanvas.getContext("2d");
+    const p = {
+        '.': null,
+        'k': '#000000',
+        'm': '#1c1c28',
+        'h': '#7b1fa2',
+        's': '#ffe0bd',
+        'd': '#5e35b1',
+        'g': '#43a047',
+        'b': '#6d4c41'
+    };
+
+    const sprite = [
+        "...............kk...............",
+        "..............kmmk..............",
+        ".............kmmmmk.............",
+        "............kmmmmmmk............",
+        "...........kmmmmmmmmk...........",
+        "..........kmmmmmmmmmmk..........",
+        ".........kmmmmmmmmmmmmk.........",
+        ".........kkkkkkkkkkkkkk.........",
+        "..........khhhhhhhhhhk..........",
+        "..........khhhhhhhhhhk..........",
+        "..........khhhhhhhhhhk..........",
+        "..........khhhhhhhhhhk..........",
+        "..........khhhhhhhhhhk.....kk...",
+        "..........khhhhhhhhhhk....kggk..",
+        "..........khhhhhhhhhhk...kggbgk.",
+        "..........khhhhhhhhhhk...kgbgk..",
+        "..........khhhhhhhhhhk..kggbgk..",
+        "..........khhhkhhhkhhk..kgbgk...",
+        "..........khhhkhhhkhhk.kggbgk...",
+        "..........khhhkhhhkhhk.kgbgk....",
+        "..........khhhkhhhkhhhkkggbk.....",
+        "...........khkkhhkkhkkkgbgk.....",
+        "..........kkkddkkddkkkkbgk......",
+        ".........kkdkddddddkdkbkk.......",
+        ".........kskkddddddkkskk........",
+        ".........kkk.kddddk.kbk.........",
+        ".............kddddk..k..........",
+        "............kddddddk............",
+        "...........kddddddddk...........",
+        "..........kkkkkkkkkkkk..........",
+        "............kmmk.kmmk...........",
+        "............kkkk.kkkk...........",
+        ".........bhbhbhbhbhbhbhb........"
+    ];
+
+    const offsetY = 5;
+    sprite.forEach((row, y) => {
+        [...row].forEach((ch, x) => {
+            if (p[ch]) {
+                mCtx.fillStyle = p[ch];
+                mCtx.fillRect(x, y + offsetY, 1, 1);
+            }
+        });
+    });
+})();
 
 const imgForest = new Image();
 imgForest.src = "https://i.ibb.co/1G4znHFp/image.png";
@@ -1287,7 +1349,7 @@ merivelleBtn.onclick=()=>{
 
     selectCharacter(
         "Merivelle",
-        imgMerivelle,
+        merivellePlayableCanvas,
         merivelleBtn
     );
 };
@@ -3337,7 +3399,7 @@ if(uhmActive){
             kaleyaBtn.style.display="none";
             alvemariaBtn.style.display="none";
             playableName="Merivelle";
-            playableImg=imgMerivelle;
+            playableImg=merivellePlayableCanvas;
             applyCharacterStats();
     
             document
@@ -3448,7 +3510,7 @@ if(uhmActive){
             kaleyaBtn.style.display="none";
             alvemariaBtn.style.display="none";
             playableName="Merivelle";
-            playableImg=imgMerivelle;
+            playableImg=merivellePlayableCanvas;
             applyCharacterStats();
     
             document
@@ -29134,8 +29196,8 @@ if(stage === 2 && boss && boss.currentPattern === 2) {
     ctx.restore();
 } else {
 
-if (playableImg === renkaPlayableCanvas) {
-    ctx.drawImage(playableImg, player.x - 8, player.y - 16, 16, 32);
+if (playableImg === renkaPlayableCanvas || playableImg === merivellePlayableCanvas) {
+    ctx.drawImage(playableImg, player.x - 12, player.y - 24, 24, 48);
 } else {
     ctx.drawImage(playableImg, player.x - 16, player.y - 16, 32, 32);
 }
