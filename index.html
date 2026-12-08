@@ -406,8 +406,8 @@ let chapter8Unlocked = localStorage.getItem("ua_stage_52") === "1";
 document.getElementById("chapter8Btn").disabled = !chapter8Unlocked;
 
 const renkaPlayableCanvas = document.createElement("canvas");
-renkaPlayableCanvas.width = 16;
-renkaPlayableCanvas.height = 38;
+renkaPlayableCanvas.width = 32;
+renkaPlayableCanvas.height = 48;
 (function() {
     const rCtx = renkaPlayableCanvas.getContext("2d");
     const p = {
@@ -425,44 +425,54 @@ renkaPlayableCanvas.height = 38;
     };
 
     const sprite = [
-        "..rr............",
-        ".rrrr...kkkk....",
-        "rrrrdrkkhhhhkk..",
-        "rrrddrkhhhhhhhk.",
-        "rrdrkhhgghhhhhk.",
-        ".rrdrkhhgggghhhh",
-        "..rrkhhhhhhhhhhh",
-        ".rrkhhhhhhhhhhhh",
-        ".rkhhhhhhhhhhhhh",
-        "..khhhhhhhhhhhhh",
-        "..khhhhhhhhhhhhh",
-        "..khhhhhhhhhhhhh",
-        "..khhhhhhhhhhhhh",
-        "..khhhhhhhhhhhhh",
-        "..khhhhhhhhhhhhh",
-        "..khhhhhhhhhhhhh",
-        "..khhhhhhhhhhhhh",
-        "..khhhkhhhhhhhkh",
-        "..khhhkhhhhhhhkh",
-        "..khhhkhhhhhhhkh",
-        "..khhhkeehhhheek",
-        "..khhhkeeeeeeeee",
-        "...kh.kwwwwwwwwk",
-        "......kwwwwwwwwk",
-        "......kwaaaaaawk",
-        "......ksppppppsk",
-        "......kkppppppkk",
-        ".......kppppppk.",
-        ".......kppkkppk.",
-        ".......kppkkppk.",
-        ".......kppkkppk.",
-        ".......kppkkppk.",
-        ".......kppkkppk.",
-        ".......kppkkppk.",
-        ".......kppkkppk.",
-        ".......kkkkkkkk.",
-        ".......khhkkhhk.",
-        ".......kkkkkkkk."
+        "................................",
+        "................................",
+        "...........rr...................",
+        "..........rrrr...kkkk...........",
+        ".........rrrrdrkkhhhhkk.........",
+        "........rrrrddrkhhhhhhhk........",
+        "........rrrddrkhhgghhhhhk.......",
+        ".........rrdrkhhgggghhhhhk......",
+        "..........rrkhhhhhhhhhhhhk......",
+        ".........rrkhhhhhhhhhhhhhhk.....",
+        ".........rkhhhhhhhhhhhhhhhk.....",
+        "..........khhhhhhhhhhhhhhhk.....",
+        "..........khhhhhhhhhhhhhhhk.....",
+        "..........khhhhhhhhhhhhhhhk.....",
+        "..........khhhhhhhhhhhhhhhk.....",
+        "..........khhhhhhhhhhhhhhhk.....",
+        "..........khhhhhhhhhhhhhhhk.....",
+        "..........khhhhhhhhhhhhhhhk.....",
+        "..........khhhhhhhhhhhhhhhk.....",
+        "..........khhhkhhhhhhhkhhhk.....",
+        "..........khhhkhhhhhhhkhhhk.....",
+        "..........khhhkhhhhhhhkhhhk.....",
+        "..........khhhkeehhhheekhhk.....",
+        "..........khhhkeeeeeeeeekhk.....",
+        "...........kh.kwwwwwwwwk.k......",
+        "..............kwwwwwwwwk........",
+        "..............kwaaaaaawk........",
+        "..............ksppppppsk........",
+        "..............kkppppppkk........",
+        "...............kppppppk.........",
+        "...............kppkkppk.........",
+        "...............kppkkppk.........",
+        "...............kppkkppk.........",
+        "...............kppkkppk.........",
+        "...............kppkkppk.........",
+        "...............kppkkppk.........",
+        "...............kppkkppk.........",
+        "...............kkkkkkkk.........",
+        "...............khhkkhhk.........",
+        "...............kkkkkkkk.........",
+        "................................",
+        "................................",
+        "................................",
+        "................................",
+        "................................",
+        "................................",
+        "................................",
+        "................................"
     ];
 
     sprite.forEach((row, y) => {
@@ -474,6 +484,7 @@ renkaPlayableCanvas.height = 38;
         });
     });
 })();
+
 
 const imgForest = new Image();
 imgForest.src = "https://i.ibb.co/1G4znHFp/image.png";
