@@ -29195,12 +29195,7 @@ if(stage === 2 && boss && boss.currentPattern === 2) {
     ctx.drawImage(playableImg, -16, -16, 32, 32);
     ctx.restore();
 } else {
-
-if (playableImg === renkaPlayableCanvas || playableImg === merivellePlayableCanvas) {
-    ctx.drawImage(playableImg, player.x - 12, player.y - 24, 24, 48);
-} else {
     ctx.drawImage(playableImg, player.x - 16, player.y - 16, 32, 32);
-}
 }
 
 ctx.restore();
