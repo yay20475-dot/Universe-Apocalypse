@@ -405,6 +405,76 @@ document.getElementById("chapter7Btn").disabled = !chapter7Unlocked;
 let chapter8Unlocked = localStorage.getItem("ua_stage_52") === "1";
 document.getElementById("chapter8Btn").disabled = !chapter8Unlocked;
 
+const renkaPlayableCanvas = document.createElement("canvas");
+renkaPlayableCanvas.width = 16;
+renkaPlayableCanvas.height = 38;
+(function() {
+    const rCtx = renkaPlayableCanvas.getContext("2d");
+    const p = {
+        '.': null,
+        'k': '#000000',
+        'h': '#1c1c28',
+        'g': '#3b3b52',
+        'e': '#101018',
+        'r': '#ef3b2d',
+        'd': '#a81c14',
+        's': '#ffe0bd',
+        'w': '#ffffff',
+        'a': '#d0d7de',
+        'p': '#8e24aa'
+    };
+
+    const sprite = [
+        "..rr............",
+        ".rrrr...kkkk....",
+        "rrrrdrkkhhhhkk..",
+        "rrrddrkhhhhhhhk.",
+        "rrdrkhhgghhhhhk.",
+        ".rrdrkhhgggghhhh",
+        "..rrkhhhhhhhhhhh",
+        ".rrkhhhhhhhhhhhh",
+        ".rkhhhhhhhhhhhhh",
+        "..khhhhhhhhhhhhh",
+        "..khhhhhhhhhhhhh",
+        "..khhhhhhhhhhhhh",
+        "..khhhhhhhhhhhhh",
+        "..khhhhhhhhhhhhh",
+        "..khhhhhhhhhhhhh",
+        "..khhhhhhhhhhhhh",
+        "..khhhhhhhhhhhhh",
+        "..khhhkhhhhhhhkh",
+        "..khhhkhhhhhhhkh",
+        "..khhhkhhhhhhhkh",
+        "..khhhkeehhhheek",
+        "..khhhkeeeeeeeee",
+        "...kh.kwwwwwwwwk",
+        "......kwwwwwwwwk",
+        "......kwaaaaaawk",
+        "......ksppppppsk",
+        "......kkppppppkk",
+        ".......kppppppk.",
+        ".......kppkkppk.",
+        ".......kppkkppk.",
+        ".......kppkkppk.",
+        ".......kppkkppk.",
+        ".......kppkkppk.",
+        ".......kppkkppk.",
+        ".......kppkkppk.",
+        ".......kkkkkkkk.",
+        ".......khhkkhhk.",
+        ".......kkkkkkkk."
+    ];
+
+    sprite.forEach((row, y) => {
+        [...row].forEach((ch, x) => {
+            if (p[ch]) {
+                rCtx.fillStyle = p[ch];
+                rCtx.fillRect(x, y, 1, 1);
+            }
+        });
+    });
+})();
+
 const imgForest = new Image();
 imgForest.src = "https://i.ibb.co/1G4znHFp/image.png";
 
@@ -811,7 +881,7 @@ if(playableName==="Renka"){
 }
 
 let playableName="Renka";
-let playableImg=imgRenka;
+let playableImg=renkaPlayableCanvas;
 let playableUnlock =
     localStorage.getItem("ua_playableUnlock") === "1";
 
@@ -1187,7 +1257,7 @@ renkaBtn.onclick=()=>{
 
     selectCharacter(
         "Renka",
-        imgRenka,
+        renkaPlayableCanvas,
         renkaBtn
     );
 };
@@ -3227,7 +3297,7 @@ function updateCharacterSelect(){
             kaleyaBtn.style.display="none";
             alvemariaBtn.style.display="none";
             playableName="Renka";
-            playableImg=imgRenka;
+            playableImg=renkaPlayableCanvas;
             applyCharacterStats();
 
             document
@@ -3297,7 +3367,7 @@ extra2Btn.style.display="none";
             kaleyaBtn.style.display="none";
             alvemariaBtn.style.display="none";
             playableName="Renka";
-            playableImg=imgRenka;
+            playableImg=renkaPlayableCanvas;
             applyCharacterStats();
     
             document
@@ -3338,7 +3408,7 @@ if(chapter===3){
     kaleyaBtn.style.display="none";
     alvemariaBtn.style.display="none";
             playableName="Renka";
-            playableImg=imgRenka;
+            playableImg=renkaPlayableCanvas;
             applyCharacterStats();
 
             document
@@ -3416,7 +3486,7 @@ if(uhmActive){
 
             alvemariaBtn.style.display="none";
             playableName="Renka";
-            playableImg=imgRenka;
+            playableImg=renkaPlayableCanvas;
             applyCharacterStats();
     
             document
@@ -29058,18 +29128,16 @@ if(stage === 2 && boss && boss.currentPattern === 2) {
     
     ctx.scale(pDistortX, pDistortY);
     ctx.transform(1, pSkew, pSkew, 1, 0, 0);
-    
+
     ctx.drawImage(playableImg, -16, -16, 32, 32);
     ctx.restore();
 } else {
 
-    ctx.drawImage(
-        playableImg,
-        player.x-16,
-        player.y-16,
-        32,
-        32
-    );
+if (playableImg === renkaPlayableCanvas) {
+    ctx.drawImage(playableImg, player.x - 8, player.y - 19, 16, 38);
+} else {
+    ctx.drawImage(playableImg, player.x - 16, player.y - 16, 32, 32);
+}
 }
 
 ctx.restore();
