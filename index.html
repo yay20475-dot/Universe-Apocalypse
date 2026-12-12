@@ -8293,7 +8293,8 @@ else if(type==="dark"){
 
                 type:"dark",
 
-                darkGlow:true
+                darkGlow:true,
+                fromBoss: true
 
             });
 
@@ -8589,17 +8590,16 @@ ch15Boss.y=300;
 
 }
 
-        if(
-            (!b.normal && b.x > CH15_SPLIT) ||
-            (b.normal && b.x < CH15_SPLIT) ||
-            b.x > 403 ||
-            b.y < -100 ||
-            b.y > 700
-        ){
-
-            ch15EnemyBullets.splice(i,1);
-
-        }
+if (
+    (!b.normal && !b.fromBoss && b.x > CH15_SPLIT) ||
+    (b.normal && b.x < CH15_SPLIT) ||
+    b.x < -50 ||
+    b.x > 403 ||
+    b.y < -100 ||
+    b.y > 700
+) {
+    ch15EnemyBullets.splice(i, 1);
+}
 
     }
 
