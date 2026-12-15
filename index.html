@@ -15126,10 +15126,10 @@ if(boss.y>=100 && skillTimer===0 && cycle>=720 && cycle<840){
             let px=boss.x+Math.cos(a)*5;
             let py=boss.y+Math.sin(a)*5;
 
-let base2=Math.PI/2;
-let diff=Math.atan2(Math.sin(a-base2),Math.cos(a-base2));
+let base=Math.PI/2;
+let diff=Math.atan2(Math.sin(a-base),Math.cos(a-base));
 
-if(Math.abs(px-boss.x)<=15){
+if(Math.abs(diff)<=Math.atan2(15,5)){
     continue;
 }
 
