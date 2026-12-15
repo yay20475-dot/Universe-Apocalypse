@@ -15129,7 +15129,7 @@ if(boss.y>=100 && skillTimer===0 && cycle>=720 && cycle<840){
 let base2=Math.PI/2;
 let diff=Math.atan2(Math.sin(a-base2),Math.cos(a-base2));
 
-if(Math.abs(diff)<=Math.atan2(15,5)){
+if(Math.abs(diff)<=5*Math.PI/180){
     continue;
 }
 
