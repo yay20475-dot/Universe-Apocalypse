@@ -15128,8 +15128,6 @@ if(boss.y>=100 && skillTimer===0 && cycle>=720 && cycle<840){
 
 let base2=Math.PI/2;
 let diff=Math.atan2(Math.sin(a-base2),Math.cos(a-base2));
-let px=boss.x+Math.cos(a)*5;
-let py=boss.y+Math.sin(a)*5;
 
 if(Math.abs(px-boss.x)<=15){
     continue;
@@ -27552,7 +27550,7 @@ if(b.orbS && b.y>=canvas.height/2){
 
         let speed=Math.hypot(b.vx,b.vy);
 
-        if(b.slowTimer>=54 && speed>2){
+        if(b.slowTimer>=60 && speed>2){
             let ang=Math.atan2(b.vy,b.vx);
             b.ax=-Math.cos(ang)*0.12;
             b.ay=-Math.sin(ang)*0.12;
