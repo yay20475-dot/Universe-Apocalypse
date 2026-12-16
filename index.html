@@ -15121,12 +15121,13 @@ if(frame%1===0){
 
     for(let i=0;i<2;i++){
         let a=base+frame*0.05*(i===0?1:-1);
-
         let base2=Math.PI/2;
+
         let diff=Math.atan2(Math.sin(a-base2),Math.cos(a-base2));
 
-        if(Math.abs(diff)<=5*Math.PI/180){
-            a=base2;
+        while(Math.abs(diff)<=5*Math.PI/180){
+            a+=i===0?0.01:-0.01;
+            diff=Math.atan2(Math.sin(a-base2),Math.cos(a-base2));
         }
 
         enemyBullets.push({
@@ -15136,14 +15137,7 @@ if(frame%1===0){
             vy:Math.sin(a)*5,
             r:5
         });
-    enemyBullets.push({
-        x:boss.x,
-        y:boss.y,
-        vx:Math.cos(a)*5.5,
-        vy:Math.sin(a)*5.5,
-        r:5
-    });
-}
+    }
 }
 }
 if(cycle>=840){
