@@ -1757,7 +1757,7 @@ encounter:{
             Merivelle:[
                 ["Merivelle","Alvemaria! What are you doing here?"],
                 ["Alvemaria","Playing!"],
-                ["Merivelle","So want a battle?"],
+                ["Merivelle","So, do you want a battle?"],
                 ["Alvemaria","Sure!"]
             ],
 
@@ -3128,7 +3128,7 @@ encounter:{
         ],
         Tsuyume:[
             ["Kurozen","You seem worried about the Dream World."],
-            ["Tsuyume","Of course. You lived there before?"],
+            ["Tsuyume","Of course. You lived here before?"],
             ["Kurozen","Yes."]
         ]
     }
