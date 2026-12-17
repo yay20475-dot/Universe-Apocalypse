@@ -15420,7 +15420,7 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.1)?3000:boss.hp<=Math.floor(bo
     }
 
     else if(cycle<600){
-if(cycle<500){
+
         if(frame%40===0){
 
             let x=Math.random()*canvas.width;
@@ -15438,35 +15438,40 @@ if(cycle<500){
             }
 
         }
-}
+
 }
     else if(cycle<900){
 
-if(frame%10===0){
+        if(frame%10===0){
 
-    let spin=frame*0.9;
+            let cx=-50;
 
-    for(let i=0;i<20;i++){
+            let cy=0+Math.random()*600;
 
-        let a=
-            spin+
-            i*Math.PI*2/20;
+            for(let side=-1;side<=1;side+=2){
 
-        enemyBullets.push({
+                for(let j=1;j<=3;j++){
 
-            x:boss.x,
-            y:boss.y,
+                    let angle=
+                        side*(0.35+j*0.08);
 
-            vx:Math.cos(a)*6,
-            vy:Math.sin(a)*6,
+                    enemyBullets.push({
 
-            r:10
+                        x:cx,
+                        y:cy-j*12,
 
-        });
+                        vx:Math.cos(angle)*2.2,
+                        vy:Math.sin(angle)*2.2,
 
-    }
+                        r:6
 
-}
+                    });
+
+                }
+
+            }
+
+        }
 
 }
     else if(cycle<1200){
@@ -15683,6 +15688,36 @@ if(frame%10===0){
 
     else if(cycle<2400){
 
+if(frame%10===0){
+
+    let spin=frame*0.9;
+
+    for(let i=0;i<20;i++){
+
+        let a=
+            spin+
+            i*Math.PI*2/20;
+
+        enemyBullets.push({
+
+            x:boss.x,
+            y:boss.y,
+
+            vx:Math.cos(a)*6,
+            vy:Math.sin(a)*6,
+
+            r:10
+
+        });
+
+    }
+
+}
+
+    }
+
+    else if(cycle<2700){
+
         if(frame%65===0){
 
             for(let i=0;i<4;i++){
@@ -15712,41 +15747,6 @@ if(frame%10===0){
                     vy:4,
                     r:5
                 });
-
-            }
-
-        }
-
-    }
-
-    else if(cycle<2700){
-
-        if(frame%10===0){
-
-            let cx=-50;
-
-            let cy=0+Math.random()*600;
-
-            for(let side=-1;side<=1;side+=2){
-
-                for(let j=1;j<=3;j++){
-
-                    let angle=
-                        side*(0.35+j*0.08);
-
-                    enemyBullets.push({
-
-                        x:cx,
-                        y:cy-j*12,
-
-                        vx:Math.cos(angle)*2.2,
-                        vy:Math.sin(angle)*2.2,
-
-                        r:6
-
-                    });
-
-                }
 
             }
 
