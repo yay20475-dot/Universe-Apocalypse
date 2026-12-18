@@ -1,4 +1,4 @@
-function updateBossPaterns(){
+function updateBossPatterns(){
 if(!boss) return;
 
     if(stage===1){
