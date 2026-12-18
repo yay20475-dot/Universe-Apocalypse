@@ -18747,7 +18747,29 @@ else if(cycle<600){
 
 }
 else if(cycle<900){
+        if(frame%1===0){
 
+            player.controlJitterX=
+                (Math.random()<0.5?-1:1)*5;
+
+            player.controlJitterY=
+                (Math.random()<0.5?-1:1)*5;
+
+            player.controlJitterTimer=4;
+
+        }
+
+        if(player.controlJitterTimer>0){
+
+            player.x+=
+                player.controlJitterX;
+
+            player.y+=
+                player.controlJitterY;
+
+            player.controlJitterTimer--;
+
+        }
         if(frame%5===0){
 
             let y=
