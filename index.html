@@ -5444,12 +5444,6 @@ if(stage===22.5){
         uhmBtn.disabled=false;
     }
 }
-if(stage===52){
-    localStorage.setItem(
-        "ua_extraS",
-        "1"
-    );
-}
 if(stage===22 && lives===3){
     playable3Unlock=true;
     playable4Unlock=true;
@@ -5495,6 +5489,8 @@ localStorage.setItem("ua_stage_" + stage, "1");
     return;
 }
 if(stage===52){
+    localStorage.setItem("ua_stage_52", "1");
+
     if(
         playableName==="Renka" ||
         playableName==="Merivelle" ||
@@ -5510,11 +5506,12 @@ if(stage===52){
         localStorage.getItem("ua_stage_Kaleya")==="1" &&
         localStorage.getItem("ua_stage_Alvemaria")==="1"
     ){
-localStorage.setItem("ua_stage_52","1");
+        localStorage.setItem("ua_extraS","1");
+    }
+
     gameOver=true;
     alert("EXTRA VICTORY");
     return;
-    }
 }
 if(!(stage === 7 || stage === 15.5 || stage === 22.5 || stage === 29.5 || stage === 36.5 || stage === 43.5 || stage === 44.5 || stage === 51.5 || stage === 53 || stage === 60.5)){
     score+=500;
@@ -7444,12 +7441,6 @@ if(stage===22.5){
         uhmBtn.disabled=false;
     }
 }
-if(stage===52){
-    localStorage.setItem(
-        "ua_extraS",
-        "1"
-    );
-}
 if(stage===22 && lives===3){
     playable3Unlock=true;
     playable4Unlock=true;
@@ -7495,6 +7486,8 @@ localStorage.setItem("ua_stage_" + stage, "1");
     return;
 }
 if(stage===52){
+    localStorage.setItem("ua_stage_52", "1");
+
     if(
         playableName==="Renka" ||
         playableName==="Merivelle" ||
@@ -7510,11 +7503,12 @@ if(stage===52){
         localStorage.getItem("ua_stage_Kaleya")==="1" &&
         localStorage.getItem("ua_stage_Alvemaria")==="1"
     ){
-localStorage.setItem("ua_stage_52","1");
+        localStorage.setItem("ua_extraS","1");
+    }
+
     gameOver=true;
     alert("EXTRA VICTORY");
     return;
-    }
 }
 if(!(stage === 7 || stage === 15.5 || stage === 22.5 || stage === 29.5 || stage === 36.5 || stage === 43.5 || stage === 44.5 || stage === 51.5 || stage === 53 || stage === 60.5)){
     score+=500;
