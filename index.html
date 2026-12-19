@@ -11071,7 +11071,6 @@ if(
     ctx.textAlign="center";
     ctx.textBaseline="middle";
 
-    // nền thanh BREAKING NEWS
     ctx.fillStyle="rgba(0,0,0,0.75)";
 
     ctx.fillRect(
@@ -11105,33 +11104,6 @@ if(
     }
 
     ctx.restore();
-}
-if(stageTitleTimer > 0){
-
-    ctx.save();
-
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-
-    ctx.fillStyle = "#fff";
-    ctx.font = "bold 38px monospace";
-
-    ctx.shadowColor = "#000";
-    ctx.shadowBlur = 8;
-
-    ctx.fillText(
-        getStageTitle(stage),
-        canvas.width / 2,
-        canvas.height / 2
-    );
-
-    ctx.restore();
-}
-if(invert && stage===22.5 && boss){
-ctx.fillStyle = "white";
-ctx.globalCompositeOperation = "difference";
-ctx.fillRect(0, 0, canvas.width, canvas.height);
-ctx.globalCompositeOperation = "source-over";
 }
 if(blackBgOnDefeat){
     ctx.fillStyle = "#000";
@@ -11206,8 +11178,6 @@ for(let word of words){
 if(current)
     lines.push(current);
 
-
-// Vẽ từng dòng
 let textY=canvas.height-110;
 
 for(let i=0;i<lines.length;i++){
@@ -11222,6 +11192,33 @@ for(let i=0;i<lines.length;i++){
 
         ctx.restore();
     }
+}
+if(stageTitleTimer > 0){
+
+    ctx.save();
+
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    ctx.fillStyle = "#fff";
+    ctx.font = "bold 38px monospace";
+
+    ctx.shadowColor = "#000";
+    ctx.shadowBlur = 8;
+
+    ctx.fillText(
+        getStageTitle(stage),
+        canvas.width / 2,
+        canvas.height / 2
+    );
+
+    ctx.restore();
+}
+if(invert && stage===22.5 && boss){
+ctx.fillStyle = "white";
+ctx.globalCompositeOperation = "difference";
+ctx.fillRect(0, 0, canvas.width, canvas.height);
+ctx.globalCompositeOperation = "source-over";
 }
 }
 function loop(){
