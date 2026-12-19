@@ -10619,8 +10619,8 @@ else{
         if(frame%35===0){
 
             let base=Math.atan2(
-                player.y-boss.y,
-                player.x-boss.x
+                player.y-helpBoss.y,
+                player.x-helpBoss.x
             );
 
             for(let i=-2;i<=2;i++){
