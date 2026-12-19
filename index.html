@@ -9721,13 +9721,15 @@ img=imgAkumaboshi;
 }else if(stage===61){
 img=imgKurozen;
 }
+let hideBoss=false;
+
 if(stage===22){
 let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.2)?1500:boss.hp<=Math.floor(boss.maxHp*0.4)?1200:boss.hp<=Math.floor(boss.maxHp*0.6)?900:boss.hp<=Math.floor(boss.maxHp*0.8)?600:300);
 if(cycle>=900 && cycle<1200){
+hideBoss=true;
 ctx.save();
 ctx.translate(boss.x,boss.y);
 ctx.scale(1.25,1.25);
-
 ctx.fillStyle="white";
 ctx.beginPath();
 ctx.moveTo(0,18);
@@ -9735,55 +9737,43 @@ ctx.bezierCurveTo(18,18,26,-2,0,-28);
 ctx.bezierCurveTo(-26,-2,-18,18,0,18);
 ctx.closePath();
 ctx.fill();
-
 ctx.restore();
 }
 }
+
 if(stage===29.5){
 let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.5)?600:300);
 if(cycle>=300){
-    ctx.save();
-    ctx.translate(boss.x,boss.y);
-    ctx.scale(1.25,1.25);
-    ctx.fillStyle="white";
-    ctx.beginPath();
-    ctx.arc(0,5,25,0,Math.PI*2);
-    ctx.fill();
-    ctx.restore();
-}
-}
-else{
-
+hideBoss=true;
 ctx.save();
-
-ctx.globalAlpha = boss.alpha !== undefined ? boss.alpha : 1;
-
-if(stage === 2 && boss && boss.currentPattern === 3) {
-    ctx.save();
-    ctx.translate(boss.x, boss.y);
-
-    let bDistortX = 1 + Math.cos(frame * 0.4) * 0.35;
-    let bDistortY = 1 + Math.sin(frame * 0.3) * 0.35;
-    let bSkewX = Math.sin(frame * 0.15) * 0.3;
-    
-    ctx.scale(bDistortX, bDistortY);
-    ctx.transform(1, bSkewX, -bSkewX, 1, 0, 0);
-    
-    ctx.drawImage(img, -48, -48, 96, 96);
-    ctx.restore();
-} else {
-
-    ctx.drawImage(
-        img,
-        boss.x-48,
-        boss.y-48,
-        96,
-        96
-    );
+ctx.translate(boss.x,boss.y);
+ctx.scale(1.25,1.25);
+ctx.fillStyle="white";
+ctx.beginPath();
+ctx.arc(0,5,25,0,Math.PI*2);
+ctx.fill();
+ctx.restore();
+}
 }
 
-ctx.restore();
+if(!hideBoss){
+ctx.save();
+ctx.globalAlpha=boss.alpha!==undefined?boss.alpha:1;
 
+if(stage===2 && boss && boss.currentPattern===3){
+ctx.save();
+ctx.translate(boss.x,boss.y);
+let bDistortX=1+Math.cos(frame*0.4)*0.35;
+let bDistortY=1+Math.sin(frame*0.3)*0.35;
+let bSkewX=Math.sin(frame*0.15)*0.3;
+ctx.scale(bDistortX,bDistortY);
+ctx.transform(1,bSkewX,-bSkewX,1,0,0);
+ctx.drawImage(img,-48,-48,96,96);
+ctx.restore();
+}else{
+ctx.drawImage(img,boss.x-48,boss.y-48,96,96);
+}
+ctx.restore();
 }
 
 if(stage===17 && helpBoss){
