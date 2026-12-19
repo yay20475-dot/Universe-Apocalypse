@@ -10592,22 +10592,28 @@ else if(stage===46){
 let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.5)?600:300);
 
 if(cycle<300){
-    if(skillTimer===0){
-    if(dualBoss.x<canvas.width+100){
-        dualBoss.x+=4;
-    }
 
-    boss.x+=(200-boss.x)*0.025;
-    boss.y+=(100-boss.y)*0.025;
+    if(cycle%30===0){
 
-    if(Math.abs(boss.x-200)<1){
-        boss.x=200;
-    }
+        let angle=Math.random()*Math.PI*2;
 
-    if(Math.abs(boss.y-100)<1){
-        boss.y=100;
-    }
+        for(let i=0;i<8;i++){
+
+            let a=angle+i*Math.PI*2/8;
+
+            enemyBullets.push({
+                x:boss.x,
+                y:boss.y,
+                vx:Math.cos(a)*1.5,
+                vy:Math.sin(a)*1.5,
+                r:5
+            });
+
+        }
+
 }
+else{
+
         if(frame%35===0){
 
             let base=Math.atan2(
@@ -10615,13 +10621,13 @@ if(cycle<300){
                 player.x-boss.x
             );
 
-            for(let i=-3;i<=3;i++){
+            for(let i=-2;i<=2;i++){
 
                 let a=base+i*0.16;
 
                 enemyBullets.push({
-                    x:boss.x,
-                    y:boss.y,
+                    x:helpBoss.x,
+                    y:helpBoss.y,
                     vx:Math.cos(a)*3,
                     vy:Math.sin(a)*3,
                     r:5
@@ -10631,27 +10637,6 @@ if(cycle<300){
 
         }
 
-}
-else{
-    if(skillTimer===0){
-if(boss.x>-canvas.width-100){
-    boss.x-=4;
-}
-
-        dualBoss.x+=
-            (200-dualBoss.x)*0.025;
-
-        dualBoss.y+=
-            (100-dualBoss.y)*0.025;
-
-        if(Math.abs(dualBoss.x-200)<1){
-            dualBoss.x=200;
-        }
-
-        if(Math.abs(dualBoss.y-100)<1){
-            dualBoss.y=100;
-        }
-}
         if(frame%100===0){
 
             enemyBullets.push({
