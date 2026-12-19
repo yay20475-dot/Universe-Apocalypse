@@ -211,7 +211,7 @@ button:active{
 
     <div id="chapterSelect">
         <button id="chapter1Btn" class="chapter active">CHAPTER 1</button>
-        <button id="chapter1_5Btn" class="chapter active">CHAPTER 1.5</button>
+        <button id="chapter1_5Btn" class="chapter">CHAPTER 1.5</button>
         <button id="chapter2Btn" class="chapter">CHAPTER 2</button>
         <button id="chapter3Btn" class="chapter">CHAPTER 3</button>
 <button id="chapter4Btn" class="chapter">CHAPTER 4</button>
@@ -1962,7 +1962,7 @@ document.getElementById("chapter1_5Btn").onclick=()=>{
     chapter=1.5;
 
     chapterBtns.forEach(b=>b.classList.remove("active"));
-    document.getElementById("chapter1Btn").classList.add("active");
+    document.getElementById("chapter1_5Btn").classList.add("active");
 
     chapterTitle.textContent = "CHAPTER 1.5: NIGHT DREAM";
 
@@ -2086,7 +2086,7 @@ document.getElementById("chapter6Btn").onclick=()=>{
 
     chapterTitle.textContent = "CHAPTER 6: ETERNITY REVENGE";
 
-    extraBtn.disabled=!chapter6Unlocked;
+    extraBtn.disabled=!extra6Unlocked;
     extra2Btn.style.display="none";
     extra2Btn.disabled=true;
     updateCharacterSelect();
@@ -2112,7 +2112,7 @@ document.getElementById("chapter7Btn").onclick=()=>{
 
     chapterTitle.textContent = "CHAPTER 7: DEPLETED OF LIFE FORCE";
 
-    extraBtn.disabled=!chapter7Unlocked;
+    extraBtn.disabled=!extra7Unlocked;
     extra2Btn.style.display="block";
     extra2Btn.disabled=!extraSUnlocked;
     updateCharacterSelect();
@@ -2138,7 +2138,7 @@ document.getElementById("chapter8Btn").onclick=()=>{
 
     chapterTitle.textContent = "CHAPTER 8: DEMONIZATION OF DEMON WORLD";
 
-    extraBtn.disabled=!chapter8Unlocked;
+    extraBtn.disabled=!extra8Unlocked;
     extra2Btn.style.display="none";
     extra2Btn.disabled=true;
     updateCharacterSelect();
