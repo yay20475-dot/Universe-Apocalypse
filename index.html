@@ -8549,7 +8549,7 @@ if((stage===36 || stage===52) && boss && (b.hellStart || b.lifeStart)){
     );
 
     if(b.hellCircle || b.lifeCircle){
-        b.circleAngle+=b.circleRotate;
+        b.circleAngle+=window.circleRotate;
         let radius=stage===36?55:65;
         b.x=boss.x+Math.cos(b.circleAngle)*radius;
         b.y=boss.y+Math.sin(b.circleAngle)*radius;
