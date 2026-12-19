@@ -1172,6 +1172,7 @@ stage3Timer=0;
 stage4Timer=0;
 stage5Timer=0;
 stage6Timer=0;
+blackBgOnDefeat = false;
 chapter15Reset();
 inMenu=false;
 if (audioCtx.state === "suspended") {
@@ -1237,7 +1238,7 @@ score=50000;
     enemies.length = 0;
 
     stageExtraTimer = 0;
-
+blackBgOnDefeat = false;
     extraMode = true;
 chapter15Reset();
     inMenu = false;
@@ -1265,7 +1266,7 @@ score=50000;
     enemies.length=0;
 
     stageExtra2Timer=0;
-
+blackBgOnDefeat = false;
     extraMode=true;
     inMenu=false;
 if (audioCtx.state === "suspended") {
@@ -2161,6 +2162,7 @@ let dialogueLines=[];
 let dialogueIndex=0;
 let dialogueTimer=0;
 let dialogueType="";
+let blackBgOnDefeat = false;
 function getRinnieRadius() {
     if (score >= 30000) return 32 * 8;
     if (score >= 15000) return 32 * 4;
@@ -2213,6 +2215,12 @@ function startBossDialogue(stage,type){
     if(!lines || lines.length===0)
         return;
 
+    const midBossStages = [7, 15.5, 22.5, 29.5, 36.5, 43.5, 44.5, 51.5, 53, 60.5];
+
+    if(type === "defeat" && !midBossStages.includes(stage)){
+        blackBgOnDefeat = true;
+    }
+
     dialogueLines=lines;
     dialogueIndex=0;
     dialogueTimer=0;
@@ -2230,6 +2238,7 @@ function nextDialogue(){
     if(dialogueIndex>=dialogueLines.length){
 
         dialogueActive=false;
+        blackBgOnDefeat = false;
         dialogueLines=[];
         dialogueIndex=0;
         dialogueTimer=0;
@@ -11097,7 +11106,37 @@ if(
 
     ctx.restore();
 }
+if(stageTitleTimer > 0){
 
+    ctx.save();
+
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    ctx.fillStyle = "#fff";
+    ctx.font = "bold 38px monospace";
+
+    ctx.shadowColor = "#000";
+    ctx.shadowBlur = 8;
+
+    ctx.fillText(
+        getStageTitle(stage),
+        canvas.width / 2,
+        canvas.height / 2
+    );
+
+    ctx.restore();
+}
+if(invert && stage===22.5 && boss){
+ctx.fillStyle = "white";
+ctx.globalCompositeOperation = "difference";
+ctx.fillRect(0, 0, canvas.width, canvas.height);
+ctx.globalCompositeOperation = "source-over";
+}
+if(blackBgOnDefeat){
+    ctx.fillStyle = "#000";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+}
 if(dialogueActive){
 
     let line=dialogueLines[dialogueIndex];
@@ -11183,33 +11222,6 @@ for(let i=0;i<lines.length;i++){
 
         ctx.restore();
     }
-}
-if(stageTitleTimer > 0){
-
-    ctx.save();
-
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-
-    ctx.fillStyle = "#fff";
-    ctx.font = "bold 38px monospace";
-
-    ctx.shadowColor = "#000";
-    ctx.shadowBlur = 8;
-
-    ctx.fillText(
-        getStageTitle(stage),
-        canvas.width / 2,
-        canvas.height / 2
-    );
-
-    ctx.restore();
-}
-if(invert && stage===22.5 && boss){
-ctx.fillStyle = "white";
-ctx.globalCompositeOperation = "difference";
-ctx.fillRect(0, 0, canvas.width, canvas.height);
-ctx.globalCompositeOperation = "source-over";
 }
 }
 function loop(){
