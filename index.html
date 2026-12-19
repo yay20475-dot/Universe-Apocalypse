@@ -386,7 +386,7 @@ let extraStage = localStorage.getItem("ua_extra") === "1" || localStorage.getIte
 let extra2Stage = localStorage.getItem("ua_extraS") === "1";
 
 const extraBtn = document.getElementById("extraBtn");
-extraBtn.disabled = !extraStage;
+extraBtn.disabled = !extraUnlocked;
 const extra2Btn =
 document.getElementById("extra2Btn");
 extra2Btn.disabled = !extra2Stage;
