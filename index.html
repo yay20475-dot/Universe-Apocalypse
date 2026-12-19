@@ -5902,16 +5902,10 @@ if(stage===1 || stage===10 || stage===17 || stage===24 || stage===31 || stage===
             hp:600,
             maxHp:600
         };
-if(stage===17 || stage===38){
+if(stage===17 || stage===38 || stage===46){
     helpBoss={
         x:-80,
         y:200
-    };
-}
-if(stage===46){
-    dualBoss={
-        x:canvas.width+70,
-        y:-80
     };
 }
 if(stage===38){
@@ -5933,7 +5927,7 @@ if(stage===1){
 }else if(stage===38){
         bossName="Neruvia";
 }else if(stage===46){
-        bossName="Miyone & Miyokusa";
+        bossName="Miyokusa";
 }else if(stage===55){
         bossName="Boyoru";
 }
@@ -7889,7 +7883,7 @@ if(boss && skillTimer===0){
 
 if(helpBoss && skillTimer===0){
 
-    if(stage===17){
+    if(stage===17 || stage===46){
 
         let cycle=frame%(
             boss.hp<=Math.floor(boss.maxHp*0.5)?
@@ -9736,7 +9730,7 @@ img=imgYanaria;
 }else if(stage===45){
 img=imgZeriku;
 }else if(stage===46){
-img=imgMiyone;
+img=imgMiyokusa;
 }else if(stage===47){
 img=imgNamuko;
 }else if(stage===49){
@@ -9867,6 +9861,18 @@ if(stage===38 && helpBoss){
 
 }
 
+if(stage===46 && helpBoss){
+
+            ctx.drawImage(
+            imgMiyone,
+            helpBoss.x-48,
+            helpBoss.y-48,
+            96,
+            96
+            );
+
+}
+
 if(stage===34 && dualBoss){
 
     ctx.drawImage(
@@ -9876,18 +9882,6 @@ if(stage===34 && dualBoss){
         96,
         96
     );
-
-}
-
-if(stage===46 && dualBoss){
-
-            ctx.drawImage(
-            imgMiyokusa,
-            dualBoss.x-48,
-            dualBoss.y-48,
-            96,
-            96
-            );
 
 }
 
