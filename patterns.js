@@ -6935,22 +6935,22 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.2)?1500:boss.hp<=Math.floor(bo
     else if(cycle<1200){
 let local=cycle%80;
 
+if(local===0){
+    window.circleRotate=(Math.random()<0.5?-1:1)*(0.015+Math.random()*0.035);
+    window.circleSpeed=2+Math.random()*4;
+}
+
 if(local<30){
-    let i=local;
-    let direction=Math.random()<0.5?-1:1;
-    let rotate=direction*(0.015+Math.random()*0.035);
-    let angle=i*Math.PI*2/30+frame*rotate;
+    let angle=local*Math.PI*2/30+frame*window.circleRotate;
 
     enemyBullets.push({
         x:boss.x+Math.cos(angle)*55,
         y:boss.y+Math.sin(angle)*55,
-        vx:0,
-        vy:0,
-        r:5,
+        vx:0,vy:0,r:5,
         hellCircle:true,
         circleAngle:angle,
-        circleRotate:rotate,
-        circleSpeed:2+Math.random()*4,
+        circleRotate:window.circleRotate,
+        circleSpeed:window.circleSpeed,
         hellStart:true
     });
 }
@@ -11727,21 +11727,22 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.1)?3000:boss.hp<=Math.floor(bo
 }
 let local=cycle%80;
 
+if(local===0){
+    window.circleRotate=(Math.random()<0.5?-1:1)*(0.015+Math.random()*0.035);
+    window.circleSpeed=2+Math.random()*4;
+}
+
 if(local<30){
-    let direction=Math.random()<0.5?-1:1;
-    let rotate=direction*(0.015+Math.random()*0.035);
-    let angle=local*Math.PI*2/30+frame*rotate;
+    let angle=local*Math.PI*2/30+frame*window.circleRotate;
 
     enemyBullets.push({
         x:boss.x+Math.cos(angle)*65,
         y:boss.y+Math.sin(angle)*65,
-        vx:0,
-        vy:0,
-        r:5,
+        vx:0,vy:0,r:5,
         lifeCircle:true,
         circleAngle:angle,
-        circleRotate:rotate,
-        circleSpeed:2+Math.random()*4,
+        circleRotate:window.circleRotate,
+        circleSpeed:window.circleSpeed,
         lifeStart:true
     });
 }
