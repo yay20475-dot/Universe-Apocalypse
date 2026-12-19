@@ -6944,8 +6944,8 @@ if(local<30){
     let angle=local*Math.PI*2/30+frame*window.circleRotate;
 
     enemyBullets.push({
-        x:boss.x+Math.cos(angle)*55,
-        y:boss.y+Math.sin(angle)*55,
+        x:boss.x+Math.cos(angle)*65,
+        y:boss.y+Math.sin(angle)*65,
         vx:0,vy:0,r:5,
         hellCircle:true,
         circleAngle:angle,
