@@ -8548,14 +8548,15 @@ if((stage===36 || stage===52) && boss && (b.hellStart || b.lifeStart)){
         (boss.hp<=Math.floor(boss.maxHp*0.1)?3000:boss.hp<=Math.floor(boss.maxHp*0.2)?2700:boss.hp<=Math.floor(boss.maxHp*0.3)?2400:boss.hp<=Math.floor(boss.maxHp*0.4)?2100:boss.hp<=Math.floor(boss.maxHp*0.5)?1800:boss.hp<=Math.floor(boss.maxHp*0.6)?1500:boss.hp<=Math.floor(boss.maxHp*0.7)?1200:boss.hp<=Math.floor(boss.maxHp*0.8)?900:boss.hp<=Math.floor(boss.maxHp*0.9)?600:300)
     );
 
+    let local=cycle%80;
+
     if(b.hellCircle || b.lifeCircle){
-        b.circleAngle+=window.circleRotate;
-        let radius=stage===36?55:65;
-        b.x=boss.x+Math.cos(b.circleAngle)*radius;
-        b.y=boss.y+Math.sin(b.circleAngle)*radius;
+        b.circleAngle+=b.circleRotate;
+        b.x=boss.x+Math.cos(b.circleAngle)*65;
+        b.y=boss.y+Math.sin(b.circleAngle)*65;
     }
 
-    if(cycle%80===79 && (b.hellCircle || b.lifeCircle)){
+    if(local===79 && (b.hellCircle || b.lifeCircle)){
         b.vx=Math.cos(b.circleAngle)*b.circleSpeed;
         b.vy=Math.sin(b.circleAngle)*b.circleSpeed;
         b.hellCircle=false;
