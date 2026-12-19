@@ -540,6 +540,66 @@ merivellePlayableCanvas.height = 48;
     });
 })();
 
+const hikuniCanvas = document.createElement("canvas");
+hikuniCanvas.width = 32;
+hikuniCanvas.height = 48;
+(function() {
+    const rCtx = hikuniCanvas.getContext("2d");
+const p = {
+'.': null,
+'w': 'rgba(255, 255, 255, 0.9)',
+'k': '#000000',
+'b': '#3b201c',
+'e': '#7a5244',
+'s': '#ffe0bd',
+'y': '#f8e72c'
+};
+
+const sprite = [
+"............kkkkkkkk............",
+"........kkkkwwwwwwwwkkkk........",
+"......kkwwwwwwwwwwwwwwwwkk......",
+"....kkwwwwwwwwkkkkwwwwwwwwkk....",
+"...kwwwwwwwwwkbbbbkwwwwwwwwwk...",
+"..kwwwwwwwwwkbbssbbkwwwwwwwwwk..",
+".kwwwwwwwwwkbbssssbbkwwwwwwwwwk.",
+"kwwwwwwwwwwkbeesseebkwwwwwwwwwwk",
+"kwwwwwwwwwwkbeesseebkwwwwwwwwwwk",
+"kwwwwwwwwwwkbssssssbkwwwwwwwwwwk",
+"kwwwwwwwwwwkbbssssbbkwwwwwwwwwwk",
+"kwwwwwwwwwwkbbbssbbbkwwwwwwwwwwk",
+"kwwwwwwwwwwkyyyyyyyykwwwwwwwwwwk",
+"kwwwwwwwwwwkyyyyyyyykwwwwwwwwwwk",
+"kwwwwwwwwwwksyyyyyyskwwwwwwwwwwk",
+"kwwwwwwwwwwkbsyyyysbkwwwwwwwwwwk",
+"kwwwwwwwwwwkbbsyysbbkwwwwwwwwwwk",
+"kwwwwwwwwwwkbyyssyybkwwwwwwwwwwk",
+"kwwwwwwwwwwkyyyyyyyykwwwwwwwwwwk",
+"kwwwwwwwwwwkkkkkkkkkkwwwwwwwwwwk",
+"kwwwwwwwwwwwksskksskwwwwwwwwwwwk",
+"kwwwwwwwwwwwksskksskwwwwwwwwwwwk",
+"kwwwwwwwwwwwksskksskwwwwwwwwwwwk",
+"kwwwwwwwwwwwksskksskwwwwwwwwwwwk",
+"kwwwwwwwwwwwksskksskwwwwwwwwwwwk",
+"kwwwwwwwwwwwksskksskwwwwwwwwwwwk",
+".kwwwwwwwwwwksskksskwwwwwwwwwwk.",
+"..kwwwwwwwwwksskksskwwwwwwwwwk..",
+"...kwwwwwwwwkkkkkkkkwwwwwwwwk...",
+"....kkwwwwwwwwwwwwwwwwwwwwkk....",
+"......kkwwwwwwwwwwwwwwwwkk......",
+"........kkkkkkkkkkkkkkkk........"
+];
+
+    sprite.forEach((row, y) => {
+        [...row].forEach((ch, x) => {
+            if (p[ch]) {
+                rCtx.fillStyle = p[ch];
+                rCtx.fillRect(x, y, 1, 1);
+            }
+        });
+    });
+})();
+
 const imgForest = new Image();
 imgForest.src = "https://i.ibb.co/1G4znHFp/image.png";
 
@@ -9595,7 +9655,7 @@ img=imgVenako;
 }else if(stage===29 || stage===30){
 img=imgKaleya;
 }else if(stage===29.5){
-img=imgHikuni;
+img=hikuniCanvas;
 }else if(stage===31){
 img=imgSari;
 }else if(stage===32){
