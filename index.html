@@ -8541,37 +8541,55 @@ b.follow--;
         }
 
     }
-if((stage===36 || stage===51 || stage===52) && boss){
-let cycle=frame%(
-    stage===52?
-    (boss.hp<=Math.floor(boss.maxHp*0.1)?3000:boss.hp<=Math.floor(boss.maxHp*0.2)?2700:boss.hp<=Math.floor(boss.maxHp*0.3)?2400:boss.hp<=Math.floor(boss.maxHp*0.4)?2100:boss.hp<=Math.floor(boss.maxHp*0.5)?1800:boss.hp<=Math.floor(boss.maxHp*0.6)?1500:boss.hp<=Math.floor(boss.maxHp*0.7)?1200:boss.hp<=Math.floor(boss.maxHp*0.8)?900:boss.hp<=Math.floor(boss.maxHp*0.9)?600:300):
-    (boss.hp<=Math.floor(boss.maxHp*0.2)?1500:boss.hp<=Math.floor(boss.maxHp*0.4)?1200:boss.hp<=Math.floor(boss.maxHp*0.6)?900:boss.hp<=Math.floor(boss.maxHp*0.8)?600:300)
-);
+if((stage===36 || stage===52) && boss){
+    let cycle=frame%(
+        stage===36?
+        (boss.hp<=Math.floor(boss.maxHp*0.2)?1500:boss.hp<=Math.floor(boss.maxHp*0.4)?1200:boss.hp<=Math.floor(boss.maxHp*0.6)?900:boss.hp<=Math.floor(boss.maxHp*0.8)?600:300):
+        (boss.hp<=Math.floor(boss.maxHp*0.1)?3000:boss.hp<=Math.floor(boss.maxHp*0.2)?2700:boss.hp<=Math.floor(boss.maxHp*0.3)?2400:boss.hp<=Math.floor(boss.maxHp*0.4)?2100:boss.hp<=Math.floor(boss.maxHp*0.5)?1800:boss.hp<=Math.floor(boss.maxHp*0.6)?1500:boss.hp<=Math.floor(boss.maxHp*0.7)?1200:boss.hp<=Math.floor(boss.maxHp*0.8)?900:boss.hp<=Math.floor(boss.maxHp*0.9)?600:300)
+    );
 
     if(b.hellStart || b.lifeStart){
         let local=cycle%80;
 
         if(b.hellCircle || b.lifeCircle){
-            if(b.circleRotate===undefined){
-                b.circleRotate=(Math.random()<0.5?-1:1)*(0.015+Math.random()*0.035);
-                b.circleSpeed=2+Math.random()*4;
-            }
-
             b.circleAngle+=b.circleRotate;
 
-            b.x=boss.x+Math.cos(b.circleAngle)*55;
-            b.y=boss.y+Math.sin(b.circleAngle)*55;
+            let radius=stage===36?55:65;
+            b.x=boss.x+Math.cos(b.circleAngle)*radius;
+            b.y=boss.y+Math.sin(b.circleAngle)*radius;
         }
 
         if(local===79){
             if(b.hellCircle || b.lifeCircle){
                 b.vx=Math.cos(b.circleAngle)*b.circleSpeed;
                 b.vy=Math.sin(b.circleAngle)*b.circleSpeed;
-
                 b.hellCircle=false;
                 b.lifeCircle=false;
             }
         }
+    }
+
+    let local=cycle%80;
+
+    if(local<30){
+        let direction=Math.random()<0.5?-1:1;
+        let rotate=direction*(0.015+Math.random()*0.035);
+        let angle=local*Math.PI*2/30+frame*rotate;
+
+        enemyBullets.push({
+            x:boss.x+Math.cos(angle)*(stage===36?55:65),
+            y:boss.y+Math.sin(angle)*(stage===36?55:65),
+            vx:0,
+            vy:0,
+            r:5,
+            hellCircle:stage===36,
+            lifeCircle:stage===52,
+            circleAngle:angle,
+            circleRotate:rotate,
+            circleSpeed:2+Math.random()*4,
+            hellStart:stage===36,
+            lifeStart:stage===52
+        });
     }
 }
 
