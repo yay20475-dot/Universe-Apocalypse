@@ -13460,7 +13460,9 @@ else if(stage===58){
                     vx:Math.cos(angle)*5,
                     vy:Math.sin(angle)*5,
                     r:7,
-reflectAb:1
+                    reflectAb:2,
+                    waveId:frame,
+                    bulletIdx:i
                 });
 
             }
