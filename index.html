@@ -8393,6 +8393,34 @@ if(b.reflectAb){
         b.vx=Math.cos(a)*speed;
         b.vy=Math.sin(a)*speed;
     }
+    else if(b.y < b.r && b.vy < 0){
+        if(!window.enukiWaveData || window.enukiWaveData.id !== b.waveId){
+            let targetX = b.r + Math.random() * (canvas.width - b.r * 2);
+            window.enukiWaveData = {
+                id: b.waveId,
+                angle: Math.atan2(canvas.height - b.y, targetX - boss.x)
+            };
+        }
+
+        let baseAngle = window.enukiWaveData.angle;
+        let speed = Math.hypot(b.vx, b.vy);
+        let idx1 = b.bulletIdx * 2 - 0.5;
+        let idx2 = b.bulletIdx * 2 + 0.5;
+
+        for(let idx of [idx1, idx2]){
+            let a = baseAngle + idx * 0.15;
+            enemyBullets.push({
+                x: b.x,
+                y: b.y,
+                vx: Math.cos(a) * speed,
+                vy: Math.sin(a) * speed,
+                r: b.r
+            });
+        }
+
+        enemyBullets.splice(i, 1);
+        continue;
+    }
 }
         if(b.orbit){
 
