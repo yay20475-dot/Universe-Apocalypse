@@ -786,6 +786,7 @@ else if(cycle<1200){
 }
 
     else{
+if(!serialDeath){
         if(frame%1===0){
             let base=Math.atan2(
                 player.y-boss.y,
@@ -810,13 +811,13 @@ else if(cycle<1200){
                 });
 
             }
-
         }
-if(cycle>=1300 && serialDeath){
-    if(cycle%10===0){
+        }
+if(serialDeath){
+    if(cycle%5===0){
 
         let angle=Math.random()*Math.PI*2;
-
+let randomValue=Math.floor(Math.random()*7)+4;
         for(let i=0;i<48;i++){
 
             let a=angle+i*Math.PI*2/48;
@@ -824,8 +825,8 @@ if(cycle>=1300 && serialDeath){
             enemyBullets.push({
                 x:boss.x,
                 y:boss.y,
-                vx:Math.cos(a)*8,
-                vy:Math.sin(a)*8,
+                vx:Math.cos(a)*randomValue,
+                vy:Math.sin(a)*randomValue,
                 r:5
             });
 
