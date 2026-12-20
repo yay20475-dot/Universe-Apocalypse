@@ -13203,20 +13203,17 @@ else if(stage===56){
     boss.invulnerable=false;
         if(frame%50===0){
 
-            let startX=Math.random()*canvas.width;
+            let x=Math.random()*canvas.width;
 
             for(let i=0;i<5;i++){
 
-                let x=startX+(i-6)*8;
-
                 enemyBullets.push({
-                    x:x,
+                    x:x+(i-6)*8,
                     y:boss.y,
-                    vx:(i-6)*0.12,
-                    vy:2.5,
-                    r:6,
-blackBranch:true,
-color:"#25203d"
+                    vx:(i-2)*0.12,
+                    vy:3,
+                    r:15,
+                    color:"#25203d"
                 });
 
             }
