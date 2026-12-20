@@ -915,7 +915,7 @@ const bossDialogues={
 
             Yumei:[
                 ["Yumei","Your purity power is impurity."],
-                ["Elyzara","That's my abilities to purification that renders purity while also impurity or become a non exist spirit."],
+                ["Elyzara","That's my ability to purification that renders purity while also impurity, and ability to become a non exist spirit."],
                 ["Yumei","Then I'll stop you."]
             ]
         },
