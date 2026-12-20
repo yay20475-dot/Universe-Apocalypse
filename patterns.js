@@ -633,7 +633,7 @@ let a = spin + i*Math.PI/4;
 }
 
 else if(stage===6){
-    if(boss.hp<=Math.floor(boss.maxHp*0.12) && !serialDeath){
+    if(boss.hp<=Math.floor(boss.maxHp*0.1) && !serialDeath){
         serialDeath=true;
         frame=0;
     }
