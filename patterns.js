@@ -633,12 +633,14 @@ let a = spin + i*Math.PI/4;
 }
 
 else if(stage===6){
-
-let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.2)?1500:boss.hp<=Math.floor(boss.maxHp*0.4)?1200:boss.hp<=Math.floor(boss.maxHp*0.6)?900:boss.hp<=Math.floor(boss.maxHp*0.8)?600:300);
-if(boss.hp<=Math.floor(boss.maxHp*0.1) && !serialDeath){
+if(boss.hp<=Math.floor(boss.maxHp*0.12) && !serialDeath){
     serialDeath=true;
-    cycle=0;
+    boss.serialDeathFrame=frame;
 }
+
+let activeFrame = serialDeath ? (frame - boss.serialDeathFrame) : frame;
+let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.2)?1500:boss.hp<=Math.floor(boss.maxHp*0.4)?1200:boss.hp<=Math.floor(boss.maxHp*0.6)?900:boss.hp<=Math.floor(boss.maxHp*0.8)?600:300);
+
     if(cycle<300){
 
         if(frame%18===0){
@@ -811,14 +813,14 @@ else if(cycle<1200){
             }
 
         }
-if(cycle>=1350 && serialDeath){
+if(cycle>=1300 && serialDeath){
     if(cycle%10===0){
 
         let angle=Math.random()*Math.PI*2;
 
-        for(let i=0;i<24;i++){
+        for(let i=0;i<48;i++){
 
-            let a=angle+i*Math.PI*2/24;
+            let a=angle+i*Math.PI*2/48;
 
             enemyBullets.push({
                 x:boss.x,
