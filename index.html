@@ -8966,6 +8966,7 @@ ${playableName}<br>
 SCORE: ${score}<br>
 HP: ${player.hp}<br>
 SKILL CD: ${Math.ceil(skillCooldown/60)}s<br>
+SKILL LIMIT: ${skillLimitCount}/3<br>
 CONTINUE: ${uhmActive ? "Infinity" : lives}`;
 if(player.hp<=0){
 
@@ -11344,172 +11345,66 @@ if(uhmActive){
     requestAnimationFrame(loop);
 }
 
-document.getElementById("skill").onpointerdown = (e) => {
-
-    if(e.pointerType === "touch") e.preventDefault();
-
+function triggerCharacterSkill(){
     if(chapter===1.5){
-
         chapter15Skill();
-
         return;
-
     }
 
     if(skillCooldown>0) return;
 
-if(playableName==="Renka"){
+    skillLimitCount++;
+    let multiplier = (skillLimitCount === 3) ? 2 : 1;
 
-        skillCooldown=960;
-        skillTimer=120;
-        score+=0;
-
-}else if(playableName==="Milipsar"){
-
-    skillCooldown=960;
-    skillTimer=60;
-    score+=0;
-
-}else if(playableName==="Merivelle"){
-
-    skillCooldown=960;
-    skillTimer=60;
-    score+=0;
-
-}else if(playableName==="Tsuyume"){
-
-    skillCooldown=960;
-    skillTimer=120;
-    score+=0;
-
-}else if(playableName==="Richiko"){
-
-        skillCooldown=960;
-        skillTimer=60;
-        score+=0;
-
-}else if(playableName==="Rinnie"){
-
-        skillCooldown=960;
-        skillTimer=120;
-        score+=0;
-
+    if(playableName==="Renka"){
+        skillCooldown = 960 * multiplier;
+        skillTimer = 120;
+    }else if(playableName==="Milipsar"){
+        skillCooldown = 960 * multiplier;
+        skillTimer = 60;
+    }else if(playableName==="Merivelle"){
+        skillCooldown = 960 * multiplier;
+        skillTimer = 60;
+    }else if(playableName==="Tsuyume"){
+        skillCooldown = 960 * multiplier;
+        skillTimer = 120;
+    }else if(playableName==="Richiko"){
+        skillCooldown = 960 * multiplier;
+        skillTimer = 60;
+    }else if(playableName==="Rinnie"){
+        skillCooldown = 960 * multiplier;
+        skillTimer = 120;
     }else if(playableName==="Yumei"){
-
-        skillCooldown=480;
-        skillTimer=60;
-        score+=0;
-
+        skillCooldown = 480 * multiplier;
+        skillTimer = 60;
     }else if(playableName==="Lunemi"){
-
-        skillCooldown=960;
-        skillTimer=120;
-        score+=0;
-
+        skillCooldown = 960 * multiplier;
+        skillTimer = 120;
     }else if(playableName==="Tsukina"){
-
-        skillCooldown=480;
-        skillTimer=60;
-        score+=50;
+        skillCooldown = 480 * multiplier;
+        skillTimer = 60;
+        score += 50;
         itemsCollectedCount++;
-
-}else if(playableName==="Kaleya"){
-
-    skillCooldown=1920;
-    skillTimer=120;
-    score+=0;
-
+    }else if(playableName==="Kaleya"){
+        skillCooldown = 1920 * multiplier;
+        skillTimer = 120;
     }else if(playableName==="Alvemaria"){
-
-        skillCooldown=960;
-        skillTimer=120;
-        score+=0;
-
+        skillCooldown = 960 * multiplier;
+        skillTimer = 120;
     }
 
+    if(skillLimitCount >= 3){
+        skillLimitCount = 0;
+    }
+}
+
+document.getElementById("skill").onpointerdown = (e) => {
+    if(e.pointerType === "touch") e.preventDefault();
+    triggerCharacterSkill();
 };
 
 function activateSkill(){
-
-    if(chapter===1.5){
-
-        chapter15Skill();
-
-        return;
-
-    }
-
-    if(skillCooldown>0) return;
-
-if(playableName==="Renka"){
-
-        skillCooldown=960;
-        skillTimer=120;
-        score+=0;
-
-}else if(playableName==="Milipsar"){
-
-    skillCooldown=960;
-    skillTimer=60;
-    score+=0;
-
-}else if(playableName==="Merivelle"){
-
-    skillCooldown=960;
-    skillTimer=60;
-    score+=0;
-
-}else if(playableName==="Tsuyume"){
-
-    skillCooldown=960;
-    skillTimer=120;
-    score+=0;
-
-}else if(playableName==="Richiko"){
-
-        skillCooldown=960;
-        skillTimer=60;
-        score+=0;
-
-}else if(playableName==="Rinnie"){
-
-        skillCooldown=960;
-        skillTimer=120;
-        score+=0;
-
-    }else if(playableName==="Yumei"){
-
-        skillCooldown=480;
-        skillTimer=60;
-        score+=0;
-
-    }else if(playableName==="Lunemi"){
-
-        skillCooldown=960;
-        skillTimer=120;
-        score+=0;
-
-    }else if(playableName==="Tsukina"){
-
-        skillCooldown=480;
-        skillTimer=60;
-        score+=50;
-        itemsCollectedCount++;
-
-}else if(playableName==="Kaleya"){
-
-    skillCooldown=1920;
-    skillTimer=120;
-    score+=0;
-
-    }else if(playableName==="Alvemaria"){
-
-        skillCooldown=960;
-        skillTimer=120;
-        score+=0;
-
-    }
-
+    triggerCharacterSkill();
 }
 
 canvas.onpointerdown=()=>{
