@@ -638,7 +638,7 @@ else if(stage===6){
         frame=0;
     }
 
-let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.2)?1500:boss.hp<=Math.floor(boss.maxHp*0.4)?1200:boss.hp<=Math.floor(boss.maxHp*0.6)?900:boss.hp<=Math.floor(boss.maxHp*0.8)?600:300);
+let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.2)?1380:boss.hp<=Math.floor(boss.maxHp*0.4)?1080:boss.hp<=Math.floor(boss.maxHp*0.6)?780:boss.hp<=Math.floor(boss.maxHp*0.8)?480:300);
 
     if(cycle<300){
 
@@ -664,7 +664,7 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.2)?1500:boss.hp<=Math.floor(bo
 
     }
 
-    else if(cycle<600){
+    else if(cycle<480){
 
         if(frame%1===0){
 
@@ -698,7 +698,7 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.2)?1500:boss.hp<=Math.floor(bo
 
 }
 
-else if(cycle<900){
+else if(cycle<780){
 
         if(frame%12===0){
 
@@ -742,7 +742,7 @@ else if(cycle<900){
         }
 
 }
-else if(cycle<1200){
+else if(cycle<1080){
 
         if(frame%12===0){
 
