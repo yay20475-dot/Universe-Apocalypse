@@ -821,10 +821,12 @@ let randomValue=Math.floor(Math.random()*7)+4;
         for(let i=0;i<48;i++){
 
             let a=angle+i*Math.PI*2/48;
+        let spawnAngle=Math.random()*Math.PI*2;
+        let spawnDist=Math.random()*96;
 
             enemyBullets.push({
-                x:boss.x,
-                y:boss.y,
+            x:boss.x+Math.cos(spawnAngle)*spawnDist,
+            y:boss.y+Math.sin(spawnAngle)*spawnDist,
                 vx:Math.cos(a)*randomValue,
                 vy:Math.sin(a)*randomValue,
                 r:5
