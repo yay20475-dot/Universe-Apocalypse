@@ -811,7 +811,7 @@ else if(cycle<1200){
             }
 
         }
-if(serialDeath){
+if(cycle>=1350 && serialDeath){
     if(cycle%10===0){
 
         let angle=Math.random()*Math.PI*2;
@@ -833,7 +833,6 @@ if(serialDeath){
 }
 }
 }
-
 }
 
 else if(stage===7){
