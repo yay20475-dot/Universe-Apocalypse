@@ -1776,9 +1776,9 @@ function startBossDialogue(stage,type){
     if(!lines || lines.length===0)
         return;
 
-    const midBossStages = [7, 15.5, 22.5, 29.5, 36.5, 43.5, 44.5, 51.5, 53, 60.5];
+    const removeBossStages = [6, 7, 8, 15, 15.5, 16, 22, 22.5, 23, 29, 29.5, 30, 36, 36.5, 37, 43, 43.5, 44, 44.5, 45, 51, 51.5, 52, 53, 54, 60, 60.5, 61];
 
-    if(type === "defeat" && !midBossStages.includes(stage)){
+    if(type === "defeat" && !removeBossStages.includes(stage)){
         blackBgOnDefeat = true;
     }
 
