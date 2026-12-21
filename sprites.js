@@ -199,6 +199,7 @@ akumaboshiCanvas.height = 48;
     const p = {
         '.': null,
         'k': '#000000',
+        'c': '#0e0e14',
         'b': '#1c1c28',
         'g': '#35354a',
         's': '#ffe0bd'
@@ -206,10 +207,10 @@ akumaboshiCanvas.height = 48;
 
     const sprite = [
         "...........kkkkkkkkkk...........",
-        "...........kbkkbbkkbk...........",
-        "...........kbkkbbkkbk...........",
-        "...........kbbbbbbbbk...........",
-        "...........kbbbbbbbbk...........",
+        "...........kcckcckcck...........",
+        "...........kcckcckcck...........",
+        "...........kcccccccck...........",
+        "...........kcccccccck...........",
         "...........kbbssssbbk...........",
         "...........kbkksskkbk...........",
         "...........kbkksskkbk...........",
