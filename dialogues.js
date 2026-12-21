@@ -111,7 +111,7 @@ const bossDialogues={
         encounter:{
             Renka:[
                 ["Serial","You defeated Seraphel."],
-                ["Renka","That giant eye? Yes, I'm defeated him! And you're the Angel of Death on Heaven!"],
+                ["Renka","That giant eye? Yes, I'm defeated Seraphel! And you're the Angel of Death on Heaven!"],
                 ["Serial","Yes, I have come to deliver your final judgment, death for humans."]
             ]
         },
@@ -120,8 +120,8 @@ const bossDialogues={
             Renka:[
                 ["Serial","You survived."],
                 ["Renka","I'm strong!"],
-                ["Serial","I'm just help Seraphel a bit. He said that human beings need to get judgment, but perhaps that isn't quite right anymore."],
-                ["Renka","He realized it too when I defeated him!"]
+                ["Serial","I'm just help Seraphel a bit. Seraphel said that human beings need to get judgment, but perhaps that isn't quite right anymore."],
+                ["Renka","Seraphel realized it too when I defeated it!"]
             ]
 }
         },
