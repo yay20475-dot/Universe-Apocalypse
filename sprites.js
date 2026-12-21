@@ -148,14 +148,12 @@ const p = {
 
 const sprite = [
 "............kkkkkkkk............",
-"........kkkkwwwwwwwwkkkk........",
-"......kkwwwwwwwwwwwwwwwwkk......",
-"....kkwwwwwwwwkkkkwwwwwwwwkk....",
-"...kwwwwwwwwwkbbbbkwwwwwwwwwk...",
-"..kwwwwwwwwwkbbssbbkwwwwwwwwwk..",
-".kwwwwwwwwwkbbssssbbkwwwwwwwwwk.",
-"kwwwwwwwwwwkbeesseebkwwwwwwwwwwk",
-"kwwwwwwwwwwkbeesseebkwwwwwwwwwwk",
+"........kkkkwwkkkkwwkkkk........",
+"......kkwwwwwkbbbbkwwwwwkk......",
+"....kwwwwwwwkbbssbbkwwwwwwwk....",
+"...kwwwwwwwkbbssssbbkwwwwwwwk...",
+"..kwwwwwwwwkbeesseebkwwwwwwwwk..",
+".kwwwwwwwwwkbeesseebkwwwwwwwwwk.",
 "kwwwwwwwwwwkbssssssbkwwwwwwwwwwk",
 "kwwwwwwwwwwkbbssssbbkwwwwwwwwwwk",
 "kwwwwwwwwwwkbbbssbbbkwwwwwwwwwwk",
@@ -171,13 +169,11 @@ const sprite = [
 "kwwwwwwwwwwwksskksskwwwwwwwwwwwk",
 "kwwwwwwwwwwwksskksskwwwwwwwwwwwk",
 "kwwwwwwwwwwwksskksskwwwwwwwwwwwk",
-"kwwwwwwwwwwwksskksskwwwwwwwwwwwk",
-"kwwwwwwwwwwwksskksskwwwwwwwwwwwk",
 ".kwwwwwwwwwwksskksskwwwwwwwwwwk.",
 "..kwwwwwwwwwksskksskwwwwwwwwwk..",
-"...kwwwwwwwwkkkkkkkkwwwwwwwwk...",
-"....kkwwwwwwwwwwwwwwwwwwwwkk....",
-"......kkwwwwwwwwwwwwwwwwkk......",
+"...kwwwwwwwwksskksskwwwwwwwwk...",
+"....kwwwwwwwksskksskwwwwwwwk....",
+"......kkwwwwkkkkkkkkwwwwkk......",
 "........kkkkkkkkkkkkkkkk........"
 ];
 
