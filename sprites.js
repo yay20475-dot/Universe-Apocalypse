@@ -56,11 +56,11 @@ renkaPlayableCanvas.height = 48;
     });
 })();
 
-const celeshiraPlayableCanvas = document.createElement("canvas");
-celeshiraPlayableCanvas.width = 32;
-celeshiraPlayableCanvas.height = 48;
+const celeshiraCanvas = document.createElement("canvas");
+celeshiraCanvas.width = 32;
+celeshiraCanvas.height = 48;
 (function() {
-    const cCtx = celeshiraPlayableCanvas.getContext("2d");
+    const cCtx = celeshiraCanvas.getContext("2d");
     const p = {
         '.': null,
         'k': '#000000',
