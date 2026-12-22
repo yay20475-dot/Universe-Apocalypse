@@ -814,7 +814,7 @@ if(!serialDeath){
         }
         }
 if(serialDeath){
-    if(cycle%10===0){
+    if(cycle%5===0){
     let shot=Math.floor(frame/10)%2;
     let bulletRadius=shot===0?5:9;
         let angle=Math.random()*Math.PI*2;
