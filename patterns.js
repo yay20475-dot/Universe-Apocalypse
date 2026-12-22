@@ -949,11 +949,6 @@ else if(stage===8){
 
 let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.1)?1800:boss.hp<=Math.floor(boss.maxHp*0.2)?1620:boss.hp<=Math.floor(boss.maxHp*0.3)?1440:boss.hp<=Math.floor(boss.maxHp*0.4)?1260:boss.hp<=Math.floor(boss.maxHp*0.5)?1080:boss.hp<=Math.floor(boss.maxHp*0.6)?900:boss.hp<=Math.floor(boss.maxHp*0.7)?720:boss.hp<=Math.floor(boss.maxHp*0.8)?540:boss.hp<=Math.floor(boss.maxHp*0.9)?360:180);
 
-
-    // =================================================
-    // PATTERN 1 - SLASH NGANG
-    // =================================================
-
     if(cycle<180){
 
         if(frame%15===0){
@@ -976,11 +971,6 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.1)?1800:boss.hp<=Math.floor(bo
 
     }
 
-
-    // =================================================
-    // PATTERN 2 - SLASH CHÉO XUỐNG
-    // =================================================
-
     else if(cycle<360){
 
         if(frame%25===0){
@@ -1000,11 +990,6 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.1)?1800:boss.hp<=Math.floor(bo
         }
 
     }
-
-
-    // =================================================
-    // PATTERN 3 - SLASH CHÉO LÊN + AIM
-    // =================================================
 
     else if(cycle<540){
 
@@ -1048,12 +1033,6 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.1)?1800:boss.hp<=Math.floor(bo
         }
 
     }
-
-
-    // =================================================
-    // PATTERN 4 - DOUBLE HORIZONTAL SLASH
-    // CHÉM NGANG HAI LƯỢT
-    // =================================================
 
     else if(cycle<720){
 
@@ -1099,12 +1078,6 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.1)?1800:boss.hp<=Math.floor(bo
 
     }
 
-
-    // =================================================
-    // PATTERN 5 - VERTICAL SLASH
-    // CHÉM DỌC
-    // =================================================
-
     else if(cycle<900){
 
         if(frame%22===0){
@@ -1132,12 +1105,6 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.1)?1800:boss.hp<=Math.floor(bo
         }
 
     }
-
-
-    // =================================================
-    // PATTERN 6 - CROSS SLASH
-    // CHÉM HÌNH X
-    // =================================================
 
     else if(cycle<1080){
 
@@ -1208,12 +1175,6 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.1)?1800:boss.hp<=Math.floor(bo
 
     }
 
-
-    // =================================================
-    // PATTERN 8 - MULTI SLASH
-    // NHIỀU NHÁT CHÉM SONG SONG
-    // =================================================
-
     else if(cycle<1440){
 
         if(frame%28===0){
@@ -1274,17 +1235,10 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.1)?1800:boss.hp<=Math.floor(bo
 
     }
 
-
-    // =================================================
-    // PATTERN 10 - FINAL SLASH
-    // CHÉM LIÊN HOÀN
-    // =================================================
-
     else{
 
         if(frame%12===0){
 
-            // Chém ngang
             let y=
                 Math.random()*
                 canvas.height;
@@ -1305,8 +1259,6 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.1)?1800:boss.hp<=Math.floor(bo
 
             }
 
-
-            // Chém chéo
             if(frame%24===0){
 
                 for(let i=0;i<30;i++){
@@ -1989,7 +1941,6 @@ else if(stage===14){
 
 let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.3)?720:boss.hp<=Math.floor(boss.maxHp*0.6)?480:240);
 
-    // Pattern 1 - Vine Wheel
     if(cycle<240){
 
         if(frame%18===0){
@@ -2018,7 +1969,6 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.3)?720:boss.hp<=Math.floor(bos
 
     }
 
-    // Pattern 2 - Vine Cage
 else if(cycle<480){
 
         if(frame%35===0){
@@ -2051,7 +2001,6 @@ else if(cycle<480){
 
     }
 
-    // Pattern 3 - Star Student
     else{
 
         if(frame%12===0){
@@ -2257,29 +2206,36 @@ if(boss.y>=100 && skillTimer===0 && cycle>=720 && cycle<840){
         boss.x+=(targetX-boss.x)*0.03;
         boss.y+=(targetY-boss.y)*0.03;
 }
-if(frame%1===0){
-    let base=-Math.PI/2;
+if (frame % 1 === 0) {
+    let base = -Math.PI / 2;
+    let base2 = Math.PI / 2;
 
-    for(let i=0;i<2;i++){
-        let a=base+frame*0.05*(i===0?1:-1);
-        let base2=Math.PI/2;
+    for (let i = 0; i < 2; i++) {
 
-        let diff=Math.atan2(Math.sin(a-base2),Math.cos(a-base2));
+        for (let offset of [-0.5, 0]) {
+            let t = frame + offset;
+            let a = base + t * 0.05 * (i === 0 ? 1 : -1);
+            let diff = Math.atan2(Math.sin(a - base2), Math.cos(a - base2));
 
-        while(Math.abs(diff)<=5*Math.PI/180){
-            a+=i===0?0.01:-0.01;
-            diff=Math.atan2(Math.sin(a-base2),Math.cos(a-base2));
+            while (Math.abs(diff) <= 5 * Math.PI / 180) {
+                a += i === 0 ? 0.01 : -0.01;
+                diff = Math.atan2(Math.sin(a - base2), Math.cos(a - base2));
+            }
+
+            let vx = Math.cos(a) * 5;
+            let vy = Math.sin(a) * 5;
+
+            let traveled = -offset; 
+
+            enemyBullets.push({
+                x: boss.x + vx * traveled,
+                y: boss.y + vy * traveled,
+                vx: vx,
+                vy: vy,
+                r: 5
+            });
         }
-
-        enemyBullets.push({
-            x:boss.x,
-            y:boss.y,
-            vx:Math.cos(a)*5,
-            vy:Math.sin(a)*5,
-            r:5
-        });
     }
-}
 }
 if(cycle>=840){
     if(frame%10===0){
