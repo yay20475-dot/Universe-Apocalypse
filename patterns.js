@@ -814,22 +814,21 @@ if(!serialDeath){
         }
         }
 if(serialDeath){
-    if(cycle%5===0){
-
+    if(cycle%10===0){
+    let shot=Math.floor(frame/10)%2;
+    let bulletRadius=shot===0?5:9;
         let angle=Math.random()*Math.PI*2;
-let randomValue=Math.floor(Math.random()*7)+4;
-        for(let i=0;i<48;i++){
 
-            let a=angle+i*Math.PI*2/48;
-        let spawnAngle=Math.random()*Math.PI*2;
-        let spawnDist=Math.random()*96;
+        for(let i=0;i<64;i++){
+
+            let a=angle+i*Math.PI*2/64;
 
             enemyBullets.push({
-            x:boss.x+Math.cos(spawnAngle)*spawnDist,
-            y:boss.y+Math.sin(spawnAngle)*spawnDist,
-                vx:Math.cos(a)*randomValue,
-                vy:Math.sin(a)*randomValue,
-                r:5
+            x:boss.x,
+            y:boss.y,
+                vx:Math.cos(a)*10,
+                vy:Math.sin(a)*10,
+                r:bulletRadius
             });
 
         }
