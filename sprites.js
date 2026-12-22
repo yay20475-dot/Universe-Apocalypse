@@ -56,6 +56,63 @@ renkaPlayableCanvas.height = 48;
     });
 })();
 
+const celeshiraPlayableCanvas = document.createElement("canvas");
+celeshiraPlayableCanvas.width = 32;
+celeshiraPlayableCanvas.height = 48;
+(function() {
+    const cCtx = celeshiraPlayableCanvas.getContext("2d");
+    const p = {
+        '.': null,
+        'k': '#000000',
+        'b': '#1688f0',
+        'e': '#1f94ff',
+        's': '#ffe0bd',
+        'w': '#ffffff',
+        'g': '#7c7c7c',
+        'h': '#1c1c28'
+    };
+
+    const sprite = [
+        "............kkkkkkkk............",
+        "..kkk.......kbbbbbbk.......kkk..",
+        ".kwwwk.....kbbbssbbbk.....kwwwk.",
+        "kwwwwwk....kbbssssbbk....kwwwwwk",
+        "kwwwwwk....kbeesseebk....kwwwwwk",
+        "kwwwwwk....kbeesseebk....kwwwwwk",
+        ".kwwwk.....kbssssssbk.....kwwwk.",
+        "..kwk......kbbssssbbk......kwk..",
+        "..kwk......kbbbssbbbk......kwk..",
+        "..kwk......kwwwwwwwwk......kwk..",
+        "...k......kwbwwwwwwwk.......k...",
+        ".......kkkskbwwwwwwsk...........",
+        ".......kgskkbbwwwwbsk...........",
+        ".......ksk.kbbwwwwbsk...........",
+        ".......kgk.kbbwwwwbsk...........",
+        ".....kkkkkkkkwwwwwwsk...........",
+        ".....kgggggkwwwwwwwwk............",
+        ".....kkkkkkkkkkkkkkk............",
+        "......kgkgk.ksskkssk............",
+        "......kgkgk.ksskkssk............",
+        "......kgkgk.ksskkssk............",
+        "......kgkgk.ksskkssk............",
+        "......kgkgk.ksskkssk............",
+        "......kgkgk.ksskkssk............",
+        "......kgkgk.ksskkssk............",
+        "......kgkgk.kkkkkkkk............",
+        ".......kkk..khhkkhhk............",
+        "........k...kkkkkkkk............"
+    ];
+
+    sprite.forEach((row, y) => {
+        [...row].forEach((ch, x) => {
+            if (p[ch]) {
+                cCtx.fillStyle = p[ch];
+                cCtx.fillRect(x, y, 1, 1);
+            }
+        });
+    });
+})();
+
 const merivellePlayableCanvas = document.createElement("canvas");
 merivellePlayableCanvas.width = 32;
 merivellePlayableCanvas.height = 48;
@@ -326,9 +383,6 @@ imgSimimo.src = "https://i.ibb.co/tkQptkM/image.png";
 
 const imgJinrou = new Image();
 imgJinrou.src = "https://i.ibb.co/Tq7DG4Pz/image.png";
-
-const imgCeleshira = new Image();
-imgCeleshira.src = "https://i.ibb.co/21KFy5nX/image.png";
 
 const imgSeraphel = new Image();
 imgSeraphel.src = "https://i.ibb.co/jPRfVj2N/image.png";
