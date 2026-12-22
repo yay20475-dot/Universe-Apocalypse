@@ -9143,7 +9143,7 @@ img=imgSimimo;
 }else if(stage===3){
 img=imgJinrou;
 }else if(stage===4){
-img=imgCeleshira;
+img=celeshiraCanvas;
 }else if(stage===5){
 img=imgSeraphel;
 }else if(stage===6){
@@ -9311,7 +9311,7 @@ ctx.transform(1,bSkewX,-bSkewX,1,0,0);
 ctx.drawImage(img,-48,-48,96,96);
 ctx.restore();
 }else{
-if(stage===29.5 || stage===60){
+if(stage===4 || stage===29.5 || stage===60){
 ctx.drawImage(img,boss.x-32,boss.y-48,64,96);
 }else{
 ctx.drawImage(img,boss.x-48,boss.y-48,96,96);
