@@ -2237,6 +2237,7 @@ if (frame % 1 === 0) {
         }
     }
 }
+}
 if(cycle>=840){
     if(frame%10===0){
         let base=Math.PI/2;
