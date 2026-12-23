@@ -4031,38 +4031,32 @@ function drawChapter15Bullet(b){
 }
 
 function drawChapter15(){
-if((chapter15BossData.name==="Naruya" && chapter15BossData.img===imgNaruya && chapter15BossData.type==="night" && ch15Boss.hp>Math.floor(ch15Boss.maxHp*0.5)) || stage===2.5 || stage===3.5){
-
-    ctx.drawImage(
-        imgNightForest,
-        0,
-        0,
-        canvas.width,
-        canvas.height
-    );
-
-}
-else if(stage===4.5 || stage===5.5 || stage===6.5 || stage===9){
-
-    ctx.drawImage(
-        imgDream,
-        0,
-        0,
-        canvas.width,
-        canvas.height
-    );
-
-}
-else{
-    ctx.fillStyle="#000";
-
-    ctx.fillRect(
-        0,
-        0,
-        canvas.width,
-        canvas.height
-    );
-}
+    if(ch15Boss && ch15Boss.name === "Naruya" && ch15Boss.hp < Math.floor(ch15Boss.maxHp * 0.5)){
+        ctx.fillStyle = "#000";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+    else if(stage === 1.5 || stage === 2.5 || stage === 3.5){
+        ctx.drawImage(
+            imgNightForest,
+            0,
+            0,
+            canvas.width,
+            canvas.height
+        );
+    }
+    else if(stage === 4.5 || stage === 5.5 || stage === 6.5 || stage === 9){
+        ctx.drawImage(
+            imgDream,
+            0,
+            0,
+            canvas.width,
+            canvas.height
+        );
+    }
+    else{
+        ctx.fillStyle = "#000";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
 
     ctx.fillStyle="#888";
 
