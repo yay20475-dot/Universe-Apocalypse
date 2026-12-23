@@ -1917,16 +1917,16 @@ const chapter15BossData={
         name:"Velsira",
         img:imgVelsira,
         type:"blood",
-        hp:10,
-        maxHp:10
+        hp:20,
+        maxHp:20
     },
 
     "3.5":{
         name:"Milipsar",
         img:imgMilipsar,
         type:"star",
-        hp:10,
-        maxHp:10
+        hp:30,
+        maxHp:30
     },
 
     "4.5":{
@@ -1941,8 +1941,8 @@ const chapter15BossData={
         name:"Mireika",
         img:imgMireika,
         type:"chase",
-        hp:40,
-        maxHp:40
+        hp:50,
+        maxHp:50
     },
 
     "6.5":{
@@ -4031,7 +4031,7 @@ function drawChapter15Bullet(b){
 }
 
 function drawChapter15(){
-if((stage===1.5 && ch15Boss.hp>=5) || stage===2.5 || stage===3.5){
+if((chapter15BossData.name==="Naruya" && ch15Boss.hp>=5) || stage===2.5 || stage===3.5){
 
     ctx.drawImage(
         imgNightForest,
