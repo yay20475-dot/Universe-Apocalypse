@@ -1903,35 +1903,65 @@ const chapter15BossHp = (currentStage) => {
     if (currentStage === 5.5) return 50;
     return 10;
 };
-function chapter15CurrentBoss(){
-    let id = stage.toFixed(1);
+const chapter15BossData={
 
-    if(stage===1.5 || stage===2.5 || stage===3.5){
-        if(ch15BossPool13.length>0){
-            let idx=Math.floor(Math.random()*ch15BossPool13.length);
-            id=ch15BossPool13.splice(idx,1)[0];
-        }
-    }else if(stage===4.5 || stage===5.5){
-        if(ch15BossPool45.length>0){
-            let idx=Math.floor(Math.random()*ch15BossPool45.length);
-            id=ch15BossPool45.splice(idx,1)[0];
-        }
+    "1.5":{
+        name:"Naruya",
+        img:imgNaruya,
+        type:"night",
+        hp:10,
+        maxHp:10
+    },
+
+    "2.5":{
+        name:"Velsira",
+        img:imgVelsira,
+        type:"blood",
+        hp:10,
+        maxHp:10
+    },
+
+    "3.5":{
+        name:"Milipsar",
+        img:imgMilipsar,
+        type:"star",
+        hp:10,
+        maxHp:10
+    },
+
+    "4.5":{
+        name:"Yoruto",
+        img:imgYoruto,
+        type:"gentle",
+        hp:40,
+        maxHp:40
+    },
+
+    "5.5":{
+        name:"Mireika",
+        img:imgMireika,
+        type:"chase",
+        hp:40,
+        maxHp:40
+    },
+
+    "6.5":{
+        name:"Tsuyume",
+        img:imgTsuyume,
+        type:"dream",
+        hp:60,
+        maxHp:60
+    },
+
+    "9.0":{
+        name:"Kurozen",
+        img:imgKurozen,
+        type:"dark",
+        hp:75,
+        maxHp:75
     }
 
-    let base = chapter15BossData[id];
-    if(!base) return null;
-
-    let finalHp = typeof base.hp === "function" ? base.hp(stage) : base.hp;
-
-    return {
-        id: id,
-        name: base.name,
-        img: base.img,
-        type: base.type,
-        hp: finalHp,
-        maxHp: finalHp
-    };
-}
+};
 function chapter15Reset(){
 
     chapter15Mode=(chapter===1.5);
@@ -2014,7 +2044,35 @@ aiLevel:
 
     startBossDialogue(parseFloat(ch15Boss.id),"encounter");
 }
+function chapter15CurrentBoss(){
+    let id = stage.toFixed(1);
 
+    if(stage===1.5 || stage===2.5 || stage===3.5){
+        if(ch15BossPool13.length>0){
+            let idx=Math.floor(Math.random()*ch15BossPool13.length);
+            id=ch15BossPool13.splice(idx,1)[0];
+        }
+    }else if(stage===4.5 || stage===5.5){
+        if(ch15BossPool45.length>0){
+            let idx=Math.floor(Math.random()*ch15BossPool45.length);
+            id=ch15BossPool45.splice(idx,1)[0];
+        }
+    }
+
+    let base = chapter15BossData[id];
+    if(!base) return null;
+
+    let finalHp = typeof base.hp === "function" ? base.hp(stage) : base.hp;
+
+    return {
+        id: id,
+        name: base.name,
+        img: base.img,
+        type: base.type,
+        hp: finalHp,
+        maxHp: finalHp
+    };
+}
 function chapter15SpawnPlayerTrash(){
 
     let difficulty=
