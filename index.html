@@ -397,7 +397,7 @@ let uhmActive = false;
 
 let extraStage = localStorage.getItem("ua_extra") === "1" || localStorage.getItem("ua_extra1_5") === "1" || localStorage.getItem("ua_extra2") === "1" || localStorage.getItem("ua_extra3") === "1" || localStorage.getItem("ua_extra4") === "1" || localStorage.getItem("ua_extra5") === "1" || localStorage.getItem("ua_extra6") === "1" || localStorage.getItem("ua_extra7") === "1" || localStorage.getItem("ua_extra8") === "1";
 let extra2Stage = localStorage.getItem("ua_extraS") === "1";
-
+let playableName="Renka";
 const extraBtn = document.getElementById("extraBtn");
 extraBtn.disabled = localStorage.getItem("ua_extra_" + playableName) !== "1";
 const extra2Btn =
@@ -517,7 +517,6 @@ if(playableName==="Renka"){
 
 }
 
-let playableName="Renka";
 let playableImg=renkaPlayableCanvas;
 let playableUnlock =
     localStorage.getItem("ua_playableUnlock") === "1";
