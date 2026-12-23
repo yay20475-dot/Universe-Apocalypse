@@ -1895,12 +1895,12 @@ const CH15_SPLIT = 200;
 
 let ch15Transition=false;
 let ch15NextStageValue=null;
-const chapter15BossHp = (currentStage) => {
-    if (currentStage === 1.5) return 10;
-    if (currentStage === 2.5) return 20;
-    if (currentStage === 3.5) return 30;
-    if (currentStage === 4.5) return 40;
-    if (currentStage === 5.5) return 50;
+const chapter15BossHp = (stage) => {
+    if (stage === 1.5) return 10;
+    if (stage === 2.5) return 20;
+    if (stage === 3.5) return 30;
+    if (stage === 4.5) return 40;
+    if (stage === 5.5) return 50;
     return 10;
 };
 const chapter15BossData={
@@ -1909,40 +1909,40 @@ const chapter15BossData={
         name:"Naruya",
         img:imgNaruya,
         type:"night",
-        hp:10,
-        maxHp:10
+        hp:chapter15BossHp,
+        maxHp:chapter15BossHp
     },
 
     "2.5":{
         name:"Velsira",
         img:imgVelsira,
         type:"blood",
-        hp:20,
-        maxHp:20
+        hp:chapter15BossHp,
+        maxHp:chapter15BossHp
     },
 
     "3.5":{
         name:"Milipsar",
         img:imgMilipsar,
         type:"star",
-        hp:30,
-        maxHp:30
+        hp:chapter15BossHp,
+        maxHp:chapter15BossHp
     },
 
     "4.5":{
         name:"Yoruto",
         img:imgYoruto,
         type:"gentle",
-        hp:40,
-        maxHp:40
+        hp:chapter15BossHp,
+        maxHp:chapter15BossHp
     },
 
     "5.5":{
         name:"Mireika",
         img:imgMireika,
         type:"chase",
-        hp:50,
-        maxHp:50
+        hp:chapter15BossHp,
+        maxHp:chapter15BossHp
     },
 
     "6.5":{
@@ -2062,7 +2062,7 @@ function chapter15CurrentBoss(){
     let base = chapter15BossData[id];
     if(!base) return null;
 
-    let finalHp = chapter15BossHp;
+    let finalHp = typeof base.hp === "function" ? base.hp(stage) : base.hp;
 
     return {
         id: id,
