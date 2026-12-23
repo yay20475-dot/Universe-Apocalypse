@@ -2062,7 +2062,7 @@ function chapter15CurrentBoss(){
     let base = chapter15BossData[id];
     if(!base) return null;
 
-    let finalHp = typeof base.hp === "function" ? base.hp(stage) : base.hp;
+    let finalHp = chapter15BossHp;
 
     return {
         id: id,
