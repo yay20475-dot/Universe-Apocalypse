@@ -140,6 +140,7 @@ canvas{
 }
 
 #controls button,
+#shot,
 #skill{
     position:absolute;
     width:56px;
@@ -181,6 +182,16 @@ canvas{
 #down{
     left:62px;
     top:124px;
+}
+
+#shot{
+    position:fixed;
+    right:18px;
+    bottom:28px;
+    width:90px;
+    height:90px;
+    font-size:18px;
+    pointer-events:auto;
 }
 
 #skill{
@@ -264,6 +275,7 @@ button:active{
 <button id="down">▼</button>
 
 </div>
+<button id="shot">SHOT</button>
 <button id="skill">SKILL</button>
 
 <script src="sprites.js"></script>
@@ -560,6 +572,8 @@ let moveUp=false;
 let moveDown=false;
 let moveLeft=false;
 let moveRight=false;
+let isShooting=false;
+let shotCooldown=0;
 
 function bindButton(id,key){
 
@@ -587,6 +601,15 @@ bindButton("down","down");
 bindButton("left","left");
 bindButton("right","right");
 
+const shotBtn=document.getElementById("shot");
+shotBtn.onpointerdown=(e)=>{
+    if(e.pointerType==="touch") e.preventDefault();
+    isShooting=true;
+};
+shotBtn.onpointerup=
+shotBtn.onpointerleave=
+shotBtn.onpointercancel=()=>isShooting=false;
+
 document.addEventListener("keydown",e=>{
 
     if([
@@ -608,8 +631,10 @@ document.addEventListener("keydown",e=>{
 
         if(dialogueActive){
             nextDialogue();
+            return;
         }
 
+        isShooting=true;
         return;
     }
 
@@ -641,8 +666,11 @@ document.addEventListener("keydown",e=>{
 
 });
 
-
 document.addEventListener("keyup",e=>{
+
+    if(e.key==="z" || e.key==="Z" || e.key===" "){
+        isShooting=false;
+    }
 
     if(e.key==="w" || e.key==="W" || e.key==="8" || e.key==="ArrowUp"){
         moveUp=false;
@@ -1843,6 +1871,8 @@ let ch15PlayerLives=20;
 
 let ch15Boss=null;
 let ch15BossStage=0;
+let ch15BossPool13=[];
+let ch15BossPool45=[];
 
 let ch15PlayerBullets=[];
 let ch15EnemyBullets=[];
@@ -1926,10 +1956,6 @@ const chapter15BossData={
 
 };
 
-// =====================================================
-// RESET
-// =====================================================
-
 function chapter15Reset(){
 
     chapter15Mode=(chapter===1.5);
@@ -1943,6 +1969,8 @@ if(uhmActive){
 }
 
     ch15BossStage=0;
+    ch15BossPool13=["1.5","2.5","3.5"];
+    ch15BossPool45=["4.5","5.5"];
 
     ch15PlayerBullets.length=0;
     ch15EnemyBullets.length=0;
@@ -1967,15 +1995,13 @@ ch15SkillFlash=0;
     player.x=90;
     player.y=300;
 
-    let id=stage.toFixed(1);
-
-    let data=chapter15BossData[id];
+    let data=chapter15CurrentBoss();
 
     if(!data)
         return;
 
     ch15Boss={
-        id:id,
+        id:data.id,
         name:data.name,
         img:data.img,
         type:data.type,
@@ -2001,7 +2027,6 @@ aiLevel:
         dodgeTimer:0,
         dodgeDir:1,
 
-        // Boss chỉ dùng pattern khi skillTimer hết
         skillTimer:
             100+
             Math.random()*100,
@@ -2011,24 +2036,38 @@ aiLevel:
         moveTargetY:300
     };
 
-    startBossDialogue(stage,"encounter");
+    startBossDialogue(parseFloat(ch15Boss.id),"encounter");
 }
-
-// =====================================================
-// GET CURRENT BOSS
-// =====================================================
 
 function chapter15CurrentBoss(){
 
     let id=stage.toFixed(1);
 
-    return chapter15BossData[id] || null;
+    if(stage===1.5 || stage===2.5 || stage===3.5){
+        if(ch15BossPool13.length>0){
+            let idx=Math.floor(Math.random()*ch15BossPool13.length);
+            id=ch15BossPool13.splice(idx,1)[0];
+        }
+    }else if(stage===4.5 || stage===5.5){
+        if(ch15BossPool45.length>0){
+            let idx=Math.floor(Math.random()*ch15BossPool45.length);
+            id=ch15BossPool45.splice(idx,1)[0];
+        }
+    }
+
+    let base=chapter15BossData[id];
+    if(!base) return null;
+
+    return {
+        id:id,
+        name:base.name,
+        img:base.img,
+        type:base.type,
+        hp:base.hp,
+        maxHp:base.maxHp
+    };
 
 }
-
-// =====================================================
-// SPAWN PLAYER-SIDE TRASH
-// =====================================================
 
 function chapter15SpawnPlayerTrash(){
 
@@ -2065,11 +2104,6 @@ function chapter15SpawnPlayerTrash(){
 
 }
 
-// =====================================================
-// SPAWN ENEMY-SIDE TRASH
-// RƠI TỪ TRÊN XUỐNG
-// =====================================================
-
 function chapter15SpawnEnemyTrash(){
 
     let difficulty=
@@ -2085,14 +2119,12 @@ function chapter15SpawnEnemyTrash(){
 
 x:40+Math.random()*120,
 
-        // Spawn ở phía trên màn hình
         y:-20,
 
         vx:
             (Math.random()<0.5?-1:1)*
             (0.25+difficulty*0.05),
 
-        // Rơi xuống
         vy:
             1.2+
             Math.random()*0.8+
@@ -2106,11 +2138,6 @@ x:40+Math.random()*120,
     });
 
 }
-
-// =====================================================
-// ENEMY BOT MOVE
-// BOSS ĐI ĐƯỢC CẢ X + Y
-// =====================================================
 
 function chapter15EnemyMove(){
 
@@ -2317,11 +2344,6 @@ function chapter15EnemyShoot(){
 
 }
 
-// =====================================================
-// ENEMY BULLET
-// ĐẠN BÌNH THƯỜNG LUÔN ĐI THẲNG LÊN
-// =====================================================
-
 function chapter15BossBullet(x,y){
 
     let type=ch15Boss.type;
@@ -2385,11 +2407,6 @@ function chapter15BossBullet(x,y){
 
 }
 
-// =====================================================
-// BOSS PATTERNS
-// CHỈ DÙNG KHI BOSS MUỐN DÙNG SKILL
-// =====================================================
-
 function chapter15BossPattern(){
 
     if(!ch15Boss)
@@ -2410,11 +2427,6 @@ function chapter15BossPattern(){
             170-difficulty*8
         )+
         Math.random()*100;
-
-    // =================================================
-    // NIGHT - NARUYA
-    // VÒNG ĐÊM XOẮN
-    // =================================================
 
     if(type==="night"){
 
@@ -2452,7 +2464,6 @@ function chapter15BossPattern(){
 
         }
 
-        // vòng thứ hai lệch pha
         for(let i=0;i<8;i++){
 
             let a=
@@ -2477,11 +2488,6 @@ function chapter15BossPattern(){
         }
 
     }
-
-    // =================================================
-    // BLOOD - VELSIRA
-    // GIỮ NGUYÊN
-    // =================================================
 
     else if(type==="blood"){
 
@@ -2513,11 +2519,6 @@ function chapter15BossPattern(){
 
     }
 
-    // =================================================
-    // STAR - MILIPSAR
-    // HOA SAO / STAR BURST
-    // =================================================
-
     else if(type==="star"){
 
         let base=
@@ -2526,7 +2527,6 @@ function chapter15BossPattern(){
             player.x-90
             );
 
-        // quạt chính
         for(let i=-4;i<=4;i++){
 
             let a=
@@ -2551,7 +2551,6 @@ function chapter15BossPattern(){
 
         }
 
-        // tia chéo tạo hình ngôi sao
         for(let i=0;i<8;i++){
 
             let a=
@@ -2577,11 +2576,6 @@ function chapter15BossPattern(){
         }
 
     }
-
-    // =================================================
-    // GENTLE - YORUTO
-    // VÒNG LƯỢN ÊM
-    // =================================================
 
     else if(type==="gentle"){
 
@@ -2616,7 +2610,6 @@ function chapter15BossPattern(){
 
         }
 
-        // tâm phụ
         for(let i=0;i<10;i++){
 
             let a=
@@ -2642,11 +2635,6 @@ function chapter15BossPattern(){
         }
 
     }
-
-    // =================================================
-    // CHASE - MIREIKA
-    // TRUY ĐUỔI + TÁCH HƯỚNG
-    // =================================================
 
     else if(type==="chase"){
 
@@ -2702,11 +2690,6 @@ function chapter15BossPattern(){
 
     }
 
-    // =================================================
-    // DREAM - TSUYUME
-    // VÒNG MỘNG
-    // =================================================
-
     else if(type==="dream"){
 
         let rotation=
@@ -2739,7 +2722,6 @@ function chapter15BossPattern(){
 
         }
 
-        // vòng ngược chiều
         for(let i=0;i<12;i++){
 
             let a=
@@ -2768,11 +2750,6 @@ function chapter15BossPattern(){
         }
 
     }
-
-// =================================================
-// DARK - KUROZEN
-// HẮC QUANG / CROSS
-// =================================================
 
 else if(type==="dark"){
 
@@ -2848,11 +2825,6 @@ else if(type==="dark"){
 
     }
 
-    // =============================================
-    // HÌNH CHỮ X QUAY
-    // GIỮ NGUYÊN 4 VIÊN
-    // =============================================
-
     let rot=
         frame*0.04;
 
@@ -2884,10 +2856,6 @@ else if(type==="dark"){
 
 }
 
-// =====================================================
-// UPDATE ENEMY BULLETS
-// =====================================================
-
 function chapter15UpdateEnemyBullets(){
 
     for(let i=ch15EnemyBullets.length-1;i>=0;i--){
@@ -2901,7 +2869,6 @@ function chapter15UpdateEnemyBullets(){
 
         }
 
-        // MIREIKA - CHASE
         if(
             b.homing &&
             b.homingTime>0
@@ -2955,7 +2922,6 @@ function chapter15UpdateEnemyBullets(){
 
         }
 
-        // DREAM
         if(b.wave){
 
             b.waveTime+=0.08;
@@ -2985,7 +2951,6 @@ function chapter15UpdateEnemyBullets(){
 
         }
 
-        // GENTLE
         if(b.gentle){
 
             b.vx*=0.998;
@@ -3031,11 +2996,6 @@ if(b.normal){
         continue;
 
 }
-
-// =================================================
-// HIT PLAYER
-// UHM - CHAPTER 1.5
-// =================================================
 
 if(
     Math.hypot(
@@ -3105,19 +3065,13 @@ ch15Boss.y=300;
 
 }
 
-        // -----------------------------------------
-        // RESPAWN IMMEDIATELY
-        // -----------------------------------------
-
         ch15PlayerLives=1;
 
         player.x=90;
         player.y=300;
 
-        // Xóa đạn boss
         ch15EnemyBullets.length=0;
 
-        // Xóa rác phía boss đang bắn
         ch15EnemyTrash.length=0;
 
         continue;
@@ -3151,10 +3105,6 @@ if (
 
 }
 
-// =====================================================
-// UPDATE PLAYER BULLETS
-// =====================================================
-
 function chapter15UpdatePlayerBullets(){
 
     for(
@@ -3168,7 +3118,6 @@ function chapter15UpdatePlayerBullets(){
         b.x+=b.vx;
         b.y+=b.vy;
 
-        // HIT ENEMY TRASH
         for(
             let j=ch15EnemyTrash.length-1;
             j>=0;
@@ -3219,11 +3168,6 @@ if(!uhmActive){
         if(!ch15PlayerBullets[i])
             continue;
 
-// =================================================
-// HIT BOSS
-// SKILL + PLAYER TRASH BULLET
-// =================================================
-
 if(
     ch15Boss &&
     (b.skill || b.trashShot)
@@ -3244,7 +3188,7 @@ if(
         if(ch15Boss.hp<=0){
 
             startBossDialogue(
-                stage,
+                parseFloat(ch15Boss.id),
                 "defeat"
             );
 
@@ -3291,8 +3235,13 @@ if(
 
 function chapter15PlayerShoot(){
 
-    if(frame%6!==0)
+    if(shotCooldown>0)
+        shotCooldown--;
+
+    if(!isShooting || shotCooldown>0)
         return;
+
+    shotCooldown=6;
 
     let count = 4; 
 
@@ -3316,16 +3265,11 @@ function chapter15PlayerShoot(){
 
 function chapter15Skill(){
 
-    // =================================================
-    // SKILL 1 - CŨ - 5 GIÂY
-    // =================================================
-
     if(ch15SkillCooldown<=0){
 
         ch15SkillCooldown=300;
         ch15SkillFlash=20;
 
-        // Xóa đạn rác ở phía PLAYER
         for(
             let i=ch15EnemyBullets.length-1;
             i>=0;
@@ -3399,18 +3343,11 @@ function chapter15Skill(){
 
     }
 
-
-    // =================================================
-    // SKILL 2 - 10 GIÂY
-    // BẮN RẤT NHIỀU ĐẠN
-    // =================================================
-
     if(ch15SkillCooldown2<=0){
 
         ch15SkillCooldown2=600;
         ch15SkillFlash=20;
 
-        // Xóa đạn rác bên player
         for(
             let i=ch15EnemyBullets.length-1;
             i>=0;
@@ -3427,7 +3364,6 @@ function chapter15Skill(){
 
         }
 
-        // 45 đạn sao
         for(let i=0;i<45;i++){
 
             let a=
@@ -3452,7 +3388,6 @@ function chapter15Skill(){
 
         }
 
-        // 15 dây leo
         for(let i=0;i<15;i++){
 
             ch15PlayerBullets.push({
@@ -3484,18 +3419,11 @@ function chapter15Skill(){
 
     }
 
-
-    // =================================================
-    // SKILL 3 - 20 GIÂY
-    // XẢ ĐẠN CỰC NHIỀU
-    // =================================================
-
     if(ch15SkillCooldown3<=0){
 
         ch15SkillCooldown3=1200;
         ch15SkillFlash=20;
 
-        // Xóa đạn rác bên player
         for(
             let i=ch15EnemyBullets.length-1;
             i>=0;
@@ -3511,10 +3439,6 @@ function chapter15Skill(){
             }
 
         }
-
-        // =============================================
-        // 80 ĐẠN SAO - QUẠT RỘNG
-        // =============================================
 
         for(let i=0;i<80;i++){
 
@@ -3543,10 +3467,6 @@ function chapter15Skill(){
             });
 
         }
-
-        // =============================================
-        // 30 DÂY LEO
-        // =============================================
 
         for(let i=0;i<30;i++){
 
@@ -3577,10 +3497,6 @@ function chapter15Skill(){
             });
 
         }
-
-        // =============================================
-        // 20 ĐẠN SAO XOẮN
-        // =============================================
 
         for(let i=0;i<20;i++){
 
@@ -3619,14 +3535,9 @@ for(
 
     let e=ch15Trash[i];
 
-    // Rơi thẳng xuống
     e.y+=e.vy;
 
     e.fireTimer--;
-
-    // =============================================
-    // TRASH PLAYER BẮN AIM BOSS
-    // =============================================
 
     if(
         e.fireTimer<=0 &&
@@ -3652,14 +3563,12 @@ for(
 
             r:3,
 
-            // Đạn của trash
             trashShot:true
 
         });
 
     }
 
-    // Rơi khỏi màn hình thì xóa
     if(e.y>630){
 
         ch15Trash.splice(i,1);
@@ -3667,11 +3576,6 @@ for(
     }
 
 }
-
-    // =================================================
-    // ENEMY SIDE
-    // RƠI TỪ TRÊN XUỐNG
-    // =================================================
 
     for(
         let i=ch15EnemyTrash.length-1;
@@ -3684,7 +3588,6 @@ for(
         e.x+=e.vx;
         e.y+=e.vy;
 
-        // Chỉ giới hạn X
         if(e.x<225 || e.x>375)
             e.vx*=-1;
 
@@ -3719,7 +3622,6 @@ for(
 
         }
 
-        // Rơi khỏi màn hình thì xóa
         if(e.y>630){
 
             ch15EnemyTrash.splice(i,1);
@@ -3740,8 +3642,6 @@ function chapter15UpdateTransition(){
         stage=ch15NextStageValue;
 
         ch15NextStageValue=null;
-
-        startBossDialogue(stage,"encounter");
 
         ch15StageTimer=0;
         ch15BossTimer=0;
@@ -3766,7 +3666,7 @@ function chapter15UpdateTransition(){
 
         ch15Boss={
 
-            id:stage.toFixed(1),
+            id:data.id,
 
             name:data.name,
             img:data.img,
@@ -3803,16 +3703,14 @@ aiLevel:
 
         };
 
+        startBossDialogue(parseFloat(ch15Boss.id),"encounter");
+
 }
 
 function updateChapter15(){
 
     if(!chapter15Mode)
         return;
-
-    // ---------------------------------
-    // STAGE TRANSITION
-    // ---------------------------------
 
     if(ch15Transition){
 
@@ -3836,10 +3734,6 @@ if(ch15SkillCooldown3>0)
 
     if(ch15SkillFlash>0)
         ch15SkillFlash--;
-
-    // ---------------------------------
-    // SPAWN TRASH
-    // ---------------------------------
 
     if(frame%90===0)
         chapter15SpawnPlayerTrash();
@@ -3921,10 +3815,6 @@ if(
 
 }
 
-// =====================================================
-// NEXT STAGE
-// =====================================================
-
 function chapter15NextStage(){
 
     ch15EnemyBullets.length=0;
@@ -3987,17 +3877,9 @@ else if(stage===6.5){
 
     }
 
-    // ---------------------------------
-    // START TRANSITION
-    // ---------------------------------
-
     ch15Transition=true;
 
 }
-
-// =====================================================
-// LOSE
-// =====================================================
 
 function chapter15Lose(){
 
@@ -4034,10 +3916,6 @@ function chapter15ExtraWin(){
     );
 
 }
-
-// =====================================================
-// DRAW BULLET
-// =====================================================
 
 function drawChapter15Bullet(b){
 
@@ -4160,10 +4038,6 @@ function drawChapter15Bullet(b){
 
 }
 
-// =====================================================
-// DRAW CHAPTER 1.5
-// =====================================================
-
 function drawChapter15(){
 if((stage===1.5 && ch15Boss.hp>=5) || stage===2.5 || stage===3.5){
 
@@ -4197,9 +4071,6 @@ else{
         canvas.height
     );
 }
-    // =================================================
-    // DIVIDER
-    // =================================================
 
     ctx.fillStyle="#888";
 
@@ -4209,10 +4080,6 @@ else{
         2,
         canvas.height
     );
-
-    // =================================================
-    // TRASH
-    // =================================================
 
     for(const e of ch15Trash){
 
@@ -4250,23 +4117,11 @@ else{
 
     }
 
-    // =================================================
-    // PLAYER BULLETS
-    // =================================================
-
     for(const b of ch15PlayerBullets)
         drawChapter15Bullet(b);
 
-    // =================================================
-    // ENEMY BULLETS
-    // =================================================
-
     for(const b of ch15EnemyBullets)
         drawChapter15Bullet(b);
-
-    // =================================================
-    // PLAYER
-    // =================================================
 
     if(playableImg){
 
@@ -4386,10 +4241,6 @@ if(ch15Boss){
 
 }
 
-    // =================================================
-    // BOSS HP
-    // =================================================
-
     if(ch15Boss){
 
         ctx.fillStyle="#333";
@@ -4416,10 +4267,6 @@ if(ch15Boss){
         );
 
     }
-
-    // =================================================
-    // HUD LEFT
-    // =================================================
 
     ctx.fillStyle="#fff";
 
@@ -4490,10 +4337,6 @@ ctx.fillText(
 
 }
 
-    // =================================================
-    // HUD RIGHT
-    // =================================================
-
     ctx.textAlign="right";
 
     ctx.fillText(
@@ -4520,24 +4363,16 @@ ctx.fillText(
         40
     );
 
-    // ---------------------------------
-    // STAGE
-    // ---------------------------------
-
     ctx.textAlign="center";
 
     ctx.font="bold 18px monospace";
 
 ctx.fillText(
-    "CHAPTER 1.5  •  "+
+    "CHAPTER 1.5  â¢  "+
     getStageTitle(stage),
     200,
     585
 );
-
-    // =================================================
-    // SKILL FLASH
-    // =================================================
 
     if(ch15SkillFlash>0){
 
@@ -4558,10 +4393,6 @@ ctx.fillText(
 
     }
 
-    // =================================================
-    // STAGE TRANSITION SCREEN
-    // =================================================
-
     if(ch15Transition){
 
         ctx.fillStyle="#000";
@@ -4575,10 +4406,6 @@ ctx.fillText(
 
     }
 
-    // =================================================
-    // DIALOGUE BOX
-    // =================================================
-
     if(dialogueActive){
 
         let line=dialogueLines[dialogueIndex];
@@ -4590,7 +4417,6 @@ ctx.fillText(
 
             ctx.save();
 
-            // Hộp thoại
             ctx.fillStyle="rgba(0,0,0,0.9)";
 
             ctx.fillRect(
@@ -4610,7 +4436,6 @@ ctx.fillText(
                 125
             );
 
-            // Tên
             ctx.fillStyle="#fff";
             ctx.font="bold 18px monospace";
             ctx.textAlign="left";
@@ -4621,7 +4446,6 @@ ctx.fillText(
                 canvas.height-130
             );
 
-            // Nội dung
             ctx.font="15px monospace";
             ctx.textAlign="left";
 
@@ -4659,7 +4483,6 @@ ctx.fillText(
             if(current)
                 lines.push(current);
 
-            // Vẽ từng dòng
             let textY=canvas.height-110;
 
             for(let i=0;i<lines.length;i++){
@@ -4688,6 +4511,7 @@ if(moveLeft) player.x-=player.speed;
 if(moveRight) player.x+=player.speed;
 
 if(player.invulnTimer>0) player.invulnTimer--;
+if(shotCooldown>0) shotCooldown--;
 if(skillCooldown>0) skillCooldown--;
 if(skillTimer>0) skillTimer--;
 function isHitBySkillDraw(tx, ty, tr) {
@@ -6297,7 +6121,8 @@ startBossDialogue(stage,"encounter");
     }
 
 }
-if(frame%8===0){
+if(isShooting && shotCooldown<=0){
+    shotCooldown=8;
 
     let shots=1;
 
@@ -6493,7 +6318,6 @@ else if(playableName==="Yumei"){
         let target=null;
         let targetDist=Infinity;
 
-        // Tìm enemy gần nhất ở phía trên player
         for(const e of enemies){
 
             let dx=e.x-player.x;
@@ -6514,7 +6338,6 @@ else if(playableName==="Yumei"){
 
         }
 
-        // Không có enemy thì nhắm boss
         if(!target && boss){
             target=boss;
         }
@@ -6528,8 +6351,6 @@ else if(playableName==="Yumei"){
         let bulletX=player.x;
         let bulletY=player.y;
 
-
-        // Chỉ cho phép bẻ khi player thấp hơn mục tiêu
         let canTurn=false;
 
         if(target && player.y>target.y){
