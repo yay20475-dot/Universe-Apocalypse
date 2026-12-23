@@ -2015,36 +2015,6 @@ aiLevel:
     startBossDialogue(parseFloat(ch15Boss.id),"encounter");
 }
 
-function chapter15CurrentBoss(){
-
-    let id=stage.toFixed(1);
-
-    if(stage===1.5 || stage===2.5 || stage===3.5){
-        if(ch15BossPool13.length>0){
-            let idx=Math.floor(Math.random()*ch15BossPool13.length);
-            id=ch15BossPool13.splice(idx,1)[0];
-        }
-    }else if(stage===4.5 || stage===5.5){
-        if(ch15BossPool45.length>0){
-            let idx=Math.floor(Math.random()*ch15BossPool45.length);
-            id=ch15BossPool45.splice(idx,1)[0];
-        }
-    }
-
-    let base=chapter15BossData[id];
-    if(!base) return null;
-
-    return {
-        id:id,
-        name:base.name,
-        img:base.img,
-        type:base.type,
-        hp:base.hp,
-        maxHp:base.maxHp
-    };
-
-}
-
 function chapter15SpawnPlayerTrash(){
 
     let difficulty=
