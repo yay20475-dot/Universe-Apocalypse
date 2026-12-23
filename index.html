@@ -17,7 +17,7 @@ content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no
     -webkit-user-select:none;
 }
 
-canvas,#controls,#controls button,#skill{
+canvas,#controls,#controls button,#shot,#skill{
     touch-action:none;
 }
 
@@ -298,6 +298,7 @@ const defaultCanvasHeight=canvas.clientHeight;
 const zoomElements=[
     document.getElementById("controls"),
     ...document.querySelectorAll("#controls button"),
+    document.getElementById("shot"),
     document.getElementById("skill"),
     document.getElementById("hud")
 ];
