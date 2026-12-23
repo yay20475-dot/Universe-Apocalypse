@@ -3611,7 +3611,8 @@ through=false;
                     vx:Math.cos(a)*1.3,
                     vy:Math.sin(a)*1.3,
 
-                    r:5
+                    r:5,
+                    fast:true
 
                 });
 
@@ -3638,7 +3639,8 @@ through=false;
                     vx:Math.cos(a)*2,
                     vy:Math.sin(a)*2,
 
-                    r:3
+                    r:3,
+                    fast:true
 
                 });
 
@@ -3647,14 +3649,14 @@ through=false;
         }
 
         for(let b of enemyBullets){
-
+if(b.fast){
             let speed=Math.hypot(b.vx,b.vy);
 
             if(speed<6){
 
                 b.vx*=1.025;
                 b.vy*=1.025;
-
+            }
             }
 
         }
