@@ -2149,6 +2149,36 @@ function chapter15EnemyMove(){
         return;
 
     let difficulty=ch15Boss.aiLevel;
+    let speed=0.7+difficulty*0.12;
+
+    if(ch15Trash.length>0){
+
+        let target=null;
+        let maxY=-Infinity;
+
+        for(const e of ch15Trash){
+            if(e.y>maxY && e.y<ch15Boss.y){
+                maxY=e.y;
+                target=e;
+            }
+        }
+
+        if(target){
+            let dx=target.x-ch15Boss.x;
+            if(Math.abs(dx)>4){
+                ch15Boss.x+=Math.sign(dx)*speed;
+            }
+
+            let preferredY=Math.max(320,target.y+120);
+            preferredY=Math.min(550,preferredY);
+            let dy=preferredY-ch15Boss.y;
+            if(Math.abs(dy)>4){
+                ch15Boss.y+=Math.sign(dy)*speed;
+            }
+            return;
+        }
+
+    }
 
     ch15Boss.moveTimer--;
 
@@ -2179,10 +2209,6 @@ function chapter15EnemyMove(){
     let dist=Math.hypot(dx,dy);
 
     if(dist>2){
-
-        let speed=
-            0.7+
-            difficulty*0.12;
 
         ch15Boss.x+=
             dx/dist*speed;
