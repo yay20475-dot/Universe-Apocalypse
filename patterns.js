@@ -11927,25 +11927,26 @@ r:6
             boss.x=canvas.width/2;
             boss.y=canvas.height/2;
         }
-        if(frame%16===0){
-            let base=Math.atan2(player.y-boss.y,player.x-boss.x);
+    if(frame%80===0){
+        for(let j=0;j<3;j++){
+            setTimeout(()=>{
+                let count=j===1?48:38;
 
-            for(let i=-5;i<=5;i++){
-                if(i===0) continue;
-                let angle=base+i*0.12;
-                let speed=3.8+Math.abs(i)*0.3;
-
-                enemyBullets.push({
-                    x:boss.x,
-                    y:boss.y,
-                    vx:Math.cos(angle)*speed,
-                    vy:Math.sin(angle)*speed,
-                    r:7,
-                    color:"red",
-teleport:true
-                });
-            }
+                for(let i=0;i<count;i++){
+                    let a=i*Math.PI*2/count;
+                    enemyBullets.push({
+                        x:boss.x,
+                        y:boss.y,
+                        vx:Math.cos(a)*4,
+                        vy:Math.sin(a)*4,
+                        r:6,
+                        color:"red",
+                        teleport:true
+                    });
+                }
+            },j*200);
         }
+    }
 for(let b of enemyBullets){
 
     if(
