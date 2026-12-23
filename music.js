@@ -1695,11 +1695,11 @@ function playBGM(){
         }
 
 let lookupStage = stage;
-if (typeof chapter15Mode !== "undefined" && chapter15Mode && typeofch15Boss !== "undefined" && ch15Boss) {
-lookupStage = parseFloat(ch15Boss.id);
+if (typeof chapter15Mode !== "undefined" && chapter15Mode && typeof ch15Boss !== "undefined" && ch15Boss) {
+    lookupStage = parseFloat(ch15Boss.id);
 }
 
-const targetStage = stageMusicMap[stage] || stage;
+const targetStage = stageMusicMap[lookupStage] || lookupStage;
 const track = stageBGM[targetStage] || stageBGM;
 
 if (currentMusicStage !== targetStage) {
