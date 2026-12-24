@@ -353,6 +353,86 @@ function chapter15EnemyMove(){
 
 }
 
+let ch15DodgeVx = 0;
+let ch15DodgeVy = 0;
+
+function chapter15EnemyMove(){
+
+    if(!ch15Boss)
+        return;
+
+    let difficulty=ch15Boss.aiLevel;
+    let speed=0.7+difficulty*0.12;
+
+    if(ch15Trash.length>0){
+
+        let target=null;
+        let maxY=-Infinity;
+
+        for(const e of ch15Trash){
+            if(e.y>maxY && e.y<ch15Boss.y){
+                maxY=e.y;
+                target=e;
+            }
+        }
+
+        if(target){
+            let dx=target.x-ch15Boss.x;
+            if(Math.abs(dx)>4){
+                ch15Boss.x+=Math.sign(dx)*speed;
+            }
+
+            let preferredY=Math.max(320,target.y+120);
+            preferredY=Math.min(550,preferredY);
+            let dy=preferredY-ch15Boss.y;
+            if(Math.abs(dy)>4){
+                ch15Boss.y+=Math.sign(dy)*speed;
+            }
+            return;
+        }
+
+    }
+
+    ch15Boss.moveTimer--;
+
+    if(ch15Boss.moveTimer<=0){
+
+        ch15Boss.moveTimer=
+            50+
+            Math.random()*90;
+
+        ch15Boss.moveTargetX=
+            CH15_SPLIT+35+
+            Math.random()*145;
+
+        ch15Boss.moveTargetY=
+            45+
+            Math.random()*510;
+
+    }
+
+    let dx=
+        ch15Boss.moveTargetX-
+        ch15Boss.x;
+
+    let dy=
+        ch15Boss.moveTargetY-
+        ch15Boss.y;
+
+    let dist=Math.hypot(dx,dy);
+
+    if(dist>2){
+
+        ch15Boss.x+=
+            dx/dist*speed;
+
+        ch15Boss.y+=
+            dy/dist*speed;
+
+    }
+
+}
+
 function chapter15EnemyDodge(){
 
     if(!ch15Boss)
@@ -371,22 +451,28 @@ function chapter15EnemyDodge(){
         if(!b.skill)
             continue;
 
-        if(b.x<CH15_SPLIT)
+        let bx = b.x + b.vx * 1;
+        let by = b.y + b.vy * 1;
+
+        if(bx<CH15_SPLIT)
             continue;
 
-        let dx=b.x-ch15Boss.x;
-        let dy=b.y-ch15Boss.y;
+        let dx=bx-ch15Boss.x;
+        let dy=by-ch15Boss.y;
 
         let d=dx*dx+dy*dy;
 
         if(d<nearestDist){
 
-            nearest=b;
+            nearest={x:bx, y:by};
             nearestDist=d;
 
         }
 
     }
+
+    let targetVx = 0;
+    let targetVy = 0;
 
     if(nearest){
 
@@ -412,13 +498,8 @@ function chapter15EnemyDodge(){
                 1.5+
                 difficulty*0.3;
 
-            ch15Boss.x+=
-                dx/dist*
-                dodgeSpeed;
-
-            ch15Boss.y+=
-                dy/dist*
-                dodgeSpeed;
+            targetVx += dx/dist*dodgeSpeed;
+            targetVy += dy/dist*dodgeSpeed;
 
             ch15Boss.dodgeTimer=20;
 
@@ -428,18 +509,21 @@ function chapter15EnemyDodge(){
 
     for(const e of ch15EnemyTrash){
 
-        let dx=e.x-ch15Boss.x;
-        let dy=e.y-ch15Boss.y;
+        let ex = e.x + e.vx * 1;
+        let ey = e.y + e.vy * 1;
+
+        let dx=ex-ch15Boss.x;
+        let dy=ey-ch15Boss.y;
 
         let dist=Math.hypot(dx,dy);
 
         if(dist<55){
 
             let awayX=
-                ch15Boss.x-e.x;
+                ch15Boss.x-ex;
 
             let awayY=
-                ch15Boss.y-e.y;
+                ch15Boss.y-ey;
 
             let len=
                 Math.max(
@@ -454,19 +538,27 @@ function chapter15EnemyDodge(){
                 1.4+
                 difficulty*0.2;
 
-            ch15Boss.x+=
-                awayX/len*
-                dodgeSpeed;
-
-            ch15Boss.y+=
-                awayY/len*
-                dodgeSpeed;
+            targetVx += awayX/len*dodgeSpeed;
+            targetVy += awayY/len*dodgeSpeed;
 
             ch15Boss.dodgeTimer=20;
 
         }
 
     }
+
+    if(stage === 9){
+        ch15DodgeVx = targetVx;
+        ch15DodgeVy = targetVy;
+    }else{
+        let smoothFactor = Math.max(0.15, 0.92 - difficulty * 0.12);
+        let lerp = 1 - smoothFactor;
+        ch15DodgeVx += (targetVx - ch15DodgeVx) * lerp;
+        ch15DodgeVy += (targetVy - ch15DodgeVy) * lerp;
+    }
+
+    ch15Boss.x += ch15DodgeVx;
+    ch15Boss.y += ch15DodgeVy;
 
 }
 
