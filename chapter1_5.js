@@ -343,11 +343,11 @@ function chapter15EnemyMove(){
 
     if(dist>2){
 
-        let angle=Math.atan2(dy,dx);
-        let snapAngle=Math.round(angle/(Math.PI/4))*(Math.PI/4);
+        ch15Boss.x+=
+            dx/dist*speed;
 
-        ch15Boss.x+=Math.cos(snapAngle)*speed;
-        ch15Boss.y+=Math.sin(snapAngle)*speed;
+        ch15Boss.y+=
+            dy/dist*speed;
 
     }
 
@@ -363,128 +363,111 @@ function chapter15EnemyDodge(){
     if(ch15Boss.dodgeTimer>0)
         ch15Boss.dodgeTimer--;
 
-    const speed=1.5+difficulty*0.3;
-    const bossHitbox=14;
+    let nearest=null;
+    let nearestDist=Infinity;
 
-    const visibleBullets=ch15PlayerBullets.filter(b =>
-        (b.skill || b.trashShot) &&
-        b.x>=CH15_SPLIT &&
-        b.x<=canvas.width &&
-        b.y>=0 &&
-        b.y<=canvas.height
-    );
+    for(const b of ch15PlayerBullets){
 
-    const visibleTrash=ch15EnemyTrash.filter(e =>
-        e.x>=CH15_SPLIT &&
-        e.x<=canvas.width &&
-        e.y>=0 &&
-        e.y<=canvas.height
-    );
+        if(!b.skill)
+            continue;
 
-    if(visibleBullets.length===0 && visibleTrash.length===0)
-        return;
+        if(b.x<CH15_SPLIT)
+            continue;
 
-    const directions=[
-        [0,0],
-        [1,0],
-        [-1,0],
-        [0,1],
-        [0,-1],
-        [0.707,0.707],
-        [-0.707,0.707],
-        [0.707,-0.707],
-        [-0.707,-0.707]
-    ];
+        let dx=b.x-ch15Boss.x;
+        let dy=b.y-ch15Boss.y;
 
-    let bestX=ch15Boss.x;
-    let bestY=ch15Boss.y;
-    let bestScore=-Infinity;
+        let d=dx*dx+dy*dy;
 
-    for(const [dx,dy] of directions){
+        if(d<nearestDist){
 
-        let testX=ch15Boss.x+dx*speed*10;
-        let testY=ch15Boss.y+dy*speed*10;
+            nearest=b;
+            nearestDist=d;
 
-        testX=Math.max(CH15_SPLIT+20,Math.min(380,testX));
-        testY=Math.max(20,Math.min(580,testY));
-
-        let safe=true;
-        let minDistance=Infinity;
-
-        for(const b of visibleBullets){
-
-            let futureX=b.x+b.vx*10;
-            let futureY=b.y+b.vy*10;
-
-            let dist=Math.hypot(futureX-testX,futureY-testY);
-
-            const requiredDistance=bossHitbox+(b.r||4);
-            const clearance=dist-requiredDistance;
-
-            minDistance=Math.min(minDistance,clearance);
-
-            if(clearance<=0){
-                safe=false;
-                break;
-            }
         }
 
-        if(!safe) continue;
-
-        for(const e of visibleTrash){
-
-            let futureX=e.x+e.vx*10;
-            let futureY=e.y+e.vy*10;
-
-            let dist=Math.hypot(futureX-testX,futureY-testY);
-
-            const requiredDistance=bossHitbox+8;
-            const clearance=dist-requiredDistance;
-
-            minDistance=Math.min(minDistance,clearance);
-
-            if(clearance<=0){
-                safe=false;
-                break;
-            }
-        }
-
-        if(!safe) continue;
-
-        let score=minDistance;
-
-        if(
-            testX<CH15_SPLIT+30 ||
-            testX>370 ||
-            testY<30 ||
-            testY>570
-        ){
-            score-=20;
-        }
-
-        if(score>bestScore){
-            bestScore=score;
-            bestX=testX;
-            bestY=testY;
-        }
     }
 
-    if(bestX!==ch15Boss.x || bestY!==ch15Boss.y){
-        ch15Boss.dodgeTimer=20;
+    if(nearest){
+
+        let danger=Math.sqrt(nearestDist);
+
+        if(danger<75+difficulty*10){
+
+            let dx=
+                ch15Boss.x-
+                nearest.x;
+
+            let dy=
+                ch15Boss.y-
+                nearest.y;
+
+            let dist=
+                Math.max(
+                    1,
+                    Math.hypot(dx,dy)
+                );
+
+            let dodgeSpeed=
+                1.5+
+                difficulty*0.3;
+
+            ch15Boss.x+=
+                dx/dist*
+                dodgeSpeed;
+
+            ch15Boss.y+=
+                dy/dist*
+                dodgeSpeed;
+
+            ch15Boss.dodgeTimer=20;
+
+        }
+
     }
 
-    let stepX=ch15Boss.x+Math.sign(bestX-ch15Boss.x)*Math.min(Math.abs(bestX-ch15Boss.x),speed);
-    let stepY=ch15Boss.y+Math.sign(bestY-ch15Boss.y)*Math.min(Math.abs(bestY-ch15Boss.y),speed);
+    for(const e of ch15EnemyTrash){
 
-    if(stage===9){
-        ch15Boss.x=stepX;
-        ch15Boss.y=stepY;
-    }else{
-        let smoothFactor=Math.max(0.15,0.92-difficulty*0.12);
-        let lerp=1-smoothFactor;
-        ch15Boss.x+=(stepX-ch15Boss.x)*lerp;
-        ch15Boss.y+=(stepY-ch15Boss.y)*lerp;
+        let dx=e.x-ch15Boss.x;
+        let dy=e.y-ch15Boss.y;
+
+        let dist=Math.hypot(dx,dy);
+
+        if(dist<55){
+
+            let awayX=
+                ch15Boss.x-e.x;
+
+            let awayY=
+                ch15Boss.y-e.y;
+
+            let len=
+                Math.max(
+                    1,
+                    Math.hypot(
+                        awayX,
+                        awayY
+                    )
+                );
+
+            let dodgeSpeed=
+                1.4+
+                difficulty*0.2;
+
+            ch15Boss.x+=
+                awayX/len*
+                dodgeSpeed;
+
+            ch15Boss.y+=
+                awayY/len*
+                dodgeSpeed;
+
+            ch15Boss.dodgeTimer=20;
+
+        }
+
     }
+
 }
 
 function chapter15EnemyShoot(){
