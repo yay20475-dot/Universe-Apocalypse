@@ -3444,29 +3444,6 @@ if(frame%30===0){
 
         }
 
-        if(frame%20===0){
-
-            let x=
-                Math.random()*
-                canvas.width;
-
-            enemyBullets.push({
-
-                x:x,
-
-                y:-15,
-
-                vx:
-                    (Math.random()-0.5)*2,
-
-                vy:4,
-
-                r:5
-
-            });
-
-        }
-
     if(boss.y>=100){
         if(frame%80===0){
 
