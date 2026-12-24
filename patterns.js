@@ -3395,6 +3395,78 @@ if(frame%30===0){
 
         }
 
+        if(frame%12===0){
+
+            let y=
+                80+
+                Math.random()*
+                (canvas.height-160);
+
+            for(let i=0;i<5;i++){
+
+                enemyBullets.push({
+
+                    x:
+                        -15-i*25,
+
+                    y:
+                        y+i*8,
+
+                    vx:4,
+
+                    vy:
+                        (player.y-y)*0.003,
+
+                    r:6
+
+                });
+
+                enemyBullets.push({
+
+                    x:
+                        canvas.width+
+                        15+
+                        i*25,
+
+                    y:
+                        y-i*8,
+
+                    vx:-4,
+
+                    vy:
+                        (player.y-y)*0.003,
+
+                    r:6
+
+                });
+
+            }
+
+        }
+
+        if(frame%20===0){
+
+            let x=
+                Math.random()*
+                canvas.width;
+
+            enemyBullets.push({
+
+                x:x,
+
+                y:-15,
+
+                vx:
+                    (Math.random()-0.5)*2,
+
+                vy:4,
+
+                r:5
+
+            });
+
+        }
+
     if(boss.y>=100){
         if(frame%80===0){
 
