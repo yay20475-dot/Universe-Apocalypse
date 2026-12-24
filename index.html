@@ -744,7 +744,7 @@ if(chapter===1){
 if(uhmActive){
     player.hp=1;
 }else{
-    player.hp = 5;
+    player.hp = 3;
 }
 boss=null;
 helpBoss=null;
@@ -813,9 +813,9 @@ if(chapter===1){
 if(uhmActive){
     player.hp=1;
 }else if(playableName==="Lunemi"){
-    player.hp=7;
+    player.hp=5;
 }else{
-    player.hp = 5;
+    player.hp = 3;
 }
     lives = 0;
 score=50000;
@@ -843,7 +843,7 @@ extra2Btn.onclick=()=>{
 if(uhmActive){
     player.hp=1;
 }else{
-    player.hp = 5;
+    player.hp = 3;
 }
     lives = 0;
 score=50000;
@@ -1230,13 +1230,6 @@ function updateCharacterSelect(){
             const startBtn = document.getElementById("startBtn");
         startBtn.disabled = false;
 extra2Btn.style.display="none";
-if(uhmActive){
-    player.hp=1;
-}else if(playableName==="Lunemi"){
-    player.hp=7;
-}else{
-    player.hp = 5;
-}
             return;
         }
 
@@ -1300,13 +1293,6 @@ extra2Btn.style.display="none";
         const startBtn = document.getElementById("startBtn");
         startBtn.disabled = false;
 extra2Btn.style.display="none";
-if(uhmActive){
-    player.hp=1;
-}else if(playableName==="Lunemi"){
-    player.hp=7;
-}else{
-    player.hp = 5;
-}
             return;
         }
 
@@ -1341,13 +1327,6 @@ if(chapter===3){
         const startBtn = document.getElementById("startBtn");
         startBtn.disabled = false;
 extra2Btn.style.display="none";
-if(uhmActive){
-    player.hp=1;
-}else if(playableName==="Lunemi"){
-    player.hp=7;
-}else{
-    player.hp = 5;
-}
     return;
     }
 
@@ -1380,13 +1359,6 @@ if(uhmActive){
             const startBtn = document.getElementById("startBtn");
         startBtn.disabled = false;
 extra2Btn.style.display="none";
-if(uhmActive){
-    player.hp=1;
-}else if(playableName==="Lunemi"){
-    player.hp=7;
-}else{
-    player.hp = 5;
-}
             return;
         }
         if(chapter===5){
@@ -1419,13 +1391,6 @@ if(uhmActive){
         const startBtn = document.getElementById("startBtn");
         startBtn.disabled = false;
 extra2Btn.style.display="none";
-if(uhmActive){
-    player.hp=1;
-}else if(playableName==="Lunemi"){
-    player.hp=7;
-}else{
-    player.hp = 5;
-}
             return;
         }
 if(chapter===6){
@@ -1456,13 +1421,6 @@ if(chapter===6){
         const startBtn = document.getElementById("startBtn");
         startBtn.disabled = false;
 extra2Btn.style.display="none";
-if(uhmActive){
-    player.hp=1;
-}else if(playableName==="Lunemi"){
-    player.hp=7;
-}else{
-    player.hp = 5;
-}
     return;
 }
 if(chapter===7){
@@ -1495,13 +1453,6 @@ if(chapter===7){
         const startBtn = document.getElementById("startBtn");
         startBtn.disabled = false;
 extra2Btn.style.display="block";
-if(uhmActive){
-    player.hp=1;
-}else if(playableName==="Lunemi"){
-    player.hp=7;
-}else{
-    player.hp = 5;
-}
             return;
 }
         if(chapter===8){
@@ -1534,13 +1485,6 @@ if(uhmActive){
             const startBtn = document.getElementById("startBtn");
         startBtn.disabled = false;
 extra2Btn.style.display="none";
-if(uhmActive){
-    player.hp=1;
-}else if(playableName==="Lunemi"){
-    player.hp=7;
-}else{
-    player.hp = 5;
-}
         }
     return;
 }
@@ -1560,13 +1504,7 @@ const chapterBtns=document.querySelectorAll(".chapter");
     updateCharacterSelect();
     applyCharacterStats();
     updateExtraButton();
-if(uhmActive){
-    player.hp=1;
-}else if(playableName==="Lunemi"){
-    player.hp=7;
-}else{
-    player.hp = 5;
-}
+
 };
 
 document.getElementById("chapter1_5Btn").onclick=()=>{
@@ -1600,13 +1538,7 @@ document.getElementById("chapter2Btn").onclick=()=>{
     updateCharacterSelect();
     applyCharacterStats();
     updateExtraButton();
-if(uhmActive){
-    player.hp=1;
-}else if(playableName==="Lunemi"){
-    player.hp=7;
-}else{
-    player.hp = 5;
-}
+
 };
 
 document.getElementById("chapter3Btn").onclick=()=>{
@@ -1623,13 +1555,7 @@ document.getElementById("chapter3Btn").onclick=()=>{
     updateCharacterSelect();
     applyCharacterStats();
     updateExtraButton();
-if(uhmActive){
-    player.hp=1;
-}else if(playableName==="Lunemi"){
-    player.hp=7;
-}else{
-    player.hp = 5;
-}
+
 };
 
 document.getElementById("chapter4Btn").onclick=()=>{
@@ -1651,13 +1577,7 @@ document.getElementById("chapter4Btn").onclick=()=>{
     updateCharacterSelect();
     applyCharacterStats();
     updateExtraButton();
-if(uhmActive){
-    player.hp=1;
-}else if(playableName==="Lunemi"){
-    player.hp=7;
-}else{
-    player.hp = 5;
-}
+
 };
 
 document.getElementById("chapter5Btn").onclick=()=>{
@@ -1679,13 +1599,7 @@ document.getElementById("chapter5Btn").onclick=()=>{
     updateCharacterSelect();
     applyCharacterStats();
     updateExtraButton();
-if(uhmActive){
-    player.hp=1;
-}else if(playableName==="Lunemi"){
-    player.hp=7;
-}else{
-    player.hp = 5;
-}
+
 };
 
 document.getElementById("chapter6Btn").onclick=()=>{
@@ -1707,13 +1621,7 @@ document.getElementById("chapter6Btn").onclick=()=>{
     updateCharacterSelect();
     applyCharacterStats();
     updateExtraButton();
-if(uhmActive){
-    player.hp=1;
-}else if(playableName==="Lunemi"){
-    player.hp=7;
-}else{
-    player.hp = 5;
-}
+
 };
 
 document.getElementById("chapter7Btn").onclick=()=>{
@@ -1734,13 +1642,7 @@ document.getElementById("chapter7Btn").onclick=()=>{
     updateCharacterSelect();
     applyCharacterStats();
     updateExtraButton();
-if(uhmActive){
-    player.hp=1;
-}else if(playableName==="Lunemi"){
-    player.hp=7;
-}else{
-    player.hp = 5;
-}
+
 };
 
 document.getElementById("chapter8Btn").onclick=()=>{
@@ -1761,13 +1663,7 @@ document.getElementById("chapter8Btn").onclick=()=>{
     updateCharacterSelect();
     applyCharacterStats();
     updateExtraButton();
-if(uhmActive){
-    player.hp=1;
-}else if(playableName==="Lunemi"){
-    player.hp=7;
-}else{
-    player.hp = 5;
-}
+
 };
 let lives = 3;
 let serialDeath=false;
