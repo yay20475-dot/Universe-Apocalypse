@@ -1964,7 +1964,11 @@ if (skillTimer > 0) {
         stageTitleTimer--;
 
     }
-
+if(playableName==="Lunemi" && player.hp>=7){
+player.hp=7;
+}else if(player.hp>=5){
+player.hp=5;
+}
 if(stage===22.5 && heal && frame%6===0 && boss){
     boss.hp+=1;
 if(boss.hp>=Math.floor(boss.maxHp*0.5)){
@@ -5579,10 +5583,11 @@ if (skillTimer === 0) {
             }
 else if(it.type==="heal"){
 if(!uhmActive){
+if(!(playableName==="Lunemi" ? player.hp>=7 : player.hp>=5)){
     player.hp+=1;
 }
 }
-
+}
             items.splice(i, 1);
             continue;
         }
@@ -5596,7 +5601,7 @@ document.getElementById("hud").innerHTML=
 `CHAPTER: ${chapter}<br>
 ${playableName}<br>
 SCORE: ${score}<br>
-HP: ${player.hp}<br>
+HP: ${player.hp}/{playableName==="Lunemi" ? 7 : 5}<br>
 SKILL CD: ${Math.ceil(skillCooldown/60)}s<br>
 SKILL LIMIT: ${skillLimitCount}/3<br>
 CONTINUE: ${uhmActive ? "Infinity" : lives}`;
