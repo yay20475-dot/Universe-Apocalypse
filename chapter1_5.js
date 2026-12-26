@@ -1413,7 +1413,6 @@ function chapter15PlayerShoot(){
     }
 
 }
-
 function chapter15Skill(){
 
     if(ch15SkillCooldown<=0){
@@ -1445,13 +1444,13 @@ function chapter15Skill(){
         for(let i=0;i<18;i++){
 
             let a=
-                -Math.PI/2+
+                Math.PI/2+
                 (i-8.5)*0.10;
 
             ch15PlayerBullets.push({
 
                 x:200,
-                y:600,
+                y:0,
 
                 vx:Math.cos(a)*5.5,
                 vy:Math.sin(a)*5.5,
@@ -1518,13 +1517,13 @@ function chapter15Skill(){
         for(let i=0;i<45;i++){
 
             let a=
-                -Math.PI/2+
+                Math.PI/2+
                 (i-22)*0.045;
 
             ch15PlayerBullets.push({
 
                 x:200,
-                y:600,
+                y:0,
 
                 vx:Math.cos(a)*6,
                 vy:Math.sin(a)*6,
@@ -1594,7 +1593,7 @@ function chapter15Skill(){
         for(let i=0;i<80;i++){
 
             let a=
-                -Math.PI/2+
+                Math.PI/2+
                 (i-39.5)*0.035;
 
             let speed=
@@ -1604,7 +1603,7 @@ function chapter15Skill(){
             ch15PlayerBullets.push({
 
                 x:200,
-                y:600,
+                y:0,
 
                 vx:Math.cos(a)*speed,
                 vy:Math.sin(a)*speed,
@@ -1657,7 +1656,7 @@ function chapter15Skill(){
             ch15PlayerBullets.push({
 
                 x:200,
-                y:600,
+                y:0,
 
                 vx:Math.cos(a)*4,
                 vy:Math.sin(a)*4,
@@ -2299,7 +2298,13 @@ function drawChapter15(){
     }
 
 if(ch15Boss){
-
+    ctx.drawImage(
+        ch15Boss.img,
+        90 - 48,
+        150 - 48,
+        96,
+        96
+    );
     if(
         ch15Boss.name==="Velsira" &&
         ch15Boss.dodgeTimer>0
