@@ -2843,107 +2843,208 @@ else if(stage===17){
 let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.5)?600:300);
 
     if(cycle<300){
-        boss.invulnerable=false;
-        if(frame%4===0){
-            for(let i = -3; i <= 3; i++){
-                let dx=player.x-boss.x;
-                let dy=player.y-boss.y;
-                let base=Math.atan2(dy,dx)+i*0.14;
+    boss.invulnerable=false;
+        if(frame%6===0){
+for(let i = -2; i <= 2; i++){
+            let x=boss.x;
+            let y=boss.y;
 
-                enemyBullets.push({
-                    x:boss.x,
-                    y:boss.y,
-                    vx:Math.cos(base)*3.4,
-                    vy:Math.sin(base)*3.4,
-                    r:6,
-                    wave:Math.random()*Math.PI*2,
-                    waveSpeed:0.14,
-                    wavePower:3.8
-                });
-            }
+            let targetX=player.x;
+            let targetY=player.y;
+
+            let dx=targetX-x;
+            let dy=targetY-y;
+
+            let base=Math.atan2(dy,dx)+i*0.15;
+            enemyBullets.push({
+
+                x:x,
+                y:y,
+
+                vx:Math.cos(base)*2.5,
+                vy:Math.sin(base)*2.5,
+
+                r:6,
+
+                wave:Math.random()*Math.PI*2,
+                waveSpeed:0.1,
+                wavePower:3.2
+            });
         }
+}
         for(let b of enemyBullets){
+
             if(b.wave!==undefined){
+
                 b.wave+=b.waveSpeed;
-                let speed=Math.hypot(b.vx,b.vy)||1;
+
+                let speed=
+                    Math.hypot(b.vx,b.vy)||1;
+
                 let nx=-b.vy/speed;
                 let ny=b.vx/speed;
-                b.x+=b.vx+nx*Math.sin(b.wave)*b.wavePower;
-                b.y+=b.vy+ny*Math.sin(b.wave)*b.wavePower;
+
+                b.x+=
+                    b.vx+
+                    nx*Math.sin(b.wave)*b.wavePower;
+
+                b.y+=
+                    b.vy+
+                    ny*Math.sin(b.wave)*b.wavePower;
             }
         }
+
     }
+
     else{
-        boss.invulnerable=true;
-        const total=32;
+    boss.invulnerable=true;
+        const total=20;
 
         if(typeof boss.spinDir==="undefined"){
-            boss.spinDir=Math.random()<0.5?1:-1;
+
+            boss.spinDir=
+                Math.random()<0.5
+                ?1
+                :-1;
+
             boss.spinAngle=0;
-            boss.nextFlip=frame+5;
+
+            boss.nextFlip=frame+6;
+
             boss.startCycle=cycle;
         }
 
         if(frame>=boss.nextFlip){
-            if(Math.random()<0.15) boss.spinDir*=-1;
-            boss.nextFlip=frame+5;
+
+            if(Math.random()<0.1){
+
+                boss.spinDir*=-1;
+
+            }
+
+            boss.nextFlip=frame+6;
         }
 
-        let progress=(cycle-boss.startCycle)/(800-boss.startCycle);
-        let currentMaxSpeed=Math.max(0,(1-progress)*0.45);
-        boss.spinAngle+=currentMaxSpeed*boss.spinDir;
+        let progress=
+            (cycle-boss.startCycle)/
+            (800-boss.startCycle);
 
-        if(frame%5===0){
+        let currentMaxSpeed=
+            Math.max(
+                0,
+                (1-progress)*0.35
+            );
+
+        boss.spinAngle+=
+            currentMaxSpeed*
+            boss.spinDir;
+
+        if(frame%8===0){
+
             for(let i=0;i<total;i++){
-                let a=boss.spinAngle+i*Math.PI*2/total;
+
+                let a=
+                    boss.spinAngle+
+                    i*Math.PI*2/total;
+
                 enemyBullets.push({
+
                     x:boss.x,
                     y:boss.y,
-                    vx:Math.cos(a)*2.8,
-                    vy:Math.sin(a)*2.8,
+
+                    vx:Math.cos(a)*2,
+                    vy:Math.sin(a)*2,
+
                     r:3
                 });
             }
         }
 
-        if(frame%30===0){
-            let base=Math.atan2(player.y-boss.y,player.x-boss.x);
-            for(let i=-4;i<=4;i++){
-                let a=base+i*0.12;
-                enemyBullets.push({
-                    x:boss.x,
-                    y:boss.y,
-                    vx:Math.cos(a)*4.5,
-                    vy:Math.sin(a)*4.5,
-                    r:7
-                });
-            }
-        }
+        if(frame%50===0){
 
-        if(frame%5===0){
-            enemyBullets.push({
-                x:Math.random()*canvas.width,
-                y:-8,
-                vx:(Math.random()-0.5)*1.2,
-                vy:4.2,
-                r:4
-            });
-            for(let i=-1;i<=1;i++){
-                let a=Math.atan2(player.y-helpBoss.y,player.x-helpBoss.x)+i*0.1;
+            let cx=boss.x;
+            let cy=boss.y;
+
+            for(let i=0;i<6;i++){
+
+                let a=
+                    i*Math.PI*2/6;
+
                 enemyBullets.push({
-                    x:helpBoss.x,
-                    y:helpBoss.y,
-                    vx:Math.cos(a)*3.8,
-                    vy:Math.sin(a)*3.8,
-                    r:5,
-                    teleport:true
+
+                    x:cx,
+                    y:cy,
+
+                    vx:Math.cos(a)*2.8,
+                    vy:Math.sin(a)*2.8,
+
+                    r:7
+
                 });
             }
         }
-        for(let b of enemyBullets){
-            if(b.teleport && b.y>=canvas.height) b.y=0;
-        }
+if(frame%10===0){
+
+            let x=
+                Math.random()*canvas.width;
+
+            enemyBullets.push({
+
+                x:x,
+                y:-8,
+
+                vx:0,
+                vy:3.2,
+
+                r:4
+
+            });
+            for(let i=-0.5;i<=0.5;i++){
+
+    let targetY=canvas.height;
+
+    let a=
+        Math.atan2(
+            targetY-helpBoss.y,
+            x-helpBoss.x
+        );
+
+                let b=
+                    a+
+                    i*0.12;
+
+    enemyBullets.push({
+
+        x:helpBoss.x,
+        y:helpBoss.y,
+
+        vx:Math.cos(b)*2.5,
+        vy:Math.sin(b)*2.5,
+
+        r:5,
+
+        teleport:true
+
+    });
+
+}
+
+}
+for(let b of enemyBullets){
+
+    if(
+        b.teleport &&
+        b.y>=canvas.height
+    ){
+
+        b.y=0;
+
     }
+
+}
+
+    }
+
 }
 
 else if(stage===18){
@@ -2951,62 +3052,116 @@ else if(stage===18){
 let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.3)?900:boss.hp<=Math.floor(boss.maxHp*0.6)?600:300);
 
     if(cycle<300){
+
         score=maxScore;
-        if(frame%15===0){
-            let spin=frame*0.06;
-            for(let i=0;i<28;i++){
-                let a=spin+i*Math.PI*2/28;
+
+        if(frame%30===0){
+
+            for(let i=0;i<16;i++){
+
+                let a=i*Math.PI*2/16;
+
                 enemyBullets.push({
+
                     x:boss.x,
                     y:boss.y,
-                    vx:Math.cos(a)*3.2,
-                    vy:Math.sin(a)*3.2,
+
+                    vx:Math.cos(a)*2.2,
+                    vy:Math.sin(a)*2.2,
+
                     r:7
+
                 });
+
             }
+
         }
+
     }
+
     else if(cycle<600){
+
         score=maxScore;
-        if(frame%10===0){
-            let baseAngle=Math.atan2(player.y-boss.y,player.x-boss.x);
-            for(let i=-5;i<=5;i++){
-                let a=baseAngle+i*0.09;
+
+        if(frame%20===0){
+
+            let cx=boss.x;
+            let cy=boss.y;
+
+            let baseAngle=
+                Math.atan2(
+                    player.y-cy,
+                    player.x-cx
+                );
+
+            for(let i=-3;i<=3;i++){
+
+                let a=
+                    baseAngle+
+                    i*0.1;
+
                 enemyBullets.push({
-                    x:boss.x,
-                    y:boss.y,
-                    vx:Math.cos(a)*5.5,
-                    vy:Math.sin(a)*5.5,
+                    x:cx,
+                    y:cy,
+                    vx:Math.cos(a)*4.5,
+                    vy:Math.sin(a)*4.5,
                     r:6
                 });
+
             }
-        }
+
+}
+
     }
+
     else{
+
         score=0;
-        if(frame%4===0){
-            for(let i=0;i<44;i++){
-                let a=i*Math.PI*2/44+frame*1.45;
+
+        if(frame%8===0){
+
+            for(let i=0;i<36;i++){
+
+                let a=
+                    i*Math.PI*2/36+
+                    frame*1.35;
+
                 enemyBullets.push({
+
                     x:boss.x,
                     y:boss.y,
-                    vx:Math.cos(a)*2.9,
-                    vy:Math.sin(a)*2.9,
+
+                    vx:Math.cos(a)*2,
+                    vy:Math.sin(a)*2,
+
                     r:5
+
                 });
+
             }
-            for(let i=0;i<44;i++){
-                let a=i*Math.PI*2/44-frame*1.45;
+            for(let i=0;i<36;i++){
+
+                let a=
+                    i*Math.PI*2/36-
+                    frame*1.35;
+
                 enemyBullets.push({
+
                     x:boss.x,
                     y:boss.y,
-                    vx:Math.cos(a)*2.4,
-                    vy:Math.sin(a)*2.4,
-                    r:4
+
+                    vx:Math.cos(a)*2,
+                    vy:Math.sin(a)*2,
+
+                    r:5
+
                 });
+
             }
         }
+
     }
+
 }
 
 else if(stage===19){
@@ -3014,239 +3169,509 @@ else if(stage===19){
 let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.3)?900:boss.hp<=Math.floor(boss.maxHp*0.6)?600:300);
 
     if(cycle<300){
-        if(frame%14===0){
-            let spin=frame*0.09;
-            for(let i=0;i<28;i++){
-                let a=spin+i*Math.PI*2/28;
-                enemyBullets.push({
-                    x:boss.x,
-                    y:boss.y,
-                    vx:Math.cos(a)*3.4,
-                    vy:Math.sin(a)*3.4,
-                    r:5
-                });
-            }
+
+        if(frame%25===0){
+
+            let spin=
+                frame*0.07;
+
             for(let i=0;i<16;i++){
-                let a=-spin+i*Math.PI*2/16;
+
+                let a=
+                    spin+
+                    i*Math.PI*2/16;
+
                 enemyBullets.push({
+
                     x:boss.x,
                     y:boss.y,
-                    vx:Math.cos(a)*4.6,
-                    vy:Math.sin(a)*4.6,
+
+                    vx:
+                        Math.cos(a)*2.5,
+
+                    vy:
+                        Math.sin(a)*2.5,
+
+                    r:5
+
+                });
+
+            }
+
+            for(let i=0;i<8;i++){
+
+                let a=
+                    -spin+
+                    i*Math.PI*2/8+
+                    Math.PI/8;
+
+                enemyBullets.push({
+
+                    x:boss.x,
+                    y:boss.y,
+
+                    vx:
+                        Math.cos(a)*3.5,
+
+                    vy:
+                        Math.sin(a)*3.5,
+
                     r:4
+
                 });
+
             }
+
         }
+
     }
+
     else if(cycle<600){
-        if(frame%20===0){
-            let spin=frame*0.06;
-            for(let i=0;i<36;i++){
-                let a=spin+i*Math.PI*2/36;
-                let speed=2.8+(i%3)*0.6;
-                enemyBullets.push({
-                    x:boss.x,
-                    y:boss.y,
-                    vx:Math.cos(a)*speed,
-                    vy:Math.sin(a)*speed,
-                    r:5
-                });
-            }
-        }
-        if(frame%12===0){
-            let x=Math.random()*canvas.width;
-            let y=Math.random()*(canvas.height-120);
+
+        if(frame%35===0){
+
+            let spin=
+                frame*0.045;
+
             for(let i=0;i<24;i++){
-                let a=i*Math.PI*2/24;
-                enemyBullets.push({
-                    x:x,
-                    y:y,
-                    vx:Math.cos(a)*3.0,
-                    vy:Math.sin(a)*3.0,
-                    r:5
-                });
-            }
-        }
-    }
-    else{
-        if(frame%12===0){
-            let spin=frame*0.13;
-            for(let i=0;i<32;i++){
-                let a=spin+i*Math.PI*2/32;
-                enemyBullets.push({
-                    x:boss.x,
-                    y:boss.y,
-                    vx:Math.cos(a)*4.8,
-                    vy:Math.sin(a)*4.8,
-                    r:5
-                });
-            }
-            for(let i=0;i<20;i++){
-                let a=-spin+i*Math.PI*2/20;
-                enemyBullets.push({
-                    x:boss.x,
-                    y:boss.y,
-                    vx:Math.cos(a)*2.9,
-                    vy:Math.sin(a)*2.9,
-                    r:5
-                });
-            }
-        }
-    }
 
-    if(frame%35===0){
-        enemies.push({
-            x:Math.random()*canvas.width,
-            y:-20,
-            w:10,
-            h:10,
-            vx:0,
-            vy:0,
-            speed:5.5,
-            hp:12,
-            shootTimer:0
+                let a=
+                    spin+
+                    i*Math.PI*2/24;
+
+                let speed=
+                    2.2+
+                    (i%3)*0.45;
+
+                enemyBullets.push({
+
+                    x:boss.x,
+                    y:boss.y,
+
+                    vx:
+                        Math.cos(a)*speed,
+
+                    vy:
+                        Math.sin(a)*speed,
+
+                    r:5
+
+                });
+
+            }
+
+        }
+
+if(frame%20===0){
+
+    let x=
+        Math.random()*
+        canvas.width;
+
+    let y=
+        Math.random()*
+        (canvas.height-100);
+
+    for(let i=0;i<16;i++){
+
+        let a=
+            i*Math.PI*2/16;
+
+        enemyBullets.push({
+
+            x:x,
+            y:y,
+
+            vx:
+                Math.cos(a)*2.2,
+
+            vy:
+                Math.sin(a)*2.2,
+
+            r:5
+
         });
+
     }
 
-    for(let e of enemies){
-        if(e.shootTimer===undefined) e.shootTimer=0;
-        e.shootTimer++;
-        if(e.shootTimer%18===0){
-            let base=Math.atan2(player.y-e.y,player.x-e.x);
-            for(let i=-2;i<=2;i++){
-                let a=base+i*0.2;
-                enemyBullets.push({
-                    x:e.x,
-                    y:e.y,
-                    vx:Math.cos(a)*3.2,
-                    vy:Math.sin(a)*3.2,
-                    r:5
-                });
-            }
-        }
+}
+
     }
+
+    else{
+
+        if(frame%22===0){
+
+            let spin=
+                frame*0.1;
+
+            for(let i=0;i<20;i++){
+
+                let a=
+                    spin+
+                    i*Math.PI*2/20;
+
+                enemyBullets.push({
+
+                    x:boss.x,
+                    y:boss.y,
+
+                    vx:
+                        Math.cos(a)*3.8,
+
+                    vy:
+                        Math.sin(a)*3.8,
+
+                    r:5
+
+                });
+
+            }
+
+            for(let i=0;i<12;i++){
+
+                let a=
+                    -spin+
+                    i*Math.PI*2/12;
+
+                enemyBullets.push({
+
+                    x:boss.x,
+                    y:boss.y,
+
+                    vx:
+                        Math.cos(a)*2.1,
+
+                    vy:
+                        Math.sin(a)*2.1,
+
+                    r:5
+
+                });
+
+            }
+
+        }
+
+    }
+
+        if(frame%60===0){
+
+            for(let i=0;i<2;i++){
+
+                let x=
+                    Math.random()<0.5
+                    ?-15
+                    :canvas.width+15;
+
+                let y=
+                    Math.random()*100;
+
+enemies.push({
+
+    x:
+        Math.random()*
+        canvas.width,
+
+    y:-20,
+
+    w:10,
+    h:10,
+
+    vx:0,
+    vy:0,
+
+    speed:4.5,
+
+    hp:10,
+
+    shootTimer:0
+
+});
+
+            }
+
+        }
+
+        for(let e of enemies){
+
+            if(e.shootTimer===undefined)
+                e.shootTimer=0;
+
+            e.shootTimer++;
+
+            if(e.shootTimer%30===0){
+
+                let base=
+                    Math.PI/2;
+
+                for(let i=-1;i<=1;i++){
+
+                    let a=
+                        base+
+                        i*0.25;
+
+                    enemyBullets.push({
+
+                        x:e.x,
+                        y:e.y,
+
+                        vx:
+                            Math.cos(a)*2,
+
+                        vy:
+                            Math.sin(a)*2,
+
+                        r:5
+
+                    });
+
+                }
+
+            }
+
+        }
+
+}
+
 }
 
 else if(stage===20){
 
 let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.3)?900:boss.hp<=Math.floor(boss.maxHp*0.6)?600:300);
 
-    if(cycle<300){
-        if(frame%12===0){
-            let base=Math.atan2(player.y-boss.y,player.x-boss.x);
-            for(let i=-6;i<=6;i++){
-                if(i===0) continue;
-                let a=base+i*0.11;
-                let speed=4.0+Math.abs(i)*0.3;
+if(cycle<300){
+
+if(frame%20===0){
+    let base=Math.atan2(
+        player.y-boss.y,
+        player.x-boss.x
+    );
+
+    for(let i=-4;i<=4;i++){
+        if(i===0) continue;
+
+        let a=base+i*0.13;
+        let speed=3.2+Math.abs(i)*0.25;
+
+        enemyBullets.push({
+            x:boss.x,
+            y:boss.y,
+            vx:Math.cos(a)*speed,
+            vy:Math.sin(a)*speed,
+            r:7,
+            color:"red"
+        });
+    }
+}
+        if(frame%10===0){
+
+            let spin=frame*0.5;
+
+            for(let i=0;i<16;i++){
+
+                let a=spin+i*Math.PI*2/16;
+
                 enemyBullets.push({
+
                     x:boss.x,
                     y:boss.y,
-                    vx:Math.cos(a)*speed,
-                    vy:Math.sin(a)*speed,
-                    r:7,
-                    color:"red"
-                });
-            }
-        }
-        if(frame%6===0){
-            let spin=frame*0.65;
-            for(let i=0;i<24;i++){
-                let a=spin+i*Math.PI*2/24;
-                enemyBullets.push({
-                    x:boss.x,
-                    y:boss.y,
-                    vx:Math.cos(a)*5.8,
-                    vy:Math.sin(a)*5.8,
+
+                    vx:Math.cos(a)*5,
+                    vy:Math.sin(a)*5,
+
                     r:3
+
                 });
+
             }
+
         }
-        if(cycle%10===0){
-            for(let i=0;i<8;i++){
-                let x=canvas.width/2+(i-4)*45;
-                enemyBullets.push({
-                    x:x,
-                    y:-10,
-                    vx:(player.x-x)*0.004,
-                    vy:4.2,
-                    r:5
-                });
-            }
+
+    if(cycle%15===0){
+
+        for(let i=0;i<5;i++){
+
+            let x=canvas.width/2+(i-8)*30;
+
+            enemyBullets.push({
+                x:x,
+                y:-10,
+                vx:(player.x-x)*0.0025,
+                vy:3,
+                r:5
+            });
+
         }
+
     }
+
+}
+
     else if(cycle<600){
-        if(frame%55===0){
-            for(let i=0;i<14;i++){
-                let a=i*Math.PI*2/14+frame*0.02;
-                enemyBullets.push({
+
+if(frame%100===0){
+
+            for(let i=0;i<8;i++){
+
+                let a=i*Math.PI*2/8;
+
+    enemyBullets.push({
+
                     x:boss.x,
                     y:boss.y,
-                    vx:Math.cos(a)*3.8,
-                    vy:Math.sin(a)*3.8,
-                    r:10,
-                    orb:25
-                });
-            }
-        }
-        if(frame%16===0){
-            enemyBullets.push({
-                x:Math.random()*canvas.width,
-                y:-20,
-                vx:0,
-                vy:4.2,
-                r:10,
-                orbS:true
-            });
-        }
+
+                    vx:Math.cos(a)*3,
+                    vy:Math.sin(a)*3,
+
+        r:10,
+
+        orb:30
+
+    });
+
+}
+
+}
+
+if(frame%30===0){
+
+    enemyBullets.push({
+
+        x:Math.random()*canvas.width,
+
+        y:-20,
+
+        vx:0,
+        vy:3,
+
+        r:10,
+
+        orbS:true
+
+    });
+
+}
+
     }
+
     else{
-        if(frame%25===0){
-            let cx=Math.random()*(canvas.width-80)+40;
-            for(let i=-3;i<=3;i++){
+
+        if(frame%45===0){
+
+            let cx=
+                Math.random()*
+                (canvas.width-100)+50;
+
+            let cy=-20;
+
+            for(let i=-2;i<=2;i++){
+
                 enemyBullets.push({
-                    x:cx+i*14,
-                    y:-20+Math.abs(i)*6,
-                    vx:i*0.45,
-                    vy:4.2,
+
+                    x:cx+i*16,
+                    y:cy+Math.abs(i)*7,
+
+                    vx:i*0.35,
+                    vy:3,
+
                     r:6
+
                 });
+
             }
+
         }
-        if(frame%8===0){
-            let y=60+Math.random()*(canvas.height-120);
-            for(let i=0;i<6;i++){
+
+        if(frame%12===0){
+
+            let y=
+                80+
+                Math.random()*
+                (canvas.height-160);
+
+            for(let i=0;i<5;i++){
+
                 enemyBullets.push({
-                    x:-15-i*20,
-                    y:y+i*6,
-                    vx:5.2,
-                    vy:(player.y-y)*0.004,
+
+                    x:
+                        -15-i*25,
+
+                    y:
+                        y+i*8,
+
+                    vx:4,
+
+                    vy:
+                        (player.y-y)*0.003,
+
                     r:6
+
                 });
+
                 enemyBullets.push({
-                    x:canvas.width+15+i*20,
-                    y:y-i*6,
-                    vx:-5.2,
-                    vy:(player.y-y)*0.004,
+
+                    x:
+                        canvas.width+
+                        15+
+                        i*25,
+
+                    y:
+                        y-i*8,
+
+                    vx:-4,
+
+                    vy:
+                        (player.y-y)*0.003,
+
                     r:6
+
                 });
+
             }
+
         }
-        if(boss.y>=100 && frame%48===0){
-            let gap=30+Math.random()*(canvas.width-60);
-            for(let i=0;i<36;i++){
-                let x=i*(canvas.width/35);
-                if(x<gap-20 || x>gap+20){
+
+    if(boss.y>=100){
+        if(frame%80===0){
+
+            let gap=
+                20+
+                Math.random()*
+                (canvas.width-100);
+
+            for(let i=0;i<30;i++){
+
+                let x=
+                    i*(canvas.width/29);
+
+                if(
+                    x<gap-25 ||
+                    x>gap+25
+                ){
+
                     enemyBullets.push({
+
                         x:x,
                         y:-10,
+
                         vx:0,
-                        vy:4.2,
+                        vy:3,
+
                         r:5
+
                     });
+
                 }
+
             }
+
         }
+
+}
+
     }
+
 }
 
 else if(stage===21){
@@ -3254,83 +3679,143 @@ else if(stage===21){
 let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.3)?900:boss.hp<=Math.floor(boss.maxHp*0.6)?600:300);
 
     if(cycle<300){
-        if(boss.y>=100 && skillTimer===0){
-            boss.x+=(200-boss.x)*0.05;
-            boss.y+=(100-boss.y)*0.05;
-        }
-        if(frame%7===0){
-            let swap=Math.floor(frame/40)%2===0?1:-1;
-            for(let i=0;i<26;i++){
-                let a=i*Math.PI*2/26+frame*0.045*swap;
+    if(boss.y>=100 && skillTimer===0){
+        boss.x+=(200-boss.x)*0.05;
+        boss.y+=(100-boss.y)*0.05;
+}
+        if(frame%12===0){
+
+            let swap=
+                Math.floor(frame/60)%2===0
+                ?1:-1;
+
+            for(let i=0;i<18;i++){
+
+                let a=
+                    i*Math.PI*2/18+
+                    frame*0.035*swap;
+
                 enemyBullets.push({
+
                     x:boss.x,
                     y:boss.y,
-                    vx:Math.cos(a)*3.1,
-                    vy:Math.sin(a)*3.1,
+
+                    vx:Math.cos(a)*2.2,
+                    vy:Math.sin(a)*2.2,
+
                     r:5
+
                 });
+
             }
+
         }
-    }
-    else if(cycle<600){
-        if(boss.y>=100 && skillTimer===0){
-            boss.x+=(200-boss.x)*0.05;
-            boss.y+=(100-boss.y)*0.05;
-        }
-        let speed=3.5+((cycle-300)/300)*4.2;
+
+}
+
+else if(cycle<600){
+    if(boss.y>=100 && skillTimer===0){
+        boss.x+=(200-boss.x)*0.05;
+        boss.y+=(100-boss.y)*0.05;
+}
+            let speed=
+                2.7+
+                ((cycle-300)/300)*3.5;
+
         if(frame%1===0){
-            for(let i=0;i<6;i++){
-                let dir=Math.floor(frame/30)%2===0?1:-1;
-                let a=frame*0.11*dir+i*Math.PI*2/6;
-                enemyBullets.push({
-                    x:boss.x,
-                    y:boss.y,
-                    vx:Math.cos(a)*speed,
-                    vy:Math.sin(a)*speed,
-                    r:5
-                });
-            }
+
+        for(let i=0;i<4;i++){
+
+            let dir=
+                Math.floor(frame/40)%2===0
+                ?1:-1;
+
+            let a=
+                frame*0.09*dir+
+                i*Math.PI*2/4;
+
+            enemyBullets.push({
+
+                x:boss.x,
+                y:boss.y,
+
+                vx:Math.cos(a)*speed,
+                vy:Math.sin(a)*speed,
+
+                r:5
+
+            });
+
         }
+
     }
+
+}
+
     else{
-        if(boss.y>=100 && skillTimer===0 && cycle%90===5){
-            let bx=boss.x;
-            let by=boss.y;
-            boss.x=player.x;
-            boss.y=Math.min(250,player.y);
-            player.x=bx;
-            player.y=Math.max(350,by);
-        }
-        if(frame%18===0){
-            for(let i=0;i<30;i++){
-                let a=i*Math.PI*2/30;
-                enemyBullets.push({
-                    x:boss.x,
-                    y:boss.y,
-                    vx:Math.cos(a)*5.5,
-                    vy:Math.sin(a)*5.5,
-                    swap:90,
-                    r:5
-                });
-            }
-        }
-        for(let b of enemyBullets){
-            let t=b.vx;
-            if(b.swap){
-                b.swap--;
-                if(b.swap===60){
-                    b.vx=b.vy;
-                    b.vy=-t;
-                }else if(b.swap===30){
-                    b.vx=-b.vy;
-                    b.vy=t;
-                }else if(b.swap===0){
-                    b.vx=b.vy;
-                    b.vy=-t;
-                }
-            }
-        }
+
+    if(boss.y>=100 && skillTimer===0 && cycle===605){
+
+        let bx=boss.x;
+        let by=boss.y;
+
+        boss.x=player.x;
+        boss.y=player.y;
+
+        player.x=bx;
+        player.y=by;
+
     }
+    if(cycle>=606){
+    if(frame%30===0){
+
+        for(let i=0;i<20;i++){
+
+            let a=i*Math.PI*2/20;
+
+            enemyBullets.push({
+
+                x:boss.x,
+                y:boss.y,
+
+                vx:Math.cos(a)*5,
+                vy:Math.sin(a)*5,
+
+                swap:90,
+
+                r:5
+
+            });
+
+        }
+
+    }
+
+    for(let b of enemyBullets){
+                let t=b.vx;
+        if(b.swap){
+
+            b.swap--;
+
+            if(b.swap===60){
+
+                b.vx=b.vy;
+                b.vy=-t;
+
+            }else if(b.swap===30){
+
+                b.vx=-b.vy;
+                b.vy=t;
+
+            }else if(b.swap===0){
+
+                b.vx=b.vy;
+                b.vy=-t;
+}
+}
+}
+}
+}
 }
 
 else if(stage===22){
@@ -3338,511 +3823,876 @@ else if(stage===22){
 let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.2)?1500:boss.hp<=Math.floor(boss.maxHp*0.4)?1200:boss.hp<=Math.floor(boss.maxHp*0.6)?900:boss.hp<=Math.floor(boss.maxHp*0.8)?600:300);
 
     if(cycle<300){
-        if(boss.y>=100 && skillTimer===0){
-            boss.x+=(200-boss.x)*0.05;
-            boss.y+=(100-boss.y)*0.05;
-        }
-        through=false;
-        if(frame%8===0){
-            let spin=frame*0.035;
-            for(let i=0;i<18;i++){
-                let a=-Math.PI/2+spin+i*Math.PI*2/18;
+    if(boss.y>=100 && skillTimer===0){
+        boss.x+=(200-boss.x)*0.05;
+        boss.y+=(100-boss.y)*0.05;
+}
+through=false;
+        if(frame%12===0){
+
+            let spin=frame*0.025;
+
+            for(let i=0;i<10;i++){
+
+                let a=
+                    -Math.PI/2+
+                    spin+
+                    i*Math.PI*2/10;
+
                 enemyBullets.push({
+
                     x:boss.x,
                     y:boss.y,
-                    vx:Math.cos(a)*1.8,
-                    vy:Math.sin(a)*1.8,
+
+                    vx:Math.cos(a)*1.3,
+                    vy:Math.sin(a)*1.3,
+
                     r:5,
                     fast:true
+
                 });
+
             }
+
         }
-        if(frame%14===0){
-            let spin=-frame*0.045;
-            for(let i=0;i<18;i++){
-                let a=spin+i*Math.PI*2/18+Math.PI/18;
+
+        if(frame%24===0){
+
+            let spin=-frame*0.035;
+
+            for(let i=0;i<10;i++){
+
+                let a=
+                    spin+
+                    i*Math.PI*2/10+
+                    Math.PI/10;
+
                 enemyBullets.push({
+
                     x:boss.x,
                     y:boss.y,
-                    vx:Math.cos(a)*2.6,
-                    vy:Math.sin(a)*2.6,
+
+                    vx:Math.cos(a)*2,
+                    vy:Math.sin(a)*2,
+
                     r:3,
                     fast:true
+
                 });
+
             }
+
         }
+
         for(let b of enemyBullets){
-            if(b.fast){
-                let speed=Math.hypot(b.vx,b.vy);
-                if(speed<7.2){
-                    b.vx*=1.032;
-                    b.vy*=1.032;
-                }
+if(b.fast){
+            let speed=Math.hypot(b.vx,b.vy);
+
+            if(speed<6){
+
+                b.vx*=1.025;
+                b.vy*=1.025;
             }
+            }
+
         }
+
     }
+
     else if(cycle<600){
-        if(boss.y>=100 && skillTimer===0){
-            boss.x+=(200-boss.x)*0.05;
-            boss.y+=(100-boss.y)*0.05;
-        }
-        through=false;
-        if(frame%12===0){
+    if(boss.y>=100 && skillTimer===0){
+        boss.x+=(200-boss.x)*0.05;
+        boss.y+=(100-boss.y)*0.05;
+}
+through=false;
+        if(frame%20===0){
+
             let angle=Math.random()*Math.PI*2;
-            for(let i=0;i<72;i++){
-                let a=angle+i*Math.PI*2/72;
+
+            for(let i=0;i<64;i++){
+
+                let a=angle+i*Math.PI*2/64;
+
                 enemyBullets.push({
+
                     x:boss.x,
                     y:boss.y,
-                    vx:Math.cos(a)*2.5,
-                    vy:Math.sin(a)*2.5,
-                    ax:Math.cos(a)*0.08,
-                    ay:Math.sin(a)*0.08,
+
+                    vx:Math.cos(a)*2,
+                    vy:Math.sin(a)*2,
+
+                    ax:Math.cos(a)*0.06,
+                    ay:Math.sin(a)*0.06,
+
                     r:4
+
                 });
+
             }
+
         }
+
     }
+
     else if(cycle<900){
-        if(boss.y>=100 && skillTimer===0){
-            boss.x+=(200-boss.x)*0.05;
-            boss.y+=(100-boss.y)*0.05;
-        }
-        through=false;
-        if(frame%8===0){
-            for(let i=0;i<5;i++){
+    if(boss.y>=100 && skillTimer===0){
+        boss.x+=(200-boss.x)*0.05;
+        boss.y+=(100-boss.y)*0.05;
+}
+through=false;
+        if(frame%15===0){
+
+            for(let i=0;i<3;i++){
+
+                let x=
+                    Math.random()*canvas.width;
+
                 enemyBullets.push({
-                    x:Math.random()*canvas.width,
-                    y:-10-i*10,
-                    vx:(Math.random()-0.5)*1.8,
-                    vy:5.5+Math.random()*2,
+
+                    x:x,
+                    y:-10-i*12,
+
+                    vx:(Math.random()-0.5)*1.2,
+                    vy:4.5+Math.random()*1.5,
+
                     r:4
+
                 });
+
             }
+
         }
+
         if(frame%10===0){
-            let y=60+Math.random()*(canvas.height-140);
-            for(let i=0;i<4;i++){
+
+            for(let i=0;i<2;i++){
+
                 enemyBullets.push({
-                    x:canvas.width+i*10,
-                    y:y+i*7,
-                    vx:-5.5,
-                    vy:0.5,
+
+                    x:
+                        Math.random()*canvas.width,
+
+                    y:
+                        -10-i*15,
+
+                    vx:
+                        (Math.random()-0.5)*1.5,
+
+                    vy:
+                        4.5+
+                        Math.random()*2,
+
                     r:3
+
                 });
-                enemyBullets.push({
-                    x:-i*10,
-                    y:y+i*7,
-                    vx:5.5,
-                    vy:0.5,
-                    r:3
-                });
+
             }
+
         }
+
+        if(frame%15===0){
+
+            let y=
+                80+
+                Math.random()*
+                (canvas.height-180);
+
+            for(let i=0;i<3;i++){
+
+                enemyBullets.push({
+
+                    x:
+                        canvas.width+
+                        i*12,
+
+                    y:y+i*8,
+
+                    vx:-4.5,
+
+                    vy:0.4,
+
+                    r:3
+
+                });
+
+            }
+
+        }
+
     }
+
     else if(cycle<1200){
-        let targetX=canvas.width/2+Math.sin(frame*0.024)*140;
-        let targetY=100+Math.sin(frame*0.015)*30;
-        if(boss.y>=100 && skillTimer===0){
-            boss.x+=(targetX-boss.x)*0.04;
-            boss.y+=(targetY-boss.y)*0.04;
-        }
-        through=true;
-        if(frame%12===0){
-            let spin=frame*0.09*(targetX>boss.x?1:-1);
-            for(let i=0;i<72;i++){
-                let a=spin+i*Math.PI*2/72;
-                enemyBullets.push({
-                    x:boss.x,
-                    y:boss.y,
-                    vx:Math.cos(a)*2.6,
-                    vy:Math.sin(a)*2.6,
-                    ax:Math.cos(a)*0.08,
-                    ay:Math.sin(a)*0.08,
-                    r:4,
-                    slowTimer:0
-                });
-            }
-        }
-    }
-    else{
-        if(boss.y>=100 && skillTimer===0){
-            boss.x+=(200-boss.x)*0.05;
-            boss.y+=(100-boss.y)*0.05;
-        }
-        through=false;
-        if(frame%7===0){
-            let spin=frame*0.035;
-            for(let i=0;i<60;i++){
-                let a=spin+i*Math.PI*2/60;
-                enemyBullets.push({
-                    x:boss.x,
-                    y:boss.y,
-                    vx:Math.cos(a)*5.5,
-                    vy:Math.sin(a)*5.5,
-                    r:4
-                });
-            }
-        }
-        if(frame%14===0){
-            let spin=-frame*0.045+Math.PI/60;
-            for(let i=0;i<44;i++){
-                let a=spin+i*Math.PI*2/44;
-                enemyBullets.push({
-                    x:boss.x,
-                    y:boss.y,
-                    vx:Math.cos(a)*4.0,
-                    vy:Math.sin(a)*4.0,
-                    r:3
-                });
-            }
-        }
-        if(frame%8===0){
-            let a=Math.atan2(player.y-boss.y,player.x-boss.x);
-            for(let i=-2;i<=2;i++){
-                let angle=a+i*0.16;
-                enemyBullets.push({
-                    x:boss.x,
-                    y:boss.y,
-                    vx:Math.cos(angle)*6.5,
-                    vy:Math.sin(angle)*6.5,
-                    r:3
-                });
-            }
-        }
+let targetX=
+    canvas.width/2+
+    Math.sin(frame*0.018)*120;
+
+let targetY=
+    100+
+    Math.sin(frame*0.011)*25;
+
+if(boss.y>=100 && skillTimer===0){
+    boss.x+=(targetX-boss.x)*0.03;
+    boss.y+=(targetY-boss.y)*0.03;
+}
+
+through=true;
+
+if(frame%20===0){
+    let spin=frame*0.07*(targetX>boss.x?1:-1);
+
+    for(let i=0;i<64;i++){
+        let a=spin+i*Math.PI*2/60;
+
+        enemyBullets.push({
+            x:boss.x,
+            y:boss.y,
+            vx:Math.cos(a)*2,
+            vy:Math.sin(a)*2,
+            ax:Math.cos(a)*0.06,
+            ay:Math.sin(a)*0.06,
+            r:4,
+            slowTimer:0
+        });
     }
 }
 
+    }
+
+    else{
+    if(boss.y>=100 && skillTimer===0){
+        boss.x+=(200-boss.x)*0.05;
+        boss.y+=(100-boss.y)*0.05;
+}
+through=false;
+        if(frame%12===0){
+
+            let spin=
+                frame*0.025;
+
+            for(let i=0;i<48;i++){
+
+                let a=
+                    spin+
+                    i*Math.PI*2/48;
+
+                enemyBullets.push({
+
+                    x:boss.x,
+                    y:boss.y,
+
+                    vx:Math.cos(a)*4.5,
+                    vy:Math.sin(a)*4.5,
+
+                    r:4
+
+                });
+
+            }
+
+        }
+
+        if(frame%24===0){
+
+            let spin=
+                -frame*0.035+
+                Math.PI/48;
+
+            for(let i=0;i<32;i++){
+
+                let a=
+                    spin+
+                    i*Math.PI*2/32;
+
+                enemyBullets.push({
+
+                    x:boss.x,
+                    y:boss.y,
+
+                    vx:Math.cos(a)*3.2,
+                    vy:Math.sin(a)*3.2,
+
+                    r:3
+
+                });
+
+            }
+
+        }
+
+        if(frame%12===0){
+
+            let a=
+                Math.atan2(
+                    player.y-boss.y,
+                    player.x-boss.x
+                );
+
+            for(let i=-1;i<=1;i++){
+
+                let angle=
+                    a+i*0.2;
+
+                enemyBullets.push({
+
+                    x:boss.x,
+                    y:boss.y,
+
+                    vx:Math.cos(angle)*5.5,
+                    vy:Math.sin(angle)*5.5,
+
+                    r:3
+
+                });
+
+            }
+
+        }
+
+    }
+
+}
 else if(stage===22.5){
 
 let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.5)?600:300);
 
     if(cycle<300){
-        invert=(cycle>=150);
+if(cycle<180){
+        invert=false;
+}
+if(cycle>=180){
+        invert=true;
+}
         heal=false;
-        if(frame%3===0){
-            for(let i=0;i<9;i++){
-                let a=i*Math.PI*2/9+frame*0.03;
+
+        if(frame%5===0){
+
+            for(let i=0;i<6;i++){
+
+                let a=
+                    i*Math.PI*2/6+
+                    frame*0.02;
+
                 enemyBullets.push({
+
                     x:boss.x,
                     y:boss.y,
-                    vx:Math.cos(a)*2.0,
-                    vy:Math.sin(a)*2.0,
+
+                    vx:Math.cos(a)*1.5,
+                    vy:Math.sin(a)*1.5,
+
                     r:5,
+
                     concept:true,
                     timer:0
+
                 });
+
             }
+
         }
-        for(let b of enemyBullets){
-            if(b.concept){
-                b.timer++;
-                if(b.timer<45){
-                    b.vx*=1.032;
-                    b.vy*=1.032;
-                }else{
-                    let speed=Math.hypot(b.vx,b.vy);
-                    b.vx*=0.985;
-                    b.vy*=0.985;
-                    if(b.timer>260){
-                        let scale=0.8/speed;
-                        b.vx*=scale;
-                        b.vy*=scale;
-                        b.timer=0;
-                    }
-                }
+
+for(let b of enemyBullets){
+
+    if(b.concept){
+
+        b.timer++;
+
+        if(b.timer<45){
+
+            b.vx*=1.025;
+            b.vy*=1.025;
+
+        }else{
+
+            let speed=Math.hypot(b.vx,b.vy);
+
+                b.vx*=0.985;
+                b.vy*=0.985;
+
+        if(b.timer>300){
+
+                    let scale=0.5/speed;
+
+                    b.vx*=scale;
+                    b.vy*=scale;
+        b.timer=0;
             }
+
         }
+
     }
-    else{
-        invert=false;
-        heal=true;
-        if(skillTimer===0 && frame%14===0){
-            let count=12;
-            for(let i=0;i<count;i++){
-                let a=frame*0.045+i*Math.PI*2/count;
-                enemies.push({
-                    x:boss.x+Math.cos(a)*35,
-                    y:boss.y+Math.sin(a)*35,
-                    w:12,
-                    h:12,
-                    hp:25,
-                    speed:2.2,
-                    vx:Math.cos(a)*2.0,
-                    vy:Math.sin(a)*2.0
-                });
-            }
-        }
-        if(frame%1===0){
-            let a=frame*0.32;
-            for(let side=-2;side<=2;side++){
-                let angle=a+side*0.28;
-                enemyBullets.push({
-                    x:boss.x,
-                    y:boss.y,
-                    vx:Math.cos(angle)*3.2,
-                    vy:Math.sin(angle)*3.2,
-                    r:5
-                });
-            }
-        }
-    }
+
 }
 
+    }
+
+    else{
+
+        invert=false;
+        heal=true;
+    if(skillTimer===0){
+    if(frame%20===0){
+
+        let count=8;
+
+        for(let i=0;i<count;i++){
+
+            let a=
+                frame*0.035+
+                i*Math.PI*2/count;
+
+            let radius=35;
+
+            enemies.push({
+
+                x:
+                    boss.x+
+                    Math.cos(a)*radius,
+
+                y:
+                    boss.y+
+                    Math.sin(a)*radius,
+
+                w:12,
+                h:12,
+
+                hp:20,
+                speed:1.8,
+
+                vx:Math.cos(a)*1.5,
+                vy:Math.sin(a)*1.5
+
+            });
+
+        }
+
+    }
+
+}
+    if(frame%2===0){
+
+        let a=
+            frame*0.25;
+
+        for(let side=-1;side<=1;side++){
+
+            let angle=
+                a+
+                side*0.35;
+
+            enemyBullets.push({
+
+                x:boss.x,
+                y:boss.y,
+
+                vx:Math.cos(angle)*2.4,
+                vy:Math.sin(angle)*2.4,
+
+                r:5
+
+            });
+
+        }
+
+    }
+
+}
+
+}
 else if(stage===23){
 
 let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.1)?3000:boss.hp<=Math.floor(boss.maxHp*0.2)?2700:boss.hp<=Math.floor(boss.maxHp*0.3)?2400:boss.hp<=Math.floor(boss.maxHp*0.4)?2100:boss.hp<=Math.floor(boss.maxHp*0.5)?1800:boss.hp<=Math.floor(boss.maxHp*0.6)?1500:boss.hp<=Math.floor(boss.maxHp*0.7)?1200:boss.hp<=Math.floor(boss.maxHp*0.8)?900:boss.hp<=Math.floor(boss.maxHp*0.9)?600:300);
 
-    if(cycle<300){
-        if(frame%14===0){
-            let base=Math.atan2(player.y-boss.y,player.x-boss.x);
-            for(let i=0;i<11;i++){
-                let a=base+(i-5)*0.18+Math.sin(frame*0.035)*0.22;
-                enemyBullets.push({
-                    x:boss.x,
-                    y:boss.y,
-                    vx:Math.cos(a)*3.0,
-                    vy:Math.sin(a)*3.0,
-                    r:6,
-                    alpha:1,
-                    alphaT:false
-                });
-            }
-        }
-        if(frame%45===0){
-            for(let i=0;i<20;i++){
-                let a=i*Math.PI*2/20+frame*0.012;
+if(cycle<300){
+        if(frame%24===0){
+            let base=Math.atan2(
+                player.y-boss.y,
+                player.x-boss.x
+            );
+
+            for(let i=0;i<7;i++){
+                let a=base+(i-3)*0.22+Math.sin(frame*0.025)*0.18;
+
                 enemyBullets.push({
                     x:boss.x,
                     y:boss.y,
                     vx:Math.cos(a)*2.2,
                     vy:Math.sin(a)*2.2,
-                    r:5,
-                    alpha:1,
-                    alphaT:false
+                    r:6,
+                alpha:1,
+                alphaT:false
                 });
             }
         }
-    }
-    else if(cycle<600){
-        const total=30;
-        if(typeof boss.spinDir==="undefined"){
-            boss.spinDir=Math.random()<0.5?1:-1;
-            boss.spinAngle=0;
-            boss.nextFlip=frame+4;
-            boss.startCycle=cycle;
-        }
-        if(frame>=boss.nextFlip){
-            if(Math.random()<0.15) boss.spinDir*=-1;
-            boss.nextFlip=frame+4;
-        }
-        let progress=(cycle-boss.startCycle)/(800-boss.startCycle);
-        let currentMaxSpeed=Math.max(0,(1-progress)*0.45);
-        boss.spinAngle+=currentMaxSpeed*boss.spinDir;
 
-        if(frame%3===0){
+        if(frame%80===0){
+            for(let i=0;i<12;i++){
+                let a=i*Math.PI*2/12+frame*0.008;
+
+                enemyBullets.push({
+                    x:boss.x,
+                    y:boss.y,
+                    vx:Math.cos(a)*1.5,
+                    vy:Math.sin(a)*1.5,
+                    r:5,
+                alpha:1,
+                alphaT:false
+                });
+            }
+        }
+}
+else if(cycle<600){
+
+        const total=20;
+
+        if(typeof boss.spinDir==="undefined"){
+
+            boss.spinDir=
+                Math.random()<0.5
+                ?1
+                :-1;
+
+            boss.spinAngle=0;
+
+            boss.nextFlip=frame+5;
+
+            boss.startCycle=cycle;
+
+        }
+
+
+        if(frame>=boss.nextFlip){
+
+            if(Math.random()<0.1){
+
+                boss.spinDir*=-1;
+
+            }
+
+            boss.nextFlip=frame+5;
+
+        }
+
+        let progress=
+            (cycle-boss.startCycle)/
+            (800-boss.startCycle);
+
+        let currentMaxSpeed=
+            Math.max(
+                0,
+                (1-progress)*0.35
+            );
+
+        boss.spinAngle+=
+            currentMaxSpeed*
+            boss.spinDir;
+
+        if(frame%4===0){
+
             for(let i=0;i<total;i++){
-                let a=boss.spinAngle+i*Math.PI*2/total;
+
+                let a=
+                    boss.spinAngle+
+                    i*Math.PI*2/total;
+
+                let speed=2;
+
+                enemyBullets.push({
+
+                    x:boss.x,
+                    y:boss.y,
+
+                    vx:Math.cos(a)*speed,
+                    vy:Math.sin(a)*speed,
+
+                    r:3
+
+                });
+
+            }
+
+        }
+
+}
+else if(cycle<900){
+    if(frame%50===0){
+        let base=
+            Math.random()*Math.PI*2;
+        for(let i=0;i<8;i++){
+            let a=
+                base+
+                i*Math.PI*2/8;
+            enemyBullets.push({
+                x:boss.x,
+                y:boss.y,
+                vx:Math.cos(a)*0.85,
+                vy:Math.sin(a)*0.85,
+                r:20,
+                alpha:1,
+growth:true,
+                alphaT:false
+            });
+        }
+    }
+}
+
+else if(cycle<1200){
+    if(frame%16===0){
+        let x=Math.random()*canvas.width;
+        enemyBullets.push({
+            x:x,
+            y:-25,
+            vx:0,
+            vy:3,
+            r:16,
+            alpha:1,
+            alphaT:true,
+            dreamWave:Math.random()*Math.PI*2
+        });
+    }
+    for(let b of enemyBullets){
+        if(b.dreamWave!==undefined){
+            b.dreamWave+=0.055;
+            b.x+=Math.sin(b.dreamWave)*1.15;
+        }
+}
+}
+else if(cycle<1500){
+    let pulse =
+    4 +
+    Math.sin(frame * 0.18) * 4;
+
+    if(frame % 1 === 0){
+        let rot = frame * 1.35;
+
+        for(let i=0;i<8;i++){
+            let a =
+            rot +
+            i * Math.PI/2;
+
+            enemyBullets.push({
+                x:boss.x,
+                y:boss.y,
+                vx:Math.cos(a)*3,
+                vy:Math.sin(a)*3,
+                r:6,
+                alpha:1,
+                alphaT:false,
+                bloodWave:true
+            });
+        }
+    }
+
+    for(let b of enemyBullets){
+        if(b.bloodWave){
+
+            let a =
+            Math.atan2(b.vy,b.vx);
+
+            let speed =
+            Math.sqrt(b.vx*b.vx + b.vy*b.vy);
+
+            let targetSpeed = pulse;
+
+            if(speed > targetSpeed){
+                speed -= 0.2;
+                if(speed < targetSpeed) speed = targetSpeed;
+            }else{
+                speed += 0.15;
+                if(speed > targetSpeed) speed = targetSpeed;
+            }
+
+            b.vx =
+            Math.cos(a) * speed;
+
+            b.vy =
+            Math.sin(a) * speed;
+        }
+    }
+}
+
+else if(cycle<1800){
+    let local=
+        cycle%150;
+
+    if(local<30){
+
+        if(frame%1===0){
+
+            let a=
+                frame*0.18;
+
+            let radius=100;
+
+            let x=
+                player.x+
+                Math.cos(a)*radius;
+
+            let y=
+                player.y+
+                Math.sin(a)*radius;
+
+            enemyBullets.push({
+
+                x:x,
+                y:y,
+
+                vx:
+                    Math.cos(a)*1,
+
+                vy:
+                    Math.sin(a)*1,
+
+                ax:
+                    -Math.cos(a)*0.01,
+
+                ay:
+                    -Math.sin(a)*0.01,
+
+                r:6,
+
+                color:"magenta"
+
+            });
+
+        }
+
+    }
+}
+
+else if(cycle<2100){
+    if(frame%25===0){
+        for(let i=0;i<10;i++){
+            let a=
+                frame*0.018+
+                i*Math.PI*2/10;
+            enemyBullets.push({
+                x:
+                    boss.x+
+                    Math.cos(a)*25,
+                y:
+                    boss.y+
+                    Math.sin(a)*25,
+                vx:Math.cos(a)*1.25,
+                vy:Math.sin(a)*1.25,
+                r:17,
+                alpha:1,
+                alphaT:false,
+                orbitAngle:a
+            });
+        }
+    }
+}
+else if(cycle<2400){
+        if(frame%30===0){
+            let side=Math.floor(frame/30)%2===0?-1:1;
+            let base=Math.atan2(
+                player.y-boss.y,
+                player.x-boss.x
+            );
+
+            for(let i=-3;i<=3;i++){
+                let a=base+i*0.19+Math.sin(frame*0.018)*0.35*side;
+
                 enemyBullets.push({
                     x:boss.x,
                     y:boss.y,
                     vx:Math.cos(a)*2.8,
                     vy:Math.sin(a)*2.8,
-                    r:3
-                });
-            }
-        }
-    }
-    else if(cycle<900){
-        if(frame%32===0){
-            let base=Math.random()*Math.PI*2;
-            for(let i=0;i<14;i++){
-                let a=base+i*Math.PI*2/14;
-                enemyBullets.push({
-                    x:boss.x,
-                    y:boss.y,
-                    vx:Math.cos(a)*1.25,
-                    vy:Math.sin(a)*1.25,
-                    r:22,
-                    alpha:1,
-                    growth:true,
-                    alphaT:false
-                });
-            }
-        }
-    }
-    else if(cycle<1200){
-        if(frame%10===0){
-            let x=Math.random()*canvas.width;
-            enemyBullets.push({
-                x:x,
-                y:-25,
-                vx:0,
-                vy:3.8,
-                r:18,
-                alpha:1,
-                alphaT:true,
-                dreamWave:Math.random()*Math.PI*2
-            });
-        }
-        for(let b of enemyBullets){
-            if(b.dreamWave!==undefined){
-                b.dreamWave+=0.075;
-                b.x+=Math.sin(b.dreamWave)*1.5;
-            }
-        }
-    }
-    else if(cycle<1500){
-        let pulse=5.2+Math.sin(frame*0.22)*4.8;
-        if(frame%1===0){
-            let rot=frame*1.45;
-            for(let i=0;i<12;i++){
-                let a=rot+i*Math.PI/3;
-                enemyBullets.push({
-                    x:boss.x,
-                    y:boss.y,
-                    vx:Math.cos(a)*3.8,
-                    vy:Math.sin(a)*3.8,
                     r:6,
-                    alpha:1,
-                    alphaT:false,
-                    bloodWave:true
+                alpha:1,
+                alphaT:false
                 });
             }
         }
-        for(let b of enemyBullets){
-            if(b.bloodWave){
-                let a=Math.atan2(b.vy,b.vx);
-                let speed=Math.hypot(b.vx,b.vy);
-                if(speed>pulse){
-                    speed=Math.max(pulse,speed-0.25);
-                }else{
-                    speed=Math.min(pulse,speed+0.2);
-                }
-                b.vx=Math.cos(a)*speed;
-                b.vy=Math.sin(a)*speed;
-            }
-        }
-    }
-    else if(cycle<1800){
-        let local=cycle%120;
-        if(local<30){
-            let a=frame*0.24;
-            let radius=85;
-            let x=player.x+Math.cos(a)*radius;
-            let y=player.y+Math.sin(a)*radius;
-            enemyBullets.push({
-                x:x,
-                y:y,
-                vx:Math.cos(a)*1.3,
-                vy:Math.sin(a)*1.3,
-                ax:-Math.cos(a)*0.015,
-                ay:-Math.sin(a)*0.015,
-                r:6,
-                color:"magenta"
-            });
-        }
-    }
-    else if(cycle<2100){
-        if(frame%16===0){
-            for(let i=0;i<16;i++){
-                let a=frame*0.025+i*Math.PI*2/16;
+
+        if(frame%100===0){
+            let direction=Math.floor(frame/100)%2===0?1:-1;
+
+            for(let i=0;i<9;i++){
+                let a=i*Math.PI*2/9+frame*0.012*direction;
+
                 enemyBullets.push({
-                    x:boss.x+Math.cos(a)*25,
-                    y:boss.y+Math.sin(a)*25,
+                    x:boss.x,
+                    y:boss.y,
                     vx:Math.cos(a)*1.8,
                     vy:Math.sin(a)*1.8,
-                    r:18,
-                    alpha:1,
-                    alphaT:false,
-                    orbitAngle:a
-                });
-            }
-        }
-    }
-    else if(cycle<2400){
-        if(frame%18===0){
-            let side=Math.floor(frame/18)%2===0?-1:1;
-            let base=Math.atan2(player.y-boss.y,player.x-boss.x);
-            for(let i=-5;i<=5;i++){
-                let a=base+i*0.16+Math.sin(frame*0.024)*0.4*side;
-                enemyBullets.push({
-                    x:boss.x,
-                    y:boss.y,
-                    vx:Math.cos(a)*3.8,
-                    vy:Math.sin(a)*3.8,
-                    r:6,
-                    alpha:1,
-                    alphaT:false
-                });
-            }
-        }
-        if(frame%60===0){
-            let direction=Math.floor(frame/60)%2===0?1:-1;
-            for(let i=0;i<15;i++){
-                let a=i*Math.PI*2/15+frame*0.018*direction;
-                enemyBullets.push({
-                    x:boss.x,
-                    y:boss.y,
-                    vx:Math.cos(a)*2.5,
-                    vy:Math.sin(a)*2.5,
                     r:5,
-                    alpha:1,
-                    alphaT:false
-                });
-            }
-        }
-    }
-    else if(cycle<2700){
-        if(frame%25===0){
-            for(let i=0;i<18;i++){
-                let a=i*Math.PI*2/18+frame*0.015;
-                let dist=180;
-                enemyBullets.push({
-                    x:boss.x+Math.cos(a)*dist,
-                    y:boss.y+Math.sin(a)*dist,
-                    vx:-Math.cos(a)*0.75,
-                    vy:-Math.sin(a)*0.75,
-                    r:22,
-                    alpha:1,
-                    alphaT:false
-                });
-            }
-        }
-    }
-    else{
-        if(frame%7===0){
-            let x=Math.random()*canvas.width;
-            enemyBullets.push({
-                x:x,
-                y:-30,
-                vx:Math.sin(frame*0.03)*1.1,
-                vy:2.3,
-                r:20,
                 alpha:1,
-                alphaT:false,
-                dreamWave:Math.random()*Math.PI*2
-            });
-        }
-        for(let b of enemyBullets){
-            if(b.dreamWave!==undefined){
-                b.dreamWave+=0.035;
-                b.x+=Math.sin(b.dreamWave)*1.1;
+                alphaT:false
+                });
             }
         }
-        if(frame%6===0){
-            let a=frame*0.05;
+    }
+else if(cycle<2700){
+    if(frame%40===0){
+        for(let i=0;i<12;i++){
+            let a=
+                i*Math.PI*2/12+
+                frame*0.01;
+            let dist=190;
             enemyBullets.push({
-                x:boss.x+Math.cos(a)*85,
-                y:boss.y+Math.sin(a)*85,
-                vx:Math.cos(a+Math.PI/2)*1.2,
-                vy:Math.sin(a+Math.PI/2)*1.2,
-                r:12,
+                x:
+                    boss.x+
+                    Math.cos(a)*dist,
+                y:
+                    boss.y+
+                    Math.sin(a)*dist,
+                vx:
+                    -Math.cos(a)*0.45,
+                vy:
+                    -Math.sin(a)*0.45,
+                r:22,
                 alpha:1,
                 alphaT:false
             });
         }
     }
+    }
+else{
+    if(frame%12===0){
+        let x=
+            Math.random()*canvas.width;
+        enemyBullets.push({
+            x:x,
+            y:-30,
+            vx:
+                Math.sin(frame*0.02)*0.7,
+            vy:1.5,
+            r:18,
+            alpha:1,
+            alphaT:false,
+            dreamWave:Math.random()*Math.PI*2
+        });
+    }
+    for(let b of enemyBullets){
+        if(b.dreamWave!==undefined){
+            b.dreamWave+=0.025;
+            b.x+=Math.sin(b.dreamWave)*0.7;
+        }
+    }
+
+    if(frame%12===0){
+        let a=
+            frame*0.035;
+        enemyBullets.push({
+            x:
+                boss.x+
+                Math.cos(a)*80,
+            y:
+                boss.y+
+                Math.sin(a)*80,
+            vx:
+                Math.cos(a+Math.PI/2)*0.75,
+            vy:
+                Math.sin(a+Math.PI/2)*0.75,
+            r:10,
+            alpha:1,
+            alphaT:false
+        });
+    }
+}
+
 }
 
 else if(stage===24){
