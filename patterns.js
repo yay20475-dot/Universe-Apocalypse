@@ -3712,7 +3712,7 @@ else if(cycle<600){
 
     else{
 
-    if(boss.y>=100 && skillTimer===0 && cycle===605){
+    if(boss.y>=100 && cycle>=605){
 
         let bx=boss.x;
         let by=boss.y;
