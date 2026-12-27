@@ -5955,15 +5955,15 @@ if(rowanBoss){
         }
 
     }else if(lives>0){
-continueActive=true;
+        continueActive = true;
+        continueMenu.style.display = "flex"; // Thêm dòng này để hiện bảng Continue
         lives--;
 
-if(playableName==="Lunemi"){
-    player.hp=5;
-}else{
-    player.hp = 3;
-}
-
+        if(playableName==="Lunemi"){
+            player.hp = 5;
+        }else{
+            player.hp = 3;
+        }
     }else{
 
         gameOver=true;
