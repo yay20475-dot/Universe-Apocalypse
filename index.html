@@ -5640,7 +5640,7 @@ document.getElementById("hud").innerHTML=
 `CHAPTER: ${chapter}<br>
 ${playableName}<br>
 SCORE: ${score}<br>
-HP: ${player.hp}/${playableName==="Lunemi" ? 7 : 5}<br>
+HP: ${player.hp}/${uhmActive ? 1 : playableName==="Lunemi" ? 7 : 5}<br>
 SKILL CD: ${Math.ceil(skillCooldown/60)}s<br>
 SKILL LIMIT: ${skillLimitCount}/3<br>
 CONTINUE: ${uhmActive ? "Infinity" : lives}`;
