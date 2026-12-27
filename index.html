@@ -207,7 +207,33 @@ canvas{
 button:active{
     transform:translateY(2px);
 }
+#continueMenu {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    z-index: 2000;
+}
 
+#continueMenu h2 {
+    color: #fff;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+#continueMenu button {
+    width: 150px;
+    height: 36px;
+    font-size: 16px;
+    border: 2px solid #888;
+    background: #222;
+    color: #fff;
+    cursor: pointer;
+}
 </style>
 
 </head>
@@ -260,7 +286,11 @@ button:active{
 <button id="extra2Btn" style="display: none;" disabled>EXTRA 2</button>
 <button id="uhmBtn" disabled>Ultimate Heart Medicine</button>
 </div>
-
+<div id="continueMenu">
+    <h2>Continue?</h2>
+    <button id="continueYesBtn">Yes</button>
+    <button id="continueNoBtn">No</button>
+</div>
 <div id="ui">
 
 <div id="hud"></div>
@@ -421,7 +451,7 @@ document.getElementById("chapter7Btn").disabled = !chapter7Unlocked;
 
 let chapter8Unlocked = localStorage.getItem("ua_stage_52") === "1";
 document.getElementById("chapter8Btn").disabled = !chapter8Unlocked;
-
+let continueActive=false;
 const player={
     x:200,
     y:520,
@@ -1053,7 +1083,18 @@ alvemariaBtn.onclick=()=>{
             alvemariaBtn
     );
 };
+const continueMenu = document.getElementById("continueMenu");
 
+document.getElementById("continueYesBtn").onclick = () => {
+    lives--;
+    player.hp = (playableName === "Lunemi") ? 5 : 3;
+    continueActive = false;
+    continueMenu.style.display = "none";
+};
+
+document.getElementById("continueNoBtn").onclick = () => {
+    location.reload();
+};
 uhmBtn.onclick=()=>{
 
     if(!uhmUnlocked) return;
@@ -5917,13 +5958,9 @@ if(rowanBoss){
 
     }else if(lives>0){
 
-        lives--;
-
-if(playableName==="Lunemi"){
-    player.hp=5;
-}else{
-    player.hp = 3;
-}
+        continueActive = true;
+        continueMenu.style.display = "flex";
+        return;
 
     }else{
 
@@ -7962,14 +7999,15 @@ if(uhmActive){
 
             } else {
 
-                if(!dialogueActive) {
+                if(!(dialogueActive || continueActive)){
                     update();
                 }
                 draw();
             }
 
-            if(!dialogueActive)
+            if(!(dialogueActive || continueActive)){
                 frame++;
+            }
         }
 
     }else{
