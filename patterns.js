@@ -3999,7 +3999,7 @@ through=false;
 through=true;
 
 if(frame%20===0){
-    let spin=frame*0.07*(targetX>boss.x?1:-1);
+    let spin=frame*0.07*(boss.dir===-1?1:-1);
 
     for(let i=0;i<64;i++){
         let a=spin+i*Math.PI*2/60;
