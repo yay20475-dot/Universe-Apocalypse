@@ -2844,7 +2844,7 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.5)?600:300);
 
     if(cycle<300){
     boss.invulnerable=false;
-        if(frame%50===0){
+        if(frame%20===0){
 
             let x=boss.x;
             let y=boss.y;
@@ -2899,7 +2899,92 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.5)?600:300);
 
     else{
     boss.invulnerable=true;
+        const total=20;
 
+        if(typeof boss.spinDir==="undefined"){
+
+            boss.spinDir=
+                Math.random()<0.5
+                ?1
+                :-1;
+
+            boss.spinAngle=0;
+
+            boss.nextFlip=frame+6;
+
+            boss.startCycle=cycle;
+        }
+
+        if(frame>=boss.nextFlip){
+
+            if(Math.random()<0.1){
+
+                boss.spinDir*=-1;
+
+            }
+
+            boss.nextFlip=frame+6;
+        }
+
+        let progress=
+            (cycle-boss.startCycle)/
+            (800-boss.startCycle);
+
+        let currentMaxSpeed=
+            Math.max(
+                0,
+                (1-progress)*0.35
+            );
+
+        boss.spinAngle+=
+            currentMaxSpeed*
+            boss.spinDir;
+
+
+        if(frame%8===0){
+
+            for(let i=0;i<total;i++){
+
+                let a=
+                    boss.spinAngle+
+                    i*Math.PI*2/total;
+
+                enemyBullets.push({
+
+                    x:boss.x,
+                    y:boss.y,
+
+                    vx:Math.cos(a)*2,
+                    vy:Math.sin(a)*2,
+
+                    r:3
+                });
+            }
+        }
+
+        if(frame%50===0){
+
+            let cx=boss.x;
+            let cy=boss.y;
+
+            for(let i=0;i<6;i++){
+
+                let a=
+                    i*Math.PI*2/6;
+
+                enemyBullets.push({
+
+                    x:cx,
+                    y:cy,
+
+                    vx:Math.cos(a)*2.8,
+                    vy:Math.sin(a)*2.8,
+
+                    r:7
+
+                });
+            }
+        }
 if(frame%10===0){
 
             let x=
@@ -2917,8 +3002,6 @@ if(frame%10===0){
 
             });
 
-            for(let i=-0.5;i<=0.5;i++){
-
     let targetY=canvas.height;
 
     let a=
@@ -2927,25 +3010,19 @@ if(frame%10===0){
             x-helpBoss.x
         );
 
-                let b=
-                    a+
-                    i*0.12;
-
     enemyBullets.push({
 
         x:helpBoss.x,
         y:helpBoss.y,
 
-        vx:Math.cos(b)*2.5,
-        vy:Math.sin(b)*2.5,
+        vx:Math.cos(a)*2.5,
+        vy:Math.sin(a)*2.5,
 
         r:5,
 
         teleport:true
 
     });
-
-}
 
 }
 
@@ -3002,7 +3079,7 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.3)?900:boss.hp<=Math.floor(bos
 
         score=maxScore;
 
-        if(frame%45===0){
+        if(frame%20===0){
 
             let cx=boss.x;
             let cy=boss.y;
@@ -3071,7 +3148,7 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.3)?900:boss.hp<=Math.floor(bos
 
     if(cycle<300){
 
-    if(frame%25===0){
+    if(frame%15===0){
 
         let spin=
             frame*0.07;
@@ -3853,7 +3930,7 @@ through=true;
 if(frame%20===0){
     let spin=frame*0.07*(targetX>boss.x?1:-1);
 
-    for(let i=0;i<60;i++){
+    for(let i=0;i<64;i++){
         let a=spin+i*Math.PI*2/60;
 
         enemyBullets.push({
