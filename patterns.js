@@ -11192,7 +11192,7 @@ if(frame%100===0){
 
 else if(stage===50){
 
-let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.3)?900:boss.hp<=Math.floor(boss.maxHp*0.6)?600:300);
+let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.3)?990:boss.hp<=Math.floor(boss.maxHp*0.6)?600:300);
 
 if(cycle<300){
     if(skillTimer===0){
@@ -11294,6 +11294,77 @@ else if(cycle<600){
 
 }
 else{
+if(cycle<750){
+    if(skillTimer===0){
+if(boss.x>-canvas.width-100){
+    boss.x-=4;
+}
+
+        dualBoss.x+=
+            (200-dualBoss.x)*0.025;
+
+        dualBoss.y+=
+            (100-dualBoss.y)*0.025;
+
+        if(Math.abs(dualBoss.x-200)<1){
+            dualBoss.x=200;
+        }
+
+        if(Math.abs(dualBoss.y-100)<1){
+            dualBoss.y=100;
+        }
+}
+    if(cycle%45===0){
+
+        for(let i=0;i<7;i++){
+
+            let x=canvas.width/2+(i-3)*45;
+
+            enemyBullets.push({
+                x:x,
+                y:-10,
+                vx:0,
+                vy:1.5,
+                r:5
+            });
+
+        }
+
+    }
+
+    if(cycle%40===0){
+
+        for(let i=0;i<4;i++){
+
+            let x=canvas.width/2+(i-5)*35;
+
+            enemyBullets.push({
+                x:x,
+                y:-10,
+                vx:(player.x-x)*0.002,
+                vy:2,
+                r:5
+            });
+
+        }
+
+        for(let i=0;i<7;i++){
+
+            let a=Math.PI*2*i/7-frame*0.02;
+
+            enemyBullets.push({
+                x:boss.x,
+                y:boss.y,
+                vx:Math.cos(a)*2.5,
+                vy:Math.sin(a)*2.5,
+                r:6
+            });
+
+        }
+
+    }
+}
+if(cycle>=750){
     if(skillTimer===0){
         boss.x+=
             (70-boss.x)*0.025;
@@ -11359,7 +11430,7 @@ else{
         }
 
 }
-
+}
 }
 
 else if(stage===51){
