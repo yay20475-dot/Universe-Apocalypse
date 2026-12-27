@@ -3984,17 +3984,16 @@ through=false;
     }
 
     else if(cycle<1200){
-let targetX=
-    canvas.width/2+
-    Math.sin(frame*0.018)*120;
+    if(boss.y>=100 && skillTimer===0){
+    if(boss.dir===undefined) boss.dir=1;
 
-let targetY=
-    100+
-    Math.sin(frame*0.011)*25;
+    boss.x+=2*boss.dir;
 
-if(boss.y>=100 && skillTimer===0){
-    boss.x+=(targetX-boss.x)*0.03;
-    boss.y+=(targetY-boss.y)*0.03;
+    if(boss.x>canvas.width-80){
+        boss.dir=-1;
+    }else if(boss.x<80){
+        boss.dir=1;
+    }
 }
 
 through=true;
@@ -6411,11 +6410,11 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.3)?900:boss.hp<=Math.floor(bos
             boss.x=pos.x;
             boss.y=pos.y;
 
-
+let angle=boss.x===50 ? frame*2 : -frame*2;
             for(let i=0;i<48;i++){
 
                 let a=
-                    i*Math.PI*2/48+frame*2;
+                    i*Math.PI*2/48+angle;
 
                 enemyBullets.push({
 
