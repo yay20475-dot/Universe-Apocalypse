@@ -1797,7 +1797,7 @@ function nextDialogue(){
     dialogueTimer=0;
 }
 function update(){
-    if(dialogueActive)
+    if(continueActive || dialogueActive)
         return;
 if(moveUp) player.y-=player.speed;
 if(moveDown) player.y+=player.speed;
@@ -5955,7 +5955,7 @@ if(rowanBoss){
         }
 
     }else if(lives>0){
-
+continueActive=true;
         lives--;
 
 if(playableName==="Lunemi"){
@@ -8001,13 +8001,13 @@ if(uhmActive){
 
             } else {
 
-                if(!(dialogueActive || continueActive)){
+                if(!(continueActive ||dialogueActive)){
                     update();
                 }
                 draw();
             }
 
-            if(!(dialogueActive || continueActive)){
+            if(!(continueActive ||dialogueActive)){
                 frame++;
             }
         }
