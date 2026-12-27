@@ -3641,6 +3641,7 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.3)?900:boss.hp<=Math.floor(bos
         boss.x+=(200-boss.x)*0.05;
         boss.y+=(100-boss.y)*0.05;
 }
+boss.swap=false;
         if(frame%12===0){
 
             let swap=
@@ -3676,6 +3677,7 @@ else if(cycle<600){
         boss.x+=(200-boss.x)*0.05;
         boss.y+=(100-boss.y)*0.05;
 }
+boss.swap=false;
             let speed=
                 2.7+
                 ((cycle-300)/300)*3.5;
@@ -3711,8 +3713,8 @@ else if(cycle<600){
 }
 
     else{
-
-    if(boss.y>=100 && cycle>=605){
+if(cycle>=600 && !boss.swap){
+    if(boss.y>=100){
 
         let bx=boss.x;
         let by=boss.y;
@@ -3724,7 +3726,9 @@ else if(cycle<600){
         player.y=by;
 
     }
-    if(cycle>=606){
+boss.swap=true;
+}
+    if(cycle>=601){
     if(frame%30===0){
 
         for(let i=0;i<20;i++){
@@ -13072,10 +13076,7 @@ if(b.fast){
         boss.y=canvas.height/2;
     }
 
-    if(
-        cycle>=2700 &&
-        !boss.pattern10Shot
-    ){
+    if(cycle>=2700 && !boss.pattern10Shot){
 
         boss.pattern10Shot=true;
 
