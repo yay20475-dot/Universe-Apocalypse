@@ -1874,7 +1874,7 @@ function isHitBySkillDraw(tx, ty, tr) {
     if (playableName === "Yumei") {
         let cx = canvas.width / 2, cy = canvas.height / 2;
 
-        if (boss && boss.x >= 0 && boss.x <= canvas.width && boss.y >= 0 && boss.y <= canvas.height) {
+        if (boss) {
             cx = boss.x;
             cy = boss.y;
         }
@@ -7341,7 +7341,7 @@ else if(playableName==="Yumei"){
     let cx = canvas.width / 2, cy = canvas.height / 2;
     let minDist = Infinity;
 
-    if (boss && boss.x >= 0 && boss.x <= canvas.width && boss.y >= 0 && boss.y <= canvas.height) {
+    if (boss) {
         minDist = Math.hypot(boss.x - player.x, boss.y - player.y);
         cx = boss.x;
         cy = boss.y;
