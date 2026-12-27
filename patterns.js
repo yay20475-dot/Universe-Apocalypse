@@ -7426,42 +7426,6 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.5)?600:300);
 
         }
 
-        for(let b of enemyBullets){
-b.homing--;
-            if(b.homing>0){
-
-                let angle=
-                    Math.atan2(
-                        player.y-b.y,
-                        player.x-b.x
-                    );
-
-                b.vx+=
-                    Math.cos(angle)*0.025;
-
-                b.vy+=
-                    Math.sin(angle)*0.025;
-
-                let speed=
-                    Math.hypot(
-                        b.vx,
-                        b.vy
-                    );
-
-                if(speed>2.8){
-
-                    b.vx=
-                        b.vx/speed*2.8;
-
-                    b.vy=
-                        b.vy/speed*2.8;
-
-                }
-
-            }
-
-        }
-
     }
 
     else{
