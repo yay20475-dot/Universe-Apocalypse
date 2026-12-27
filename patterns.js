@@ -2845,7 +2845,7 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.5)?600:300);
     if(cycle<300){
     boss.invulnerable=false;
         if(frame%20===0){
-for(let i = -1; i <= 1; i++){
+
             let x=boss.x;
             let y=boss.y;
 
@@ -2855,23 +2855,24 @@ for(let i = -1; i <= 1; i++){
             let dx=targetX-x;
             let dy=targetY-y;
 
-            let base=Math.atan2(dy,dx)+i*0.3;
+            let len=Math.hypot(dx,dy)||1;
+
             enemyBullets.push({
 
                 x:x,
                 y:y,
 
-                vx:Math.cos(base)*2.5,
-                vy:Math.sin(base)*2.5,
+                vx:dx/len*2.5,
+                vy:dy/len*2.5,
 
                 r:6,
 
                 wave:Math.random()*Math.PI*2,
                 waveSpeed:0.1,
-                wavePower:2.6
+                wavePower:1.8
             });
         }
-}
+
         for(let b of enemyBullets){
 
             if(b.wave!==undefined){
@@ -2939,6 +2940,7 @@ for(let i = -1; i <= 1; i++){
             currentMaxSpeed*
             boss.spinDir;
 
+
         if(frame%8===0){
 
             for(let i=0;i<total;i++){
@@ -2956,30 +2958,6 @@ for(let i = -1; i <= 1; i++){
                     vy:Math.sin(a)*2,
 
                     r:3
-                });
-            }
-        }
-
-        if(frame%50===0){
-
-            let cx=boss.x;
-            let cy=boss.y;
-
-            for(let i=0;i<6;i++){
-
-                let a=
-                    i*Math.PI*2/6;
-
-                enemyBullets.push({
-
-                    x:cx,
-                    y:cy,
-
-                    vx:Math.cos(a)*2.8,
-                    vy:Math.sin(a)*2.8,
-
-                    r:7
-
                 });
             }
         }
@@ -3118,12 +3096,12 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.3)?900:boss.hp<=Math.floor(bos
 
         score=0;
 
-        if(frame%8===0){
+        if(frame%25===0){
 
-            for(let i=0;i<36;i++){
+            for(let i=0;i<12;i++){
 
                 let a=
-                    i*Math.PI*2/36+
+                    i*Math.PI*2/12+
                     frame*1.35;
 
                 enemyBullets.push({
@@ -3139,25 +3117,7 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.3)?900:boss.hp<=Math.floor(bos
                 });
 
             }
-            for(let i=0;i<36;i++){
 
-                let a=
-                    i*Math.PI*2/36-
-                    frame*1.35;
-
-                enemyBullets.push({
-
-                    x:boss.x,
-                    y:boss.y,
-
-                    vx:Math.cos(a)*2,
-                    vy:Math.sin(a)*2,
-
-                    r:5
-
-                });
-
-            }
         }
 
     }
@@ -4089,6 +4049,7 @@ through=false;
 
         }
 
+        // Vòng thứ hai lệch góc
         if(frame%24===0){
 
             let spin=
@@ -4117,6 +4078,7 @@ through=false;
 
         }
 
+        // Đạn nhắm player ở final
         if(frame%12===0){
 
             let a=
@@ -4339,6 +4301,10 @@ if(cycle<300){
             }
         }
 }
+
+// =================================================
+// PATTERN 2 - DREAM WAVE
+// =================================================
 else if(cycle<600){
 
         const total=20;
@@ -4412,6 +4378,10 @@ else if(cycle<600){
         }
 
 }
+
+// =================================================
+// PATTERN 3 - DREAM FLOWERS
+// =================================================
 else if(cycle<900){
     if(frame%50===0){
         let base=
@@ -4455,6 +4425,10 @@ else if(cycle<1200){
         }
 }
 }
+
+// =================================================
+// PATTERN 5 - FLOATING NIGHTMARE
+// =================================================
 else if(cycle<1500){
     let pulse =
     4 +
@@ -4647,6 +4621,10 @@ else if(cycle<2700){
         }
     }
     }
+
+// =================================================
+// PATTERN 10 - DREAM WORLD
+// =================================================
 else{
     if(frame%12===0){
         let x=
