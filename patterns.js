@@ -2844,8 +2844,8 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.5)?600:300);
 
     if(cycle<300){
     boss.invulnerable=false;
-        if(frame%6===0){
-for(let i = -2; i <= 2; i++){
+        if(frame%20===0){
+for(let i = -1; i <= 1; i++){
             let x=boss.x;
             let y=boss.y;
 
@@ -2855,7 +2855,7 @@ for(let i = -2; i <= 2; i++){
             let dx=targetX-x;
             let dy=targetY-y;
 
-            let base=Math.atan2(dy,dx)+i*0.15;
+            let base=Math.atan2(dy,dx)+i*0.3;
             enemyBullets.push({
 
                 x:x,
@@ -2868,7 +2868,7 @@ for(let i = -2; i <= 2; i++){
 
                 wave:Math.random()*Math.PI*2,
                 waveSpeed:0.1,
-                wavePower:3.2
+                wavePower:2.6
             });
         }
 }
