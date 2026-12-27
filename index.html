@@ -8031,7 +8031,7 @@ function triggerCharacterSkill(){
     if(skillCooldown>0) return;
 
     skillLimitCount++;
-    let multiplier = (skillLimitCount === 3) ? 2 : 1;
+    let multiplier = (skillLimitCount === 3) ? 3 : 1;
 
     if(playableName==="Renka"){
         skillCooldown = 960 * multiplier;
