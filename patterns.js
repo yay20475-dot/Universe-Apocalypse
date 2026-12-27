@@ -12310,7 +12310,7 @@ if(cycle<300){
 }
 else if(stage===54){
 
-let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.07)?4500:boss.hp<=Math.floor(boss.maxHp*0.14)?4200:boss.hp<=Math.floor(boss.maxHp*0.21)?3900:boss.hp<=Math.floor(boss.maxHp*0.28)?3600:boss.hp<=Math.floor(boss.maxHp*0.35)?3300:boss.hp<=Math.floor(boss.maxHp*0.42)?3000:boss.hp<=Math.floor(boss.maxHp*0.49)?2700:boss.hp<=Math.floor(boss.maxHp*0.56)?2400:boss.hp<=Math.floor(boss.maxHp*0.63)?2100:boss.hp<=Math.floor(boss.maxHp*0.7)?1800:boss.hp<=Math.floor(boss.maxHp*0.77)?1500:boss.hp<=Math.floor(boss.maxHp*0.84)?1200:boss.hp<=Math.floor(boss.maxHp*0.91)?900:boss.hp<=Math.floor(boss.maxHp*0.98)?600:300);
+let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.1)?3000:boss.hp<=Math.floor(boss.maxHp*0.2)?2700:boss.hp<=Math.floor(boss.maxHp*0.3)?2400:boss.hp<=Math.floor(boss.maxHp*0.4)?2100:boss.hp<=Math.floor(boss.maxHp*0.5)?1800:boss.hp<=Math.floor(boss.maxHp*0.6)?1500:boss.hp<=Math.floor(boss.maxHp*0.7)?1200:boss.hp<=Math.floor(boss.maxHp*0.8)?900:boss.hp<=Math.floor(boss.maxHp*0.9)?600:300);
 
     if(cycle<300){
     if(boss.y>=100 && skillTimer===0){
@@ -12377,110 +12377,7 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.07)?4500:boss.hp<=Math.floor(b
         }
 
     }
-
     else if(cycle<600){
-    if(boss.y>=100 && skillTimer===0){
-
-        boss.x=200;
-        boss.y=100;
-
-}
-        boss.pattern10Shot=false;
-        if(frame%35===0){
-
-            let cx=
-                canvas.width/2;
-
-            let cy=
-                canvas.height/2;
-
-            for(let i=0;i<18;i++){
-
-                let a=
-                    i*Math.PI*2/18;
-
-                let radius=180;
-
-                enemyBullets.push({
-
-                    x:
-                        cx+
-                        Math.cos(a)*radius,
-
-                    y:
-                        cy+
-                        Math.sin(a)*radius,
-
-                    vx:
-                        -Math.cos(a)*2.5,
-
-                    vy:
-                        -Math.sin(a)*2.5,
-
-                    r:6
-
-                });
-
-            }
-
-        }
-
-    }
-
-else if(cycle<900){
-    if(boss.y>=100 && skillTimer===0){
-
-        boss.x=200;
-        boss.y=100;
-
-}
-        boss.pattern10Shot=false;
-    if(boss.y>=100){
-        if(frame%70===0){
-
-            let gap=
-                80+
-                Math.random()*
-                (canvas.width-100);
-
-            for(let i=0;i<30;i++){
-
-                let x=
-                    i*(canvas.width/29);
-
-                if(
-                    x<gap-45 ||
-                    x>gap+45
-                ){
-
-                    enemyBullets.push({
-
-                        x:x,
-                        y:-10,
-
-                        vx:0,
-                        vy:3,
-
-                        r:5
-
-                    });
-
-                }
-
-            }
-
-        }
-
-    }
-}
-    else if(cycle<1200){
-    if(boss.y>=100 && skillTimer===0){
-
-        boss.x=200;
-        boss.y=100;
-
-}
-        boss.pattern10Shot=false;
         if(frame%12===0){
 
             let base=frame*0.045;
@@ -12501,7 +12398,7 @@ else if(cycle<900){
 
                     r:6,
 
-                    curve:
+                    curve2:
                         i===0 ? 0.025 :
                         i===1 ? -0.025 :
                         0.018
@@ -12514,7 +12411,7 @@ else if(cycle<900){
 
         for(let b of enemyBullets){
 
-            if(b.curve){
+            if(b.curve2){
 
                 let a=
                     Math.atan2(b.vy,b.vx);
@@ -12522,124 +12419,14 @@ else if(cycle<900){
                 let speed=
                     Math.hypot(b.vx,b.vy);
 
-                a+=b.curve;
+                a+=b.curve2;
 
                 b.vx=Math.cos(a)*speed;
                 b.vy=Math.sin(a)*speed;
-
             }
-
         }
-
-    }
-
-    else if(cycle<1500){
-    if(boss.y>=100 && skillTimer===0){
-
-        boss.x=200;
-        boss.y=100;
-
 }
-        boss.pattern10Shot=false;
-    if(frame%10===0){
-
-        let side=
-            Math.floor(Math.random()*4);
-
-        let x,y;
-
-        if(side===0){
-
-            x=-10;
-            y=Math.random()*canvas.height;
-
-        }
-        else if(side===1){
-
-            x=canvas.width+10;
-            y=Math.random()*canvas.height;
-
-        }
-        else if(side===2){
-
-            x=Math.random()*canvas.width;
-            y=-10;
-
-        }
-        else{
-
-            x=Math.random()*canvas.width;
-            y=canvas.height+10;
-
-        }
-
-        let base=
-            Math.atan2(
-                canvas.height/2-y,
-                canvas.width/2-x
-            );
-
-
-        enemyBullets.push({
-
-            x:x,
-            y:y,
-
-            vx:
-                Math.cos(base)*4,
-
-            vy:
-                Math.sin(base)*4,
-
-            r:5
-
-        });
-
-    }
-
-}
-
-else if(cycle<1800){
-        boss.pattern10Shot=false;
-    if(boss.y>=100 && skillTimer===0){
-    if(cycle>=1500){
-
-        boss.x=canvas.width/2;
-        boss.y=canvas.height/2;
-
-    }
-
-    if(frame%30===0){
-
-        for(let i=0;i<48;i++){
-
-            let a=
-                i*Math.PI*2/48;
-
-            enemyBullets.push({
-
-                x:boss.x,
-                y:boss.y,
-
-                vx:
-                    Math.cos(a)*2.5,
-
-                vy:
-                    Math.sin(a)*2.5,
-
-                r:5
-
-            });
-
-        }
-
-    }
-
-}
-
-    }
-
-    else if(cycle<2100){
+    else if(cycle<900){
     if(boss.y>=100 && skillTimer===0){
 
         boss.x=200;
@@ -12747,7 +12534,7 @@ else if(cycle<1800){
 
     }
 
-    else if(cycle<2400){
+    else if(cycle<1200){
     if(boss.y>=100 && skillTimer===0){
 
         boss.x=200;
@@ -12816,7 +12603,7 @@ else if(cycle<1800){
 
     }
 
-    else if(cycle<2700){
+    else if(cycle<1500){
     if(boss.y>=100 && skillTimer===0){
 
         boss.x=200;
@@ -12824,7 +12611,7 @@ else if(cycle<1800){
 
 }
         boss.pattern10Shot=false;
-
+    if(boss.y>=100){
             let gap=
                 100+
                 Math.random()*
@@ -12895,8 +12682,8 @@ else if(cycle<1800){
         }
 
     }
-
-    else if(cycle<3000){
+}
+    else if(cycle<1800){
     if(boss.y>=100 && skillTimer===0){
 
         boss.x=200;
@@ -12935,60 +12722,10 @@ if(frame%1===0){
 
     }
 
-    else if(cycle<3300){
+    else if(cycle<2100){
     if(boss.y>=100 && skillTimer===0){
-
-        boss.x=200;
-        boss.y=100;
-
-}
-        boss.pattern10Shot=false;
-
-        if(frame%5===0){
-
-            let a=
-                frame*0.12;
-
-            for(let i=0;i<2;i++){
-
-                let angle=
-                    a+
-                    i*Math.PI;
-
-                enemyBullets.push({
-
-                    x:
-                        boss.x+
-                        Math.cos(angle)*10,
-
-                    y:
-                        boss.y+
-                        Math.sin(angle)*10,
-
-                    vx:
-                        Math.cos(angle)*3.2,
-
-                    vy:
-                        Math.sin(angle)*3.2,
-
-                    r:5
-
-                });
-
-            }
-
-        }
-
-    }
-
-    else if(cycle<3600){
-    if(boss.y>=100 && skillTimer===0){
-    if(cycle===3300){
-
         boss.x=canvas.width/2;
         boss.y=canvas.height/2;
-
-    }
 }
 if(frame%5===0){
 
@@ -13036,7 +12773,7 @@ for(let b of enemyBullets){
 
 }
 
-    else if(cycle<3900){
+    else if(cycle<2400){
     if(boss.y>=100 && skillTimer===0){
 
         boss.x=200;
@@ -13146,7 +12883,7 @@ for(let b of enemyBullets){
 
 }
 
-else if(cycle<4200){
+else if(cycle<2700){
     if(boss.y>=100 && skillTimer===0){
 
         boss.x=200;
@@ -13160,8 +12897,6 @@ else if(cycle<4200){
         stopCycle>=60 &&
         stopCycle<120;
 
-
-    // Lưu speed trước khi Time Stop
     if(
         timeStopped &&
         !player.savedSpeed
@@ -13171,15 +12906,12 @@ else if(cycle<4200){
 
     }
 
-
-    // Player đứng yên
     if(timeStopped){
 
         player.speed=0;
 
     }else{
 
-        // Khôi phục speed cũ
         if(player.savedSpeed!==undefined){
 
             player.speed=player.savedSpeed;
@@ -13189,7 +12921,44 @@ else if(cycle<4200){
         }
 
     }
+        if(frame%35===0){
 
+            let cx=
+                canvas.width/2;
+
+            let cy=
+                canvas.height/2;
+
+            for(let i=0;i<18;i++){
+
+                let a=
+                    i*Math.PI*2/18;
+
+                let radius=180;
+
+                enemyBullets.push({
+
+                    x:
+                        cx+
+                        Math.cos(a)*radius,
+
+                    y:
+                        cy+
+                        Math.sin(a)*radius,
+
+                    vx:
+                        -Math.cos(a)*2.5,
+
+                    vy:
+                        -Math.sin(a)*2.5,
+
+                    r:6,
+fast:true
+                });
+
+            }
+
+        }
     if(frame%15===0){
 
         let baseAngle=frame*1.35;
@@ -13231,15 +13000,12 @@ if(b.fast){
 
     else{
     if(boss.y>=100 && skillTimer===0){
-    if(cycle===4200){
-
         boss.x=canvas.width/2;
         boss.y=canvas.height/2;
-
     }
 
     if(
-        cycle>=4200 &&
+        cycle>=2700 &&
         !boss.pattern10Shot
     ){
 
@@ -13254,7 +13020,6 @@ if(b.fast){
                 baseAngle+
                 i*Math.PI*2/50;
 
-            // Ngẫu nhiên lệch trái hoặc phải
             angle+=
                 (Math.random()<0.5 ? -1 : 1) *
                 (Math.PI/10);
