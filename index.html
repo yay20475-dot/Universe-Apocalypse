@@ -1086,8 +1086,6 @@ alvemariaBtn.onclick=()=>{
 const continueMenu = document.getElementById("continueMenu");
 
 document.getElementById("continueYesBtn").onclick = () => {
-    lives--;
-    player.hp = (playableName === "Lunemi") ? 5 : 3;
     continueActive = false;
     continueMenu.style.display = "none";
 };
@@ -5958,9 +5956,13 @@ if(rowanBoss){
 
     }else if(lives>0){
 
-        continueActive = true;
-        continueMenu.style.display = "flex";
-        return;
+        lives--;
+
+if(playableName==="Lunemi"){
+    player.hp=5;
+}else{
+    player.hp = 3;
+}
 
     }else{
 
