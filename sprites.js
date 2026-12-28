@@ -462,8 +462,8 @@ imgElyzara.src = "https://i.ibb.co/b5xTnCZB/image.png";
 const imgYuchia = new Image();
 imgYuchia.src = "https://i.ibb.co/HWSmSG1/image.png";
 
-const imgNimirei = new Image();
-imgNimirei.src = "https://i.ibb.co/4ZM9rMJz/image.png";
+const imgAmi = new Image();
+imgAmi.src = "https://i.ibb.co/84PZJMdL/image.png";
 
 const imgOliena = new Image();
 imgOliena.src = "https://i.ibb.co/5Xz6cy0x/image.png";
@@ -563,6 +563,9 @@ imgSatonia.src = "https://i.ibb.co/XxtztKtD/image.png";
 
 const imgOrthelith = new Image();
 imgOrthelith.src = "https://i.ibb.co/zTM1p09K/image.png";
+
+const imgNimirei = new Image();
+imgNimirei.src = "https://i.ibb.co/4ZM9rMJz/image.png";
 
 const imgFightingRobot = new Image();
 imgFightingRobot.src = "https://i.ibb.co/9k1YbGHC/image.png";
