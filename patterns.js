@@ -4724,8 +4724,8 @@ else{
                 x:boss.x,
                 y:boss.y,
 
-                vx:Math.cos(a)*3.5,
-                vy:Math.sin(a)*3.5,
+                vx:Math.cos(a)*2,
+                vy:Math.sin(a)*2,
 
                 r:5,
 growthT:true,
