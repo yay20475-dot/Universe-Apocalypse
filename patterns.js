@@ -4625,10 +4625,6 @@ else if(cycle<2700){
         }
     }
     }
-
-// =================================================
-// PATTERN 10 - DREAM WORLD
-// =================================================
 else{
     if(frame%12===0){
         let x=
@@ -4677,77 +4673,67 @@ else{
 
 else if(stage===24){
 
-let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.5)?360:180);
+let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.5)?600:300);
 
-    if(cycle<180){
+if(cycle<300){
 
-        if(frame%35===0){
+        if(frame%20===0){
 
-            let base=Math.PI/2;
+            let cx=-50;
 
-            for(let i=-1;i<=1;i++){
+            let cy=0+Math.random()*600;
 
-                let a=
-                    base+
-                    i*0.25;
+            for(let side=-1;side<=1;side+=2){
 
-                enemyBullets.push({
+                for(let j=1;j<=3;j++){
 
-                    x:boss.x,
-                    y:boss.y,
+                    let angle=
+                        side*(0.35+j*0.08);
 
-                    vx:
-                        Math.cos(a)*2.2,
+                    enemyBullets.push({
 
-                    vy:
-                        Math.sin(a)*2.2,
+                        x:cx,
+                        y:cy-j*12,
 
-                    r:5,
-                    alpha:0.2,
-                    alphaT:false
+                        vx:Math.cos(angle)*2,
+                        vy:Math.sin(angle)*2,
 
-                });
+                        r:4
+
+                    });
+
+                }
 
             }
+
         }
 
-    }
-
-    else{
+}
+else{
 
         if(frame%30===0){
 
-            let spin=
-                frame*0.08;
+            let a=
+                Math.atan2(
+                    player.y-boss.y,
+                    player.x-boss.x
+                );
 
-            for(let i=0;i<12;i++){
+            enemyBullets.push({
 
-                let a=
-                    spin+
-                    i*Math.PI*2/12;
+                x:boss.x,
+                y:boss.y,
 
-                enemyBullets.push({
+                vx:Math.cos(a)*3.5,
+                vy:Math.sin(a)*3.5,
 
-                    x:boss.x,
-                    y:boss.y,
-
-                    vx:
-                        Math.cos(a)*2.5,
-
-                    vy:
-                        Math.sin(a)*2.5,
-
-                    r:5,
-                    alpha:1,
-                    alphaT:true
-
-                });
-
-            }
+                r:5,
+growthT:60
+            });
 
         }
 
-    }
+}
 
 }
 
@@ -10144,12 +10130,6 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.1)?3000:boss.hp<=Math.floor(bo
 
     }
 
-
-    // =================================================
-    // PATTERN 3 - SPREAD CANNONS
-    // Một thiết bị bắn thành chùm
-    // =================================================
-
     else if(cycle<900){
 
         if(frame%75===0){
@@ -10226,12 +10206,6 @@ life:300
 
     }
 
-
-    // =================================================
-    // PATTERN 4 - MOVING FACTORY
-    // Máy di chuyển ngang rồi mới bắn
-    // =================================================
-
     else if(cycle<1200){
 
         if(frame%55===0){
@@ -10305,12 +10279,6 @@ life:300
 
     }
 
-
-    // =================================================
-    // PATTERN 5 - ELECTRICITY
-    // Điện
-    // =================================================
-
     else if(cycle<1500){
 
         if(frame%30===0){
@@ -10345,12 +10313,6 @@ color:"yellow"
         }
 
     }
-
-
-    // =================================================
-    // PATTERN 6 - ORBITING DEVICES
-    // Thiết bị quay quanh boss rồi phóng ra
-    // =================================================
 
     else if(cycle<1800){
 
@@ -10414,12 +10376,6 @@ color:"yellow"
         }
 
     }
-
-
-    // =================================================
-    // PATTERN 7 - FOUR CORNER FACTORY
-    // 4 máy ở góc, mỗi máy bắn một chùm
-    // =================================================
 
     else if(cycle<2100){
 
@@ -10505,12 +10461,6 @@ life:300
 
     }
 
-
-    // =================================================
-    // PATTERN 8 - TRACKING DEVICES
-    // Máy xuất hiện xung quanh player nhưng không bắn ngay
-    // =================================================
-
     else if(cycle<2400){
 
         if(frame%65===0){
@@ -10575,12 +10525,6 @@ life:300
         }
 
     }
-
-
-    // =================================================
-    // PATTERN 9 - CHAIN REACTION
-    // Máy này kích hoạt máy khác
-    // =================================================
 
     else if(cycle<2700){
 
@@ -10659,11 +10603,6 @@ life:300
         }
 
     }
-
-
-    // =================================================
-    // PATTERN 10 - ENGINEER'S MASTER PLAN
-    // =================================================
 
     else{
 
@@ -11783,64 +11722,77 @@ if(frame%90===0){
 }
 else if(stage===51.5){
 
-let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.5)?600:300);
+let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.5)?360:180);
 
-if(cycle<300){
+    if(cycle<180){
 
-    if(cycle%45===0){
+        if(frame%35===0){
 
-        for(let i=0;i<7;i++){
+            let base=Math.PI/2;
 
-            let x=canvas.width/2+(i-3)*45;
+            for(let i=-1;i<=1;i++){
 
-            enemyBullets.push({
-                x:x,
-                y:-10,
-                vx:0,
-                vy:1.5,
-                r:5
-            });
+                let a=
+                    base+
+                    i*0.25;
 
+                enemyBullets.push({
+
+                    x:boss.x,
+                    y:boss.y,
+
+                    vx:
+                        Math.cos(a)*2.2,
+
+                    vy:
+                        Math.sin(a)*2.2,
+
+                    r:5,
+                    alpha:0.2,
+                    alphaT:false
+
+                });
+
+            }
         }
 
     }
 
-}
-else{
+    else{
 
-    if(cycle%40===0){
+        if(frame%30===0){
 
-        for(let i=0;i<4;i++){
+            let spin=
+                frame*0.08;
 
-            let x=canvas.width/2+(i-5)*35;
+            for(let i=0;i<12;i++){
 
-            enemyBullets.push({
-                x:x,
-                y:-10,
-                vx:(player.x-x)*0.002,
-                vy:2,
-                r:5
-            });
+                let a=
+                    spin+
+                    i*Math.PI*2/12;
 
-        }
+                enemyBullets.push({
 
-        for(let i=0;i<7;i++){
+                    x:boss.x,
+                    y:boss.y,
 
-            let a=Math.PI*2*i/7-frame*0.02;
+                    vx:
+                        Math.cos(a)*2.5,
 
-            enemyBullets.push({
-                x:boss.x,
-                y:boss.y,
-                vx:Math.cos(a)*2.5,
-                vy:Math.sin(a)*2.5,
-                r:6
-            });
+                    vy:
+                        Math.sin(a)*2.5,
+
+                    r:5,
+                    alpha:1,
+                    alphaT:true
+
+                });
+
+            }
 
         }
 
     }
-
-}
 
 }
 else if(stage===52){
