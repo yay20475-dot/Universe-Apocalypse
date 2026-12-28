@@ -4728,7 +4728,8 @@ else{
                 vy:Math.sin(a)*3.5,
 
                 r:5,
-growthT:60
+growthT:true,
+growthT2:60
             });
 
         }
@@ -4914,11 +4915,6 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.3)?540:boss.hp<=Math.floor(bos
         }
 
     }
-
-
-    // =================================================
-    // PATTERN 2
-    // =================================================
 
 else if(cycle<360){
 
