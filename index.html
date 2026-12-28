@@ -5291,6 +5291,12 @@ if(b.orbS && b.y>=canvas.height/2){
             b.x+=Math.cos(b.orbitAngle)*0.35;
             b.y+=Math.sin(b.orbitAngle)*0.35;
         }
+        if(b.growthT!==undefined){
+            b.growthT2--;
+            if(b.growthT2===0){
+            b.r=Math.min(30,b.r+0.1);
+        }
+        }
             if(b.follow){
 b.follow--;
 }
