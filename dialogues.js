@@ -1149,21 +1149,19 @@ defeat:{
     24:{
         encounter:{
             Merivelle:[
-                ["Nimirei","Wa..."],
-                ["Merivelle","Who are you? You are kid too!"],
-                ["Nimirei","I'm an illusion born of a person with a neurological condition, someone I don't even know!"],
-                ["Merivelle","That sounds terrible."],
-                ["Nimirei","I feel like people are gradually forgetting me, and I find myself forgetting things too."]
+                ["Merivelle","Who are you?"],
+                ["Ami","I'm an Field Goddess!"],
+                ["Merivelle","Then why are you here?"],
+                ["Ami","I have the ability to make plants flourish and to manipulate gentle breezes. I happened to be passing by this garden, so I simply helped the vegetation grow."],
+                ["Merivelle","No need, the trees growing too much."]
             ]
         },
 
         defeat:{
             Merivelle:[
-                ["Merivelle","Why you here?"],
-                ["Nimirei","I come to this garden because it gives me a sense of existence..."],
-                ["Merivelle","Oh..."],
-                ["Nimirei","But why you attacks me?"],
-                ["Merivelle","Because you look weird!"]
+                ["Merivelle","I'm strong!"],
+                ["Ami","And you fight me just because that reason?"],
+                ["Merivelle","Because I want!"]
             ]
         }
     },
@@ -2611,30 +2609,30 @@ encounter:{
 51.5:{
     encounter:{
         Renka:[
-            ["Satonia","You come back here? I'll fight you before you can continue!"]
+                ["Nimirei","I'm an kid illusion born of a person with a neurological condition, someone I don't even know!"]
         ],
         Merivelle:[
-            ["Satonia","You come back here? I'll fight you before you can continue!"]
+                ["Nimirei","I'm an kid illusion born of a person with a neurological condition, someone I don't even know!"]
         ],
         Kaleya:[
-            ["Satonia","You come back here? I'll fight you before you can continue!"]
+                ["Nimirei","I'm an kid illusion born of a person with a neurological condition, someone I don't even know!"]
         ],
         Alvemaria:[
-            ["Satonia","You come back here? I'll fight you before you can continue!"]
+                ["Nimirei","I'm an kid illusion born of a person with a neurological condition, someone I don't even know!"]
         ]
     },
     defeat:{
         Renka:[
-            ["Satonia","I lost again."]
+                ["Nimirei","I feel like people are gradually forgetting me, and I find myself forgetting things too. I come here because I want to find a world that seems like me."]
         ],
         Merivelle:[
-            ["Satonia","I lost again."]
+                ["Nimirei","I feel like people are gradually forgetting me, and I find myself forgetting things too. I come here because I want to find a world that seems like me."]
         ],
         Kaleya:[
-            ["Satonia","I lost again."]
+                ["Nimirei","I feel like people are gradually forgetting me, and I find myself forgetting things too. I come here because I want to find a world that seems like me."]
         ],
         Alvemaria:[
-            ["Satonia","I lost again."]
+                ["Nimirei","I feel like people are gradually forgetting me, and I find myself forgetting things too. I come here because I want to find a world that seems like me."]
         ]
     }
 },
