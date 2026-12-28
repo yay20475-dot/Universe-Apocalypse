@@ -6387,11 +6387,9 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.3)?900:boss.hp<=Math.floor(bos
             %positions.length;
 
         let pos=positions[index];
-
-        if(t===0 && boss.x===50){
-
             boss.x=pos.x;
             boss.y=pos.y;
+        if(t===0 && boss.x===50){
 
             for(let i=0;i<48;i++){
 
@@ -6415,9 +6413,6 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.3)?900:boss.hp<=Math.floor(bos
         }
 
         if(t===0 && boss.x===350){
-
-            boss.x=pos.x;
-            boss.y=pos.y;
 
             for(let i=0;i<48;i++){
 
@@ -7668,9 +7663,6 @@ for(let i=0;i<5;i++){
 
             let cy=-70;
 
-
-            // THÂN NHÀ
-
             for(let row=0;row<5;row++){
 
                 for(let col=0;col<5;col++){
@@ -7695,9 +7687,6 @@ for(let i=0;i<5;i++){
                 }
 
             }
-
-
-            // MÁI
 
             for(let row=0;row<3;row++){
 
@@ -7786,9 +7775,6 @@ for(let i=0;i<5;i++){
 
             let cy=-70;
 
-
-            // HÌNH TRÒN
-
             for(let i=0;i<16;i++){
 
                 let a=
@@ -7812,9 +7798,6 @@ for(let i=0;i<5;i++){
                 });
 
             }
-
-
-            // LÕI
 
             for(let i=0;i<5;i++){
 
@@ -12191,7 +12174,8 @@ for(let b of enemyBullets){
         let pos=positions[index];
 
         if(t===0){
-
+            boss.x=pos.x;
+            boss.y=pos.y;
         for(let j=0;j<3;j++){
             setTimeout(()=>{
                 let count=j===1?48:38;
