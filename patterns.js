@@ -6388,16 +6388,41 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.3)?900:boss.hp<=Math.floor(bos
 
         let pos=positions[index];
 
-        if(t===0){
+        if(t===0 && boss.x===50){
 
             boss.x=pos.x;
             boss.y=pos.y;
 
-let angle=boss.x===50 ? frame*2 : -frame*2;
             for(let i=0;i<48;i++){
 
                 let a=
-                    i*Math.PI*2/48+angle;
+                    i*Math.PI*2/48+frame*2;
+
+                enemyBullets.push({
+
+                    x:boss.x,
+                    y:boss.y,
+
+                    vx:Math.cos(a)*2.5,
+                    vy:Math.sin(a)*2.5,
+
+                    r:5
+
+                });
+
+            }
+
+        }
+
+        if(t===0 && boss.x===350){
+
+            boss.x=pos.x;
+            boss.y=pos.y;
+
+            for(let i=0;i<48;i++){
+
+                let a=
+                    i*Math.PI*2/48-frame*2;
 
                 enemyBullets.push({
 
@@ -12103,14 +12128,22 @@ r:6
                     vy:
                         Math.sin(angle)*2,
 
-                    r:5
-
+                    r:5,
+                    teleport:true
                 });
 
             }
 
         }
+for(let b of enemyBullets){
 
+    if(
+        b.teleport &&
+        b.y>=canvas.height
+    ){
+
+        b.y=0;
+}
     }
 
     else if(cycle<2400){
@@ -12140,11 +12173,25 @@ r:6
     }
 
     else if(cycle<2700){
-    if(boss.y>=100 && skillTimer===0 && cycle>=2400){
-            boss.x=canvas.width/2;
-            boss.y=canvas.height/2;
-        }
-    if(frame%80===0){
+    if(boss.y>=100 && skillTimer===0){
+
+        let t=(cycle-300)%30;
+
+        let positions=[
+
+            {x:50,  y:100},
+            {x:350, y:100}
+
+        ];
+
+        let index=
+            Math.floor((cycle-300)/30)
+            %positions.length;
+
+        let pos=positions[index];
+
+        if(t===0){
+
         for(let j=0;j<3;j++){
             setTimeout(()=>{
                 let count=j===1?48:38;
@@ -12158,22 +12205,12 @@ r:6
                         vy:Math.sin(a)*4,
                         r:6,
                         color:"red",
-                        teleport:true
                     });
                 }
             },j*200);
         }
     }
-for(let b of enemyBullets){
-
-    if(
-        b.teleport &&
-        b.y>=canvas.height
-    ){
-
-        b.y=0;
-}
-}
+    }
 }
     else{
     if(boss.y>=100 && skillTimer===0 && cycle>=2700){
