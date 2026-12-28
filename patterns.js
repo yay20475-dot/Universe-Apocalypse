@@ -7235,12 +7235,6 @@ if(local<30){
 
                 b.hellAngle+=b.hellSpeed;
 
-                if(b.orbitRadius>180){
-
-                    b.orbitRadius=30;
-
-                }
-
                 b.x=
                     boss.x+
                     Math.cos(b.hellAngle)*
@@ -12128,7 +12122,7 @@ for(let b of enemyBullets){
         b.y=0;
 }
     }
-
+}
     else if(cycle<2400){
     if(boss.y>=100 && skillTimer===0){
 
@@ -13596,7 +13590,6 @@ boss.shotRate=8;
 
     else if(cycle<600){
 if(frame%60===0){
-boss.shotRate=8;
     boss.shotRate=Math.max(3,boss.shotRate-1);
 }
 
@@ -13673,7 +13666,6 @@ boss.shotRate=8;
 
     else{
 if(frame%60===0){
-boss.shotRate=8;
     boss.shotRate=Math.max(3,boss.shotRate-1);
 }
 
