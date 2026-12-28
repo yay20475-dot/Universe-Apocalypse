@@ -6394,7 +6394,7 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.3)?900:boss.hp<=Math.floor(bos
             for(let i=0;i<48;i++){
 
                 let a=
-                    i*Math.PI*2/48-frame*2;
+                    i*Math.PI*2/48-frame*1;
 
                 enemyBullets.push({
 
@@ -6417,7 +6417,7 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.3)?900:boss.hp<=Math.floor(bos
             for(let i=0;i<48;i++){
 
                 let a=
-                    i*Math.PI*2/48+frame*2;
+                    i*Math.PI*2/48+frame*1;
 
                 enemyBullets.push({
 
