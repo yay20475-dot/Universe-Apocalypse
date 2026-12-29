@@ -11439,8 +11439,8 @@ if(boss.x>-canvas.width-100){
             let a=Math.PI*2*i/7-frame*0.02;
 
             enemyBullets.push({
-                x:boss.x,
-                y:boss.y,
+                x:helpBoss.x,
+                y:helpBoss.y,
                 vx:Math.cos(a)*2.5,
                 vy:Math.sin(a)*2.5,
                 r:6
