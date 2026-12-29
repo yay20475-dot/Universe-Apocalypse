@@ -5651,7 +5651,7 @@ ${playableName}<br>
 SCORE: ${score}<br>
 HP: ${player.hp}/${uhmActive ? 1 : playableName==="Lunemi" ? 7 : 5}<br>
 SKILL CD: ${Math.ceil(skillCooldown/60)}s<br>
-SKILL LIMIT: ${skillLimitCount}/10<br>
+SKILL LIMIT: ${skillLimitCount}/${(playableName==="Yumei" || playableName==="Tsukina") ? 20 : playableName==="Kaleya" ? 5 : 10<br>
 CONTINUE: ${uhmActive ? "Infinity" : lives}`;
 if(player.hp<=0){
 
