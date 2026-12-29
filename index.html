@@ -7998,42 +7998,55 @@ ctx.fillRect(0, 0, canvas.width, canvas.height);
 ctx.globalCompositeOperation = "source-over";
 }
 }
-function loop(){
-if(skillLimitCount<=0){
-skillLimitCount=0;
-}
-if(uhmActive){
-    player.hp=1;
-}
-    if(!inMenu){
+let lastTime = 0;
+let accumulator = 0;
+const FIXED_STEP = 1000 / 60;
 
-        if(!gameOver || dialogueActive){
+function loop(timestamp) {
+    if (!lastTime) lastTime = timestamp;
+    let deltaTime = timestamp - lastTime;
+    lastTime = timestamp;
 
-            if(chapter15Mode){
+    if (deltaTime > 250) deltaTime = 250;
 
-                if(!dialogueActive) {
-                    updateChapter15();
+    accumulator += deltaTime;
+
+    if (skillLimitCount <= 0) {
+        skillLimitCount = 0;
+    }
+    if (uhmActive) {
+        player.hp = 1;
+    }
+
+    if (!inMenu) {
+        if (!gameOver || dialogueActive) {
+            while (accumulator >= FIXED_STEP) {
+                if (chapter15Mode) {
+                    if (!dialogueActive) {
+                        updateChapter15();
+                    }
+                } else {
+                    if (!(continueActive || dialogueActive)) {
+                        update();
+                    }
                 }
+
+                if (!(continueActive || dialogueActive)) {
+                    frame++;
+                }
+                accumulator -= FIXED_STEP;
+            }
+
+            if (chapter15Mode) {
                 drawChapter15();
-
             } else {
-
-                if(!(continueActive ||dialogueActive)){
-                    update();
-                }
                 draw();
             }
-
-            if(!(continueActive ||dialogueActive)){
-                frame++;
-            }
         }
-
-    }else{
-
-        ctx.fillStyle="#000";
-        ctx.fillRect(0,0,canvas.width,canvas.height);
-
+    } else {
+        accumulator = 0;
+        ctx.fillStyle = "#000";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
     }
 
     requestAnimationFrame(loop);
@@ -8107,7 +8120,7 @@ canvas.onpointerdown=()=>{
 
 };
 
-loop();
+requestAnimationFrame(loop);
 
 </script>
 
