@@ -2237,6 +2237,7 @@ if(stage===52){
 }
 if(!(stage === 7 || stage === 15.5 || stage === 22.5 || stage === 29.5 || stage === 36.5 || stage === 43.5 || stage === 44.5 || stage === 51.5 || stage === 53 || stage === 60.5)){
     score+=500;
+    skillLimitCount--;
 }else if (stage === 7 || stage === 15.5 || stage === 22.5 || stage === 29.5 || stage === 36.5 || stage === 43.5 || stage === 44.5 || stage === 51.5 || stage === 53 || stage === 60.5){
     score+=250;
 }
@@ -4257,6 +4258,7 @@ if(stage===52){
 }
 if(!(stage === 7 || stage === 15.5 || stage === 22.5 || stage === 29.5 || stage === 36.5 || stage === 43.5 || stage === 44.5 || stage === 51.5 || stage === 53 || stage === 60.5)){
     score+=500;
+    skillLimitCount--;
 }else if (stage === 7 || stage === 15.5 || stage === 22.5 || stage === 29.5 || stage === 36.5 || stage === 43.5 || stage === 44.5 || stage === 51.5 || stage === 53 || stage === 60.5){
     score+=250;
 }
@@ -5649,16 +5651,18 @@ ${playableName}<br>
 SCORE: ${score}<br>
 HP: ${player.hp}/${uhmActive ? 1 : playableName==="Lunemi" ? 7 : 5}<br>
 SKILL CD: ${Math.ceil(skillCooldown/60)}s<br>
-SKILL LIMIT: ${skillLimitCount}/3<br>
+SKILL LIMIT: ${skillLimitCount}/10<br>
 CONTINUE: ${uhmActive ? "Infinity" : lives}`;
 if(player.hp<=0){
 
     if(uhmActive){
     score-=1000;
     maxScore-=1000;
+    skillLimitCount--;
 }else{
     score-=10000;
     maxScore-=10000;
+    skillLimitCount = 0;
 }
     if(score<0){
         score=0;
@@ -5963,8 +5967,9 @@ if(rowanBoss){
 
     }else if(lives>0){
         continueActive = true;
-        continueMenu.style.display = "flex"; // Thêm dòng này để hiện bảng Continue
+        continueMenu.style.display = "flex";
         lives--;
+        skillLimitCount = 0;
 
         if(playableName==="Lunemi"){
             player.hp = 5;
@@ -8038,7 +8043,8 @@ function triggerCharacterSkill(){
     if(skillCooldown>0) return;
 
     skillLimitCount++;
-    let multiplier = (skillLimitCount === 3) ? 3 : 1;
+    let skillPlayableLimit=(playableName==="Yumei" || playableName==="Tsukina) ? 20 : playableName==="Kaleya" ? 5 : 10;
+    let multiplier = (skillLimitCount === skillPlayableLimit) ? Infinity : 1;
 
     if(playableName==="Renka"){
         skillCooldown = 960 * multiplier;
@@ -8077,9 +8083,6 @@ function triggerCharacterSkill(){
         skillTimer = 120;
     }
 
-    if(skillLimitCount >= 3){
-        skillLimitCount = 0;
-    }
 }
 
 document.getElementById("skill").onpointerdown = (e) => {
