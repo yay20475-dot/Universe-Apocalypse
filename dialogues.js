@@ -1161,7 +1161,7 @@ defeat:{
             Merivelle:[
                 ["Merivelle","I'm strong!"],
                 ["Ami","And you fight me just because that reason?"],
-                ["Merivelle","Because I want!"]
+                ["Merivelle","Because I like it that way!"]
             ]
         }
     },
@@ -1490,8 +1490,8 @@ encounter:{
             ["Sanora","You came to this river of Hell."],
             ["Renka","You're a demon?"],
             ["Sanora","Yes, we're a mysterious demon."],
-            ["Renka","Why you small one looks like an Angel?"],
-            ["Sarera","I'm just in disguise for fun!"]
+            ["Renka","Why you small one looks different?"],
+            ["Sarera","I'm a white demon!"]
         ],
 
         Milipsar:[
@@ -1514,8 +1514,8 @@ encounter:{
             ["Sanora","You carry a strange amount of energy."],
             ["Kaleya","And you're blocking our way."],
             ["Sanora","That's because you shouldn't go any further."],
-            ["Kaleya","You with this small angel?"],
-            ["Sarera","I'm a demon disguised as an angel, and I'm just follow my big sister, I'm not a guardian of the Creator of Hell!"]
+            ["Kaleya","You with she?"],
+            ["Sarera","I'm a white demon. I'm just follow my big sister, I'm not a guardian of the Creator of Hell!"]
         ]
     },
 
