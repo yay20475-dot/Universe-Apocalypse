@@ -12956,39 +12956,21 @@ else if(cycle<2700){
         }
 
     }
-        if(frame%35===0){
+        if(frame%45===0){
 
-            let cx=
-                canvas.width/2;
+            let angle=Math.random()*Math.PI*2;
 
-            let cy=
-                canvas.height/2;
+            for(let i=0;i<32;i++){
 
-            for(let i=0;i<18;i++){
-
-                let a=
-                    i*Math.PI*2/18;
-
-                let radius=180;
-
+                let a=angle+i*Math.PI*2/32;
+                if(i%4===0) continue;
                 enemyBullets.push({
-
-                    x:
-                        cx+
-                        Math.cos(a)*radius,
-
-                    y:
-                        cy+
-                        Math.sin(a)*radius,
-
-                    vx:
-                        -Math.cos(a)*2.5,
-
-                    vy:
-                        -Math.sin(a)*2.5,
-
-                    r:6,
-fast:true
+                    x:boss.x,
+                    y:boss.y,
+                    vx:Math.cos(a)*4.5,
+                    vy:Math.sin(a)*4.5,
+                    r:i%4===0?20:5,
+                    fast:true
                 });
 
             }
@@ -14044,7 +14026,6 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.1)?3000:boss.hp<=Math.floor(bo
 
     }
 
-    // Pattern 10: Eternal Night
     else{
 
         if(frame%45===0){
