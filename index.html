@@ -953,9 +953,9 @@ function selectCharacter(name,img,btn){
 }
 
 renkaBtn.onclick=()=>{
-    if(chapter===4) return;
+    if(chapter===1.5 || chapter===4) return;
 
-    if(chapter===6 || chapter===7){
+    if(chapter===6 || chapter===7 || chapter===8){
         selectCharacter(
             "Renka",
             imgRenka2,
@@ -984,7 +984,7 @@ milipsarBtn.onclick=()=>{
 merivelleBtn.onclick=()=>{
     if(chapter===1 || chapter===2) return;
 
-    if(chapter===6 || chapter===7){
+    if(chapter===6 || chapter===7 || chapter===8){
         selectCharacter(
             "Merivelle",
             imgMerivelle2,
