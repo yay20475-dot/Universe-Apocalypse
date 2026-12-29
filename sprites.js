@@ -463,7 +463,7 @@ const imgYuchia = new Image();
 imgYuchia.src = "https://i.ibb.co/HWSmSG1/image.png";
 
 const imgAmi = new Image();
-imgAmi.src = "https://i.ibb.co/84PZJMdL/image.png";
+imgAmi.src = "https://i.ibb.co/k2nr3csy/image.png";
 
 const imgOliena = new Image();
 imgOliena.src = "https://i.ibb.co/5Xz6cy0x/image.png";
@@ -490,7 +490,7 @@ const imgSanora = new Image();
 imgSanora.src = "https://i.ibb.co/rL7Fw3r/image.png";
 
 const imgSarera = new Image();
-imgSarera.src = "https://i.ibb.co/Xx0PHBV9/image.png";
+imgSarera.src = "https://i.ibb.co/8Dkcs4Hw/image.png";
 
 const imgYukirene = new Image();
 imgYukirene.src = "https://i.ibb.co/KxtqrjrV/image.png";
