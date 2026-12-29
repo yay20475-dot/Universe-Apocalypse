@@ -8043,7 +8043,7 @@ function triggerCharacterSkill(){
     if(skillCooldown>0) return;
 
     skillLimitCount++;
-    let skillPlayableLimit=(playableName==="Yumei" || playableName==="Tsukina) ? 20 : playableName==="Kaleya" ? 5 : 10;
+    let skillPlayableLimit=(playableName==="Yumei" || playableName==="Tsukina") ? 20 : playableName==="Kaleya" ? 5 : 10;
     let multiplier = (skillLimitCount === skillPlayableLimit) ? Infinity : 1;
 
     if(playableName==="Renka"){
