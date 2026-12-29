@@ -4890,6 +4890,7 @@ if(skillTimer===0 && player.invulnTimer===0){
     if(player.hp>0){
         score-=1000;
         maxScore-=1000;
+        skillLimitCount = 0;
     if(skillCooldown<=0){
         skillCooldown = maxSkillCooldown/2;
 }
@@ -5460,6 +5461,7 @@ if(skillTimer===0 && player.invulnTimer===0){
     if(player.hp>0){
         score-=1000;
         maxScore-=1000;
+        skillLimitCount = 0;
     if(skillCooldown<=0){
         skillCooldown = maxSkillCooldown/2;
 }
