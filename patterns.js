@@ -13961,12 +13961,9 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.1)?3000:boss.hp<=Math.floor(bo
 
     }
 
-    // Pattern 8: Eclipse
     else if(cycle<2400){
 
         if(frame%75===0){
-
-    if(frame%80===0){
 
         let spin=frame*0.08;
 
@@ -13993,7 +13990,7 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.1)?3000:boss.hp<=Math.floor(bo
                     r:30,
                     color:"#25203d"
                 });
-}
+
             }
 
         }
