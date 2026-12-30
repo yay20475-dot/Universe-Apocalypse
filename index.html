@@ -4745,9 +4745,9 @@ if(skillTimer===0){
 e.y+=e.speed;
 e.x+=e.vx||0;
 }
-let spawn1=chapter===1?Infinity:chapter===2?200:chapter===3?50:chapter===4||chapter===6?100:150;
-let spawn2=chapter===1?Infinity:chapter===2?100:chapter===3?25:chapter===4||chapter===6?50:75;
-let spawn3=chapter===1?Infinity:chapter===2?20:chapter===3?5:chapter===4||chapter===6?10:15;
+let spawn1=chapter===1?Infinity:chapter===2?200:chapter===3?50:chapter===4||chapter===6?100:chapter===5||chapter===7?75:chapter===8?150:200;
+let spawn2=chapter===1?Infinity:chapter===2?100:chapter===3?25:chapter===4||chapter===6?50:chapter===5||chapter===7?37:chapter===8?75:100;
+let spawn3=chapter===1?Infinity:chapter===2?20:chapter===3?5:chapter===4||chapter===6?10:chapter===5||chapter===7?7:chapter===8?15:20;
 let count1=chapter===1?0:chapter===2||chapter===8?1:chapter===3?2:1;
 let count2=chapter===1?0:chapter===2||chapter===8?4:chapter===3?16:12;
 let count3=chapter===1?0:chapter===2||chapter===8?1:chapter===3?5:3;
