@@ -8250,7 +8250,7 @@ else if(stage===39){
 let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.3)?720:boss.hp<=Math.floor(boss.maxHp*0.6)?420:120);
 
     if(cycle<120){
-
+delete b.changeDirectionTimers;
         if(frame%2===0){
 
             let a=Math.PI/2;
@@ -8272,7 +8272,6 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.3)?720:boss.hp<=Math.floor(bos
             }
 
     }
-
     else if(cycle<420){
 
         if(frame%25===0){
@@ -8316,9 +8315,6 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.3)?720:boss.hp<=Math.floor(bos
                     b.vy=
                         Math.sin(angle)*speed;
                     delete b.changeDirectionTimers;
-                 if(cycle<370){
-                    delete b.changeDirectionTimers;
-                }
             }
         }
     }
