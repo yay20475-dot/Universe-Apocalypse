@@ -1562,7 +1562,7 @@ if(cycle<180){
                 );
 
             for(let i=-4;i<=4;i++){
-if(i===0)return;
+if(i===0)continue;
                 let a=
                     base+
                     i*0.13;
