@@ -4305,10 +4305,6 @@ if(cycle<300){
             }
         }
 }
-
-// =================================================
-// PATTERN 2 - DREAM WAVE
-// =================================================
 else if(cycle<600){
 
         const total=20;
@@ -4382,10 +4378,6 @@ else if(cycle<600){
         }
 
 }
-
-// =================================================
-// PATTERN 3 - DREAM FLOWERS
-// =================================================
 else if(cycle<900){
     if(frame%50===0){
         let base=
@@ -4429,10 +4421,6 @@ else if(cycle<1200){
         }
 }
 }
-
-// =================================================
-// PATTERN 5 - FLOATING NIGHTMARE
-// =================================================
 else if(cycle<1500){
     let pulse =
     4 +
@@ -8111,9 +8099,6 @@ if(frame%55===0){
             let cy=
                 130;
 
-
-            // KHUNG THẾ GIỚI
-
             for(let i=0;i<16;i++){
 
                 let a=
@@ -8140,9 +8125,6 @@ if(frame%55===0){
                 });
 
             }
-
-
-            // LÕI
 
             for(let i=0;i<8;i++){
 
@@ -8321,38 +8303,26 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.3)?720:boss.hp<=Math.floor(bos
             }
 
         }
-
-
         for(let b of enemyBullets){
-
             if(b.changeDirectionTimers!==undefined){
-
                 b.changeDirectionTimers--;
-
                 if(b.changeDirectionTimers===0){
-
                     let angle=
                         Math.random()*Math.PI*2;
-
                     let speed=
                         Math.hypot(b.vx,b.vy);
-
                     b.vx=
                         Math.cos(angle)*speed;
-
                     b.vy=
                         Math.sin(angle)*speed;
-
                     delete b.changeDirectionTimers;
-
+                 if(cycle<370){
+                    delete b.changeDirectionTimers;
                 }
-
             }
-
         }
-
     }
-
+}
     else{
 let speed = -4;
 let curveSpeed = -0.05;
@@ -8954,7 +8924,7 @@ else if(cycle<900){
         boss.y=100;
 }
 if(cycle<=600){
-    if(frame%45===0){
+    if(frame%80===0){
     for(let i=0;i<10;i++){
         let a=i*Math.PI*2/10;
         let spawnX=player.x+Math.cos(a)*45;
@@ -8995,6 +8965,7 @@ if(frame%1===0){
     });
 }
 }
+if(cycle<=1400){
     for(let b of enemyBullets){
 if(b.aiming){
     b.aimTimer++;
@@ -9008,6 +8979,7 @@ if(b.aiming){
     if(b.aimTimer>=80){
         b.aimTimer=0;
     }
+}
 }
 }
 }
