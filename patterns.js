@@ -8250,7 +8250,9 @@ else if(stage===39){
 let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.3)?720:boss.hp<=Math.floor(boss.maxHp*0.6)?420:120);
 
     if(cycle<120){
+for(let b of enemyBullets){
 delete b.changeDirectionTimers;
+}
         if(frame%2===0){
 
             let a=Math.PI/2;
