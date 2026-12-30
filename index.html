@@ -4758,7 +4758,7 @@ for(let i=0;i<count;i++){
             let a=Math.atan2(
                 player.y-e.y,
                 player.x-e.x
-            );
+            )+i*0.12;
 
                 enemyBullets.push({
                     x:e.x,
@@ -4792,7 +4792,7 @@ if(frame%spawn2===0 && skillTimer===0){
 if(stage===5 || stage===6 || stage===14 || stage===15 || stage===21 || stage===22 || stage===28 || stage===29 || stage===35 || stage===36 || stage===42 || stage===43 || stage===43.5 || stage===44 || stage===50 || stage===51 || stage===59 || stage===60){
 if(frame%spawn3===0 && skillTimer===0){
 for(let i=0;i<count3;i++){
-                    let a=Math.PI*2/count3;
+                    let a=Math.PI/2+i*0.12;
 
                     enemyBullets.push({
                     x:e.x,
