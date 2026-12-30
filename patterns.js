@@ -9469,14 +9469,12 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.1)?3000:boss.hp<=Math.floor(bo
 
                 b.eternityTime++;
 
-                // Đi ra ngoài
                 if(b.eternityTime<70){
 
                     b.eternitySpeed+=0.02;
 
                 }
 
-                // Giảm tốc rồi quay ngược
                 else{
 
                     b.eternitySpeed-=0.08;
