@@ -4745,13 +4745,16 @@ if(skillTimer===0){
 e.y+=e.speed;
 e.x+=e.vx||0;
 }
-let spawn1=chapter===1?300:chapter===2?200:chapter===3?50:chapter===4||chapter===6?100:chapter===5||chapter===7?75:chapter===8?150:200;
-let spawn2=chapter===1?150:chapter===2?100:chapter===3?25:chapter===4||chapter===6?50:chapter===5||chapter===7?37:chapter===8?75:100;
-let spawn3=chapter===1?30:chapter===2?20:chapter===3?5:chapter===4||chapter===6?10:chapter===5||chapter===7?7:chapter===8?15:20;
+let spawn1=chapter===1?Infinity:chapter===2?200:chapter===3?50:chapter===4||chapter===6?100:150;
+let spawn2=chapter===1?Infinity:chapter===2?100:chapter===3?25:chapter===4||chapter===6?50:75;
+let spawn3=chapter===1?Infinity:chapter===2?20:chapter===3?5:chapter===4||chapter===6?10:15;
+let count1=chapter===1?0:chapter===2||chapter===8?1:chapter===3?5:3;
+let count2=chapter===1?0:chapter===2||chapter===8?4:chapter===3?16:12;
+let count3=chapter===1?0:chapter===2||chapter===8?1:chapter===3?5:3;
     if(!boss){
 if(stage===1 || stage===2 || stage===10 || stage===11 || stage===17 || stage===18 || stage===24 || stage===25 || stage===31 || stage===32 || stage===38 || stage===39 || stage===46 || stage===47 || stage===55 || stage===56){
 if(frame%spawn1===0 && skillTimer===0){
-
+for(let i=0;i<count;i++){
             let a=Math.atan2(
                 player.y-e.y,
                 player.x-e.x
@@ -4764,15 +4767,15 @@ if(frame%spawn1===0 && skillTimer===0){
                     vy:Math.sin(a)*2,
                     r:3
                 });
-
+}
 }
 }
 if(stage===3 || stage===4 || stage===12 || stage===13 || stage===19 || stage===20 || stage===26 || stage===27 || stage===33 || stage===34 || stage===40 || stage===41 || stage===48 || stage===49 || stage===57 || stage===58){
 if(frame%spawn2===0 && skillTimer===0){
 
-                for(let i=0;i<4;i++){
+                for(let i=0;i<count2;i++){
 
-                    let a=i*Math.PI*2/4;
+                    let a=i*Math.PI*2/count2;
 
                     enemyBullets.push({
                     x:e.x,
@@ -4783,13 +4786,13 @@ if(frame%spawn2===0 && skillTimer===0){
                     });
 
                 }
-
+}
 }
 }
 if(stage===5 || stage===6 || stage===14 || stage===15 || stage===21 || stage===22 || stage===28 || stage===29 || stage===35 || stage===36 || stage===42 || stage===43 || stage===43.5 || stage===44 || stage===50 || stage===51 || stage===59 || stage===60){
 if(frame%spawn3===0 && skillTimer===0){
-
-                    let a=Math.PI/2;
+for(let i=0;i<count3;i++){
+                    let a=Math.PI*2/count3;
 
                     enemyBullets.push({
                     x:e.x,
@@ -4798,15 +4801,15 @@ if(frame%spawn3===0 && skillTimer===0){
                     vy:Math.sin(a)*2,
                     r:3
                     });
-
+}
 }
 }
 if(stage===7 || stage===8 || stage===15.5 || stage===16 || stage===22.5 || stage===23 || stage===29.5 || stage===30 || stage===36.5 || stage===37 || stage===45 || stage===44.5 || stage===51.5 || stage===52 || stage===53 || stage===54 || stage===60.5 || stage===61){
 if(frame%spawn3===0 && skillTimer===0){
-
+for(let i=0;i<count3;i++){
             let spin=frame*0.15;
 
-                let a=spin+Math.PI/2;
+                let a=spin+Math.PI*2/count3;
 
                 enemyBullets.push({
 
@@ -4819,11 +4822,10 @@ if(frame%spawn3===0 && skillTimer===0){
                     r:3
 
                 });
-
 }
 }
 }
-        // Trúng đạn
+}
         for(let j=bullets.length-1;j>=0;j--){
 
             let b=bullets[j];
