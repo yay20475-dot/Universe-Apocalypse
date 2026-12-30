@@ -1381,7 +1381,7 @@ if(cycle<180){
 
     }
 
-    if(frame%25===0){
+    if(frame%80===0){
 
         for(let i=0;i<18;i++){
 
