@@ -1562,7 +1562,7 @@ if(cycle<180){
                 );
 
             for(let i=-4;i<=4;i++){
-
+if(i===0)return;
                 let a=
                     base+
                     i*0.13;
@@ -1670,15 +1670,15 @@ else if(cycle<360){
 
         if(frame%45===0){
 
-            let gap=Math.floor(Math.random()*8);
+            let gap=Math.floor(Math.random()*4);
 
-            for(let i=0;i<8;i++){
+            for(let i=0;i<4;i++){
 
                 if(i===gap) continue;
 
                 enemyBullets.push({
 
-                    x:25+i*50,
+                    x:50+i*100,
                     y:620,
 
                     vx:0,
