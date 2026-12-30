@@ -4804,10 +4804,9 @@ for(let i=-count1;i<=count1;i++){
 }
 if(stage===7 || stage===8 || stage===15.5 || stage===16 || stage===22.5 || stage===23 || stage===29.5 || stage===30 || stage===36.5 || stage===37 || stage===45 || stage===44.5 || stage===51.5 || stage===52 || stage===53 || stage===54 || stage===60.5 || stage===61){
 if(frame%spawn3===0 && skillTimer===0){
-for(let i=0;i<count3;i++){
             let spin=frame*0.15;
-
-                let a=spin+Math.PI*2/count3;
+for(let i=0;i<count3;i++){
+                let a=spin+i*Math.PI*2/count3;
 
                 enemyBullets.push({
 
