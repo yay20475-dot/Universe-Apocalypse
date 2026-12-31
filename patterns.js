@@ -1849,7 +1849,7 @@ fakeMoon=true;
 
                 let a=
                     base+
-                    i*0.1;
+                    i*0.15;
 
                 enemyBullets.push({
 
