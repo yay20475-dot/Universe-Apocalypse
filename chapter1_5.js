@@ -2045,6 +2045,7 @@ function chapter15Lose(){
 
 function chapter15Win(){
     localStorage.setItem("ua_extra1_5","1");
+    localStorage.setItem("ua_stage_1_5","1");
     chapter15Mode=false;
 
     gameOver=true;
@@ -2056,7 +2057,6 @@ function chapter15Win(){
 }
 
 function chapter15ExtraWin(){
-    localStorage.setItem("ua_stage_1_5","1");
     chapter15Mode=false;
 
     gameOver=true;
