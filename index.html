@@ -437,13 +437,15 @@ document.getElementById("extra2Btn");
 extra2Btn.disabled = !extra2Stage;
 const uhmBtn = document.getElementById("uhmBtn");
 uhmBtn.disabled = !uhmUnlocked;
-let chapter6Unlocked = 
-    localStorage.getItem("ua_stage_6") === "1" &&
-    localStorage.getItem("ua_stage_1_5") === "1" &&
-    localStorage.getItem("ua_stage_15") === "1" &&
-    localStorage.getItem("ua_stage_22") === "1" &&
-    localStorage.getItem("ua_stage_29") === "1" &&
-    localStorage.getItem("ua_stage_36") === "1";
+const preChap6Stages = [
+    localStorage.getItem("ua_stage_6"),
+    localStorage.getItem("ua_stage_1_5"),
+    localStorage.getItem("ua_stage_15"),
+    localStorage.getItem("ua_stage_22"),
+    localStorage.getItem("ua_stage_29"),
+    localStorage.getItem("ua_stage_36")
+];
+let chapter6Unlocked = preChap6Stages.filter(status => status === "1").length >= 4;
 document.getElementById("chapter6Btn").disabled = !chapter6Unlocked;
 
 let chapter7Unlocked = localStorage.getItem("ua_stage_44") === "1";
