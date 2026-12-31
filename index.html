@@ -5095,10 +5095,12 @@ if(b.reflectAb){
 
         let baseAngle = window.enukiWaveData.angle;
         let speed = Math.hypot(b.vx, b.vy);
-        let idx1 = b.bulletIdx * 2 - 0.5;
-        let idx2 = b.bulletIdx * 2 + 0.5;
+let idx1 = b.bulletIdx * 2 - 0.75;
+let idx2 = b.bulletIdx * 2 - 0.25;
+let idx3 = b.bulletIdx * 2 + 0.25;
+let idx4 = b.bulletIdx * 2 + 0.75;
 
-        for(let idx of [idx1, idx2]){
+        for(let idx of [idx1, idx2, idx3, idx4]){
             let a = baseAngle + idx * 0.15;
             enemyBullets.push({
                 x: b.x,
