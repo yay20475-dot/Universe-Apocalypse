@@ -1259,8 +1259,6 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.1)?1800:boss.hp<=Math.floor(bo
 
             }
 
-            if(frame%24===0){
-
                 for(let i=0;i<30;i++){
 
                     enemyBullets.push({
@@ -1274,8 +1272,6 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.1)?1800:boss.hp<=Math.floor(bo
                         r:5
 
                     });
-
-                }
 
             }
 
@@ -6885,15 +6881,17 @@ else if(stage===35){
 let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.3)?900:boss.hp<=Math.floor(boss.maxHp*0.6)?600:300);
 
     if(cycle<300){
-        if(frame%40===0){
-            let y=Math.random()*canvas.height;
+        if(frame%15===0){
+            let y=
+                Math.random()*
+                canvas.height;
             for(let i=0;i<30;i++){
                 enemyBullets.push({
-                    x:100-i*15,
+                    x:-i*15,
                     y:y,
-                    vx:3,
+                    vx:5,
                     vy:0,
-                    r:6
+                    r:5
                 });
             }
         }
@@ -12317,12 +12315,9 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.1)?3000:boss.hp<=Math.floor(bo
 
     if(cycle<300){
     if(boss.y>=100 && skillTimer===0){
-
         boss.x=200;
         boss.y=100;
-
 }
-        boss.pattern10Shot=false;
         if(frame%8===0){
 
             let a=
@@ -12381,6 +12376,10 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.1)?3000:boss.hp<=Math.floor(bo
 
     }
     else if(cycle<600){
+    if(boss.y>=100 && skillTimer===0){
+        boss.x=200;
+        boss.y=100;
+}
         if(frame%12===0){
 
             let base=frame*0.045;
@@ -12431,13 +12430,9 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.1)?3000:boss.hp<=Math.floor(bo
 }
     else if(cycle<900){
     if(boss.y>=100 && skillTimer===0){
-
         boss.x=200;
         boss.y=100;
-
 }
-        boss.pattern10Shot=false;
-
         if(frame%5===0){
 
             let a=frame*0.075;
@@ -12539,12 +12534,9 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.1)?3000:boss.hp<=Math.floor(bo
 
     else if(cycle<1200){
     if(boss.y>=100 && skillTimer===0){
-
         boss.x=200;
         boss.y=100;
-
-}
-        boss.pattern10Shot=false;
+    }
         if(frame%35===0){
 
             let side=
@@ -12608,12 +12600,9 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.1)?3000:boss.hp<=Math.floor(bo
 
     else if(cycle<1500){
     if(boss.y>=100 && skillTimer===0){
-
         boss.x=200;
         boss.y=100;
-
-}
-        boss.pattern10Shot=false;
+    }
     if(boss.y>=100){
             let gap=
                 100+
@@ -12688,13 +12677,9 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.1)?3000:boss.hp<=Math.floor(bo
 }
     else if(cycle<1800){
     if(boss.y>=100 && skillTimer===0){
-
         boss.x=200;
         boss.y=100;
-
-}
-        boss.pattern10Shot=false;
-
+    }
 if(frame%1===0){
     let side=Math.floor(Math.random()*3);
     let x,y;
@@ -12778,12 +12763,9 @@ for(let b of enemyBullets){
 
     else if(cycle<2400){
     if(boss.y>=100 && skillTimer===0){
-
         boss.x=200;
         boss.y=100;
-
-}
-        boss.pattern10Shot=false;
+    }
     if(frame%70===0){
 
         for(let i=0;i<4;i++){
@@ -12888,12 +12870,9 @@ for(let b of enemyBullets){
 
 else if(cycle<2700){
     if(boss.y>=100 && skillTimer===0){
-
         boss.x=200;
         boss.y=100;
-
-}
-        boss.pattern10Shot=false;
+    }
     let stopCycle=frame%300;
 
     let timeStopped=
@@ -12937,7 +12916,7 @@ else if(cycle<2700){
                     y:boss.y,
                     vx:Math.cos(a)*4.5,
                     vy:Math.sin(a)*4.5,
-                    r:i%4===0?20:5,
+                    r:5,
                     fast:true
                 });
 
@@ -12989,51 +12968,24 @@ if(b.fast){
         boss.y=canvas.height/2;
     }
 
-    if(cycle>=2700 && !boss.pattern10Shot){
+    if(frame%15===0){
 
-        boss.pattern10Shot=true;
+        let baseAngle=frame*1.35;
 
-        let baseAngle=
-            Math.random()*Math.PI*2;
-
-        for(let i=0;i<50;i++){
+        for(let i=0;i<30;i++){
 
             let angle=
                 baseAngle+
-                i*Math.PI*2/50;
+                i*Math.PI*2/30;
 
-            angle+=
-                (Math.random()<0.5 ? -1 : 1) *
-                (Math.PI/10);
-
-            for(let j=0;j<10;j++){
-
-                let speed=
-                    0.5+
-                    j*0.35;
-
-                let speed2=
-                    2+
-                    j*0.35;
-
-                enemyBullets.push({
-
-                    x:boss.x,
-                    y:boss.y,
-
-                    vx:
-                        Math.cos(angle)*speed,
-
-                    vy:
-                        Math.sin(angle)*speed2,
-
-                    r:4,
-
-                    reverseTimer:120
-
-                });
-
-            }
+            enemyBullets.push({
+                x:boss.x,
+                y:boss.y,
+                vx:Math.cos(angle)*3.5,
+                vy:Math.sin(angle)*3.5,
+                r:5,
+                reverseTimer:120
+            });
 
         }
 
@@ -13052,7 +13004,7 @@ if(b.fast){
                 b.vx=-b.vx;
                 b.vy=-b.vy;
 
-                b.reverseTimer=Infinity;
+                delete b.reverseTimer;
 
             }
 
@@ -13790,7 +13742,6 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.1)?3000:boss.hp<=Math.floor(bo
 
     }
 
-    // Pattern 3: Abyssal Collapse
     else if(cycle<900){
 
         if(frame%30===0){
@@ -13861,7 +13812,6 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.1)?3000:boss.hp<=Math.floor(bo
 
     }
 
-    // Pattern 6: Black Hole Fragments
     else if(cycle<1800){
 
         if(frame%50===0){
@@ -13887,7 +13837,6 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.1)?3000:boss.hp<=Math.floor(bo
 
     }
 
-    // Pattern 7: Crawling Darkness
     else if(cycle<2100){
 
         if(frame%35===0){
@@ -13949,7 +13898,6 @@ let cycle=frame%(boss.hp<=Math.floor(boss.maxHp*0.1)?3000:boss.hp<=Math.floor(bo
 
     }
 
-    // Pattern 9: Dark Pursuit
     else if(cycle<2700){
 
         if(frame%18===0){
