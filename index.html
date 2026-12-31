@@ -438,18 +438,18 @@ extra2Btn.disabled = !extra2Stage;
 const uhmBtn = document.getElementById("uhmBtn");
 uhmBtn.disabled = !uhmUnlocked;
 let chapter6Unlocked = 
-    localStorage.getItem("ua_stage_8") === "1" &&
+    localStorage.getItem("ua_stage_6") === "1" &&
     localStorage.getItem("ua_stage_1_5") === "1" &&
-    localStorage.getItem("ua_stage_16") === "1" &&
-    localStorage.getItem("ua_stage_23") === "1" &&
-    localStorage.getItem("ua_stage_30") === "1" &&
-    localStorage.getItem("ua_stage_37") === "1";
+    localStorage.getItem("ua_stage_15") === "1" &&
+    localStorage.getItem("ua_stage_22") === "1" &&
+    localStorage.getItem("ua_stage_29") === "1" &&
+    localStorage.getItem("ua_stage_36") === "1";
 document.getElementById("chapter6Btn").disabled = !chapter6Unlocked;
 
-let chapter7Unlocked = localStorage.getItem("ua_stage_45") === "1";
+let chapter7Unlocked = localStorage.getItem("ua_stage_44") === "1";
 document.getElementById("chapter7Btn").disabled = !chapter7Unlocked;
 
-let chapter8Unlocked = localStorage.getItem("ua_stage_52") === "1";
+let chapter8Unlocked = localStorage.getItem("ua_stage_51") === "1";
 document.getElementById("chapter8Btn").disabled = !chapter8Unlocked;
 let continueActive=false;
 const player={
@@ -2067,10 +2067,6 @@ if(skillTimer===1){
 
 }
 
-    // =================================
-    // DAMAGE ENEMY
-    // =================================
-
     for(let i=enemies.length-1;i>=0;i--){
 
         let e=enemies[i];
@@ -2100,44 +2096,37 @@ if(!((stage===17 || stage===56) && boss.invulnerable) && !((stage===22 || stage=
 if(boss.hp<=0){
 startBossDialogue(stage,"defeat");
 if(stage===6 && lives===3){
-    localStorage.setItem("ua_extra_" + playableName, "1");
-localStorage.setItem("ua_extra3_Lunemi", "1");
-localStorage.setItem("ua_extra3_Tsukina", "1");
+localStorage.setItem("ua_extra_" + playableName, "1");
+localStorage.setItem("ua_stage_" + stage, "1");
 }
 if(stage===15 && lives===3){
-    localStorage.setItem("ua_extra2_" + playableName, "1");
-localStorage.setItem("ua_extra3_Lunemi", "1");
-localStorage.setItem("ua_extra3_Tsukina", "1");
+localStorage.setItem("ua_extra2_" + playableName, "1");
+localStorage.setItem("ua_stage_" + stage, "1");
 }
 if(stage===22 && lives===3){
-    localStorage.setItem("ua_extra3_" + playableName, "1");
+localStorage.setItem("ua_extra3_" + playableName, "1");
+localStorage.setItem("ua_stage_" + stage, "1");
 localStorage.setItem("ua_extra3_Lunemi", "1");
 localStorage.setItem("ua_extra3_Tsukina", "1");
 }
 if(stage===29 && lives===3){
-    localStorage.setItem("ua_extra4_" + playableName, "1");
-localStorage.setItem("ua_extra3_Lunemi", "1");
-localStorage.setItem("ua_extra3_Tsukina", "1");
+localStorage.setItem("ua_extra4_" + playableName, "1");
+localStorage.setItem("ua_stage_" + stage, "1");
 }
 if(stage===36 && lives===3){
-    localStorage.setItem("ua_extra5_" + playableName, "1");
-localStorage.setItem("ua_extra3_Lunemi", "1");
-localStorage.setItem("ua_extra3_Tsukina", "1");
+localStorage.setItem("ua_extra5_" + playableName, "1");
+localStorage.setItem("ua_stage_" + stage, "1");
 }
 if(stage===44 && lives===3){
-    localStorage.setItem("ua_extra6_" + playableName, "1");
-localStorage.setItem("ua_extra3_Lunemi", "1");
-localStorage.setItem("ua_extra3_Tsukina", "1");
+localStorage.setItem("ua_extra6_" + playableName, "1");
+localStorage.setItem("ua_stage_" + stage, "1");
 }
 if(stage===51 && lives===3){
-    localStorage.setItem("ua_extra7_" + playableName, "1");
-localStorage.setItem("ua_extra3_Lunemi", "1");
-localStorage.setItem("ua_extra3_Tsukina", "1");
+localStorage.setItem("ua_extra7_" + playableName, "1");
+localStorage.setItem("ua_stage_" + stage, "1");
 }
 if(stage===60 && lives===3){
-    localStorage.setItem("ua_extra8_" + playableName, "1");
-localStorage.setItem("ua_extra3_Lunemi", "1");
-localStorage.setItem("ua_extra3_Tsukina", "1");
+localStorage.setItem("ua_extra8_" + playableName, "1");
 }
 if(stage===22.5){
     if(
@@ -2172,13 +2161,13 @@ if(stage===22 && lives===3){
     playable3Unlock=true;
     localStorage.setItem("ua_playable3Unlock","1");
 }
-if(stage===6 || stage===15 || stage===22 || stage===29 || stage===36 || stage===44 || stage===51 || stage===60){
+if((stage===6 || stage===15 || stage===22 || stage===29 || stage===36 || stage===44 || stage===51 || stage===60) && lives===3){
         gameOver=true;
         alert("VICTORY");
 
         return;
 }
-if(stage===43){
+if((stage===6 || stage===15 || stage===22 || stage===29 || stage===36 || stage===43 || stage===44 || stage===51 || stage===60) && lives!==3){
         gameOver=true;
         alert("HALF-VICTORY");
 
@@ -2192,7 +2181,7 @@ if(stage===16){
     playable2Unlock=true;
     localStorage.setItem("ua_playable2Unlock","1");
 }
-if(stage===61){
+if(stage===8 || stage===16 || stage===23 || stage===30 || stage===37 || stage===45 || stage===61){
         gameOver=true;
         alert("EXTRA VICTORY");
 
@@ -2203,12 +2192,6 @@ if(stage===54){
         alert("EXTRA 2 VICTORY");
 
         return;
-}
-if(stage===8 || stage===16 || stage===23 || stage===30 || stage===37 || stage===45){
-localStorage.setItem("ua_stage_" + stage, "1");
-    gameOver=true;
-    alert("EXTRA VICTORY");
-    return;
 }
 if(stage===52){
     localStorage.setItem("ua_stage_52", "1");
@@ -4121,44 +4104,37 @@ if(!(stage===33 && through)){
 if(boss.hp<=0){
 startBossDialogue(stage,"defeat");
 if(stage===6 && lives===3){
-    localStorage.setItem("ua_extra_" + playableName, "1");
-localStorage.setItem("ua_extra3_Lunemi", "1");
-localStorage.setItem("ua_extra3_Tsukina", "1");
+localStorage.setItem("ua_extra_" + playableName, "1");
+localStorage.setItem("ua_stage_" + stage, "1");
 }
 if(stage===15 && lives===3){
-    localStorage.setItem("ua_extra2_" + playableName, "1");
-localStorage.setItem("ua_extra3_Lunemi", "1");
-localStorage.setItem("ua_extra3_Tsukina", "1");
+localStorage.setItem("ua_extra2_" + playableName, "1");
+localStorage.setItem("ua_stage_" + stage, "1");
 }
 if(stage===22 && lives===3){
-    localStorage.setItem("ua_extra3_" + playableName, "1");
+localStorage.setItem("ua_extra3_" + playableName, "1");
+localStorage.setItem("ua_stage_" + stage, "1");
 localStorage.setItem("ua_extra3_Lunemi", "1");
 localStorage.setItem("ua_extra3_Tsukina", "1");
 }
 if(stage===29 && lives===3){
-    localStorage.setItem("ua_extra4_" + playableName, "1");
-localStorage.setItem("ua_extra3_Lunemi", "1");
-localStorage.setItem("ua_extra3_Tsukina", "1");
+localStorage.setItem("ua_extra4_" + playableName, "1");
+localStorage.setItem("ua_stage_" + stage, "1");
 }
 if(stage===36 && lives===3){
-    localStorage.setItem("ua_extra5_" + playableName, "1");
-localStorage.setItem("ua_extra3_Lunemi", "1");
-localStorage.setItem("ua_extra3_Tsukina", "1");
+localStorage.setItem("ua_extra5_" + playableName, "1");
+localStorage.setItem("ua_stage_" + stage, "1");
 }
 if(stage===44 && lives===3){
-    localStorage.setItem("ua_extra6_" + playableName, "1");
-localStorage.setItem("ua_extra3_Lunemi", "1");
-localStorage.setItem("ua_extra3_Tsukina", "1");
+localStorage.setItem("ua_extra6_" + playableName, "1");
+localStorage.setItem("ua_stage_" + stage, "1");
 }
 if(stage===51 && lives===3){
-    localStorage.setItem("ua_extra7_" + playableName, "1");
-localStorage.setItem("ua_extra3_Lunemi", "1");
-localStorage.setItem("ua_extra3_Tsukina", "1");
+localStorage.setItem("ua_extra7_" + playableName, "1");
+localStorage.setItem("ua_stage_" + stage, "1");
 }
 if(stage===60 && lives===3){
-    localStorage.setItem("ua_extra8_" + playableName, "1");
-localStorage.setItem("ua_extra3_Lunemi", "1");
-localStorage.setItem("ua_extra3_Tsukina", "1");
+localStorage.setItem("ua_extra8_" + playableName, "1");
 }
 if(stage===22.5){
     if(
@@ -4193,13 +4169,13 @@ if(stage===22 && lives===3){
     playable3Unlock=true;
     localStorage.setItem("ua_playable3Unlock","1");
 }
-if(stage===6 || stage===15 || stage===22 || stage===29 || stage===36 || stage===44 || stage===51 || stage===60){
+if((stage===6 || stage===15 || stage===22 || stage===29 || stage===36 || stage===44 || stage===51 || stage===60) && lives===3){
         gameOver=true;
         alert("VICTORY");
 
         return;
 }
-if(stage===43){
+if((stage===6 || stage===15 || stage===22 || stage===29 || stage===36 || stage===43 || stage===44 || stage===51 || stage===60) && lives!==3){
         gameOver=true;
         alert("HALF-VICTORY");
 
@@ -4213,7 +4189,7 @@ if(stage===16){
     playable2Unlock=true;
     localStorage.setItem("ua_playable2Unlock","1");
 }
-if(stage===61){
+if(stage===8 || stage===16 || stage===23 || stage===30 || stage===37 || stage===45 || stage===61){
         gameOver=true;
         alert("EXTRA VICTORY");
 
@@ -4224,12 +4200,6 @@ if(stage===54){
         alert("EXTRA 2 VICTORY");
 
         return;
-}
-if(stage===8 || stage===16 || stage===23 || stage===30 || stage===37 || stage===45){
-localStorage.setItem("ua_stage_" + stage, "1");
-    gameOver=true;
-    alert("EXTRA VICTORY");
-    return;
 }
 if(stage===52){
     localStorage.setItem("ua_stage_52", "1");
