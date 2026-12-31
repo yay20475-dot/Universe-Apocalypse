@@ -244,7 +244,8 @@ button:active{
 <div id="menu">
 
     <h1>UNIVERSE APOCALYPSE</h1>
-    <h2 id="chapterTitle" style="color: white; font-size: 18px; margin-top: -20px; margin-bottom: 20px;">CHAPTER 1: HEAVEN JUDGEMENT OF IMPURE EMOTIONS</h2>
+    <h2 id="chapterTitle" style="color: white; font-size: 18px; margin-top: -20px; margin-bottom: 10px;">CHAPTER 1: HEAVEN JUDGEMENT OF IMPURE EMOTIONS</h2>
+    <h3 id="chapterDifficulty" style="color: white; font-size: 14px; margin-top: -10px; margin-bottom: 20px;">DIFFICULTY: EASY - NORMAL</h3>
 
     <div id="chapterSelect">
         <button id="chapter1Btn" class="chapter active">CHAPTER 1</button>
@@ -1526,180 +1527,141 @@ extra2Btn.style.display="none";
 }
 const chapterBtns=document.querySelectorAll(".chapter");
 
-    document.getElementById("chapter1Btn").onclick=()=>{
+const chapterDifficulty = document.getElementById("chapterDifficulty");
 
+document.getElementById("chapter1Btn").onclick=()=>{
     chapter=1;
-
     chapterBtns.forEach(b=>b.classList.remove("active"));
     document.getElementById("chapter1Btn").classList.add("active");
 
     chapterTitle.textContent = "CHAPTER 1: HEAVEN JUDGEMENT OF IMPURE EMOTIONS";
+    chapterDifficulty.textContent = "DIFFICULTY: EASY - NORMAL";
 
     extra2Btn.style.display="none";
     extra2Btn.disabled=true;
     updateCharacterSelect();
     applyCharacterStats();
     updateExtraButton();
-
 };
 
 document.getElementById("chapter1_5Btn").onclick=()=>{
-
     chapter=1.5;
-
     chapterBtns.forEach(b=>b.classList.remove("active"));
     document.getElementById("chapter1_5Btn").classList.add("active");
 
     chapterTitle.textContent = "CHAPTER 1.5: NIGHT DREAM";
+    chapterDifficulty.textContent = "DIFFICULTY: NORMAL";
 
     extra2Btn.style.display="none";
     extra2Btn.disabled=true;
     updateCharacterSelect();
     applyCharacterStats();
     updateExtraButton();
-
 };
 
 document.getElementById("chapter2Btn").onclick=()=>{
-
     chapter=2;
-
     chapterBtns.forEach(b=>b.classList.remove("active"));
     document.getElementById("chapter2Btn").classList.add("active");
 
     chapterTitle.textContent = "CHAPTER 2: TIME CRISIS AND HELL INVADE";
+    chapterDifficulty.textContent = "DIFFICULTY: NORMAL";
 
     extra2Btn.style.display="none";
     extra2Btn.disabled=true;
     updateCharacterSelect();
     applyCharacterStats();
     updateExtraButton();
-
 };
 
 document.getElementById("chapter3Btn").onclick=()=>{
-
     chapter=3;
-
     chapterBtns.forEach(b=>b.classList.remove("active"));
     document.getElementById("chapter3Btn").classList.add("active");
 
     chapterTitle.textContent = "CHAPTER 3: TERROR MOON KINGDOM";
+    chapterDifficulty.textContent = "DIFFICULTY: LUNATIC";
 
     extra2Btn.style.display="none";
     extra2Btn.disabled=true;
     updateCharacterSelect();
     applyCharacterStats();
     updateExtraButton();
-
 };
 
 document.getElementById("chapter4Btn").onclick=()=>{
-
     chapter=4;
-
-    chapterBtns.forEach(b=>
-        b.classList.remove("active")
-    );
-
-    document
-        .getElementById("chapter4Btn")
-        .classList.add("active");
+    chapterBtns.forEach(b=>b.classList.remove("active"));
+    document.getElementById("chapter4Btn").classList.add("active");
 
     chapterTitle.textContent = "CHAPTER 4: OVERLOAD FLOWER GARDEN";
+    chapterDifficulty.textContent = "DIFFICULTY: HARD";
 
     extra2Btn.style.display="none";
     extra2Btn.disabled=true;
     updateCharacterSelect();
     applyCharacterStats();
     updateExtraButton();
-
 };
 
 document.getElementById("chapter5Btn").onclick=()=>{
-
     chapter=5;
-
-    chapterBtns.forEach(b=>
-        b.classList.remove("active")
-    );
-
-    document
-        .getElementById("chapter5Btn")
-        .classList.add("active");
+    chapterBtns.forEach(b=>b.classList.remove("active"));
+    document.getElementById("chapter5Btn").classList.add("active");
 
     chapterTitle.textContent = "CHAPTER 5: OLD SANCTUARY OF HELL";
+    chapterDifficulty.textContent = "DIFFICULTY: HARD - LUNATIC";
 
     extra2Btn.style.display="none";
     extra2Btn.disabled=true;
     updateCharacterSelect();
     applyCharacterStats();
     updateExtraButton();
-
 };
 
 document.getElementById("chapter6Btn").onclick=()=>{
-
     chapter=6;
-
-    chapterBtns.forEach(b=>
-        b.classList.remove("active")
-    );
-
-    document
-        .getElementById("chapter6Btn")
-        .classList.add("active");
+    chapterBtns.forEach(b=>b.classList.remove("active"));
+    document.getElementById("chapter6Btn").classList.add("active");
 
     chapterTitle.textContent = "CHAPTER 6: ETERNITY REVENGE";
+    chapterDifficulty.textContent = "DIFFICULTY: HARD";
 
     extra2Btn.style.display="none";
     extra2Btn.disabled=true;
     updateCharacterSelect();
     applyCharacterStats();
     updateExtraButton();
-
 };
 
 document.getElementById("chapter7Btn").onclick=()=>{
     chapter=7;
-
-    chapterBtns.forEach(b=>
-        b.classList.remove("active")
-    );
-
-    document
-        .getElementById("chapter7Btn")
-        .classList.add("active");
+    chapterBtns.forEach(b=>b.classList.remove("active"));
+    document.getElementById("chapter7Btn").classList.add("active");
 
     chapterTitle.textContent = "CHAPTER 7: DEPLETED OF LIFE";
+    chapterDifficulty.textContent = "DIFFICULTY: HARD - LUNATIC";
 
     extra2Btn.style.display="block";
     extra2Btn.disabled=!extraSUnlocked;
     updateCharacterSelect();
     applyCharacterStats();
     updateExtraButton();
-
 };
 
 document.getElementById("chapter8Btn").onclick=()=>{
     chapter=8;
-
-    chapterBtns.forEach(b=>
-        b.classList.remove("active")
-    );
-
-    document
-        .getElementById("chapter8Btn")
-        .classList.add("active");
+    chapterBtns.forEach(b=>b.classList.remove("active"));
+    document.getElementById("chapter8Btn").classList.add("active");
 
     chapterTitle.textContent = "CHAPTER 8: DEMONIZATION OF DEMON WORLD";
+    chapterDifficulty.textContent = "DIFFICULTY: NORMAL - HARD";
 
     extra2Btn.style.display="none";
     extra2Btn.disabled=true;
     updateCharacterSelect();
     applyCharacterStats();
     updateExtraButton();
-
 };
 let lives = 3;
 let serialDeath=false;
