@@ -4715,12 +4715,12 @@ if(skillTimer===0){
 e.y+=e.speed;
 e.x+=e.vx||0;
 }
-let spawn1=chapter===1?Infinity:chapter===2?200:chapter===3?50:chapter===4||chapter===6?100:chapter===5||chapter===7?75:chapter===8?150:200;
-let spawn2=chapter===1?Infinity:chapter===2?100:chapter===3?25:chapter===4||chapter===6?50:chapter===5||chapter===7?37:chapter===8?75:100;
-let spawn3=chapter===1?Infinity:chapter===2?20:chapter===3?5:chapter===4||chapter===6?10:chapter===5||chapter===7?7:chapter===8?15:20;
-let count1=chapter===1?0:chapter===2||chapter===8?1:chapter===3?2:1;
-let count2=chapter===1?0:chapter===2||chapter===8?4:chapter===3?16:12;
-let count3=chapter===1?0:chapter===2||chapter===8?1:chapter===3?5:3;
+let spawn1=chapter===1?Infinity:chapter===2?200:chapter===3?50:chapter===4||chapter===6?100:chapter===5||chapter===7?75:chapter===8?150:Infinity;
+let spawn2=chapter===1?Infinity:chapter===2?100:chapter===3?25:chapter===4||chapter===6?50:chapter===5||chapter===7?37:chapter===8?75:Infinity;
+let spawn3=chapter===1?Infinity:chapter===2?20:chapter===3?5:chapter===4||chapter===6?10:chapter===5||chapter===7?7:chapter===8?15:Infinity;
+let count1=chapter===1?0:chapter===2||chapter===8?1:chapter===3?5:chapter===4||chapter===5||chapter===6||chapter===7?3:0;
+let count2=chapter===1?0:chapter===2||chapter===8?4:chapter===3?16:chapter===4||chapter===5||chapter===6||chapter===7?12:0;
+let count3=chapter===1?0:chapter===2||chapter===8?1:chapter===3?5:chapter===4||chapter===5||chapter===6||chapter===7?3:0;
     if(!boss){
 if(stage===1 || stage===2 || stage===10 || stage===11 || stage===17 || stage===18 || stage===24 || stage===25 || stage===31 || stage===32 || stage===38 || stage===39 || stage===46 || stage===47 || stage===55 || stage===56){
 if(frame%spawn1===0 && skillTimer===0){
@@ -6809,8 +6809,8 @@ if(playableName==="Renka"){
                 );
 
                 ctx.lineTo(
-                    mizuhimeBoss.x-Math.cos(a)*40,
-                    mizuhimeBoss.y-Math.sin(a)*40
+                    hemorithBoss.x-Math.cos(a)*40,
+                    hemorithBoss.y-Math.sin(a)*40
                 );
 
                 ctx.stroke();
