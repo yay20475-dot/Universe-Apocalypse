@@ -1,6 +1,4 @@
 const renkaPlayableCanvas = document.createElement("canvas");
-renkaPlayableCanvas.width = 32;
-renkaPlayableCanvas.height = 48;
 (function() {
     const rCtx = renkaPlayableCanvas.getContext("2d");
     const p = {
@@ -45,7 +43,8 @@ renkaPlayableCanvas.height = 48;
         ".............khhkhhk............",
         ".............kkkkkkk............"
     ];
-
+    renkaPlayableCanvas.width = Math.max(...sprite.map(row => row.length));
+    renkaPlayableCanvas.height = sprite.length;
     sprite.forEach((row, y) => {
         [...row].forEach((ch, x) => {
             if (p[ch]) {
@@ -57,8 +56,6 @@ renkaPlayableCanvas.height = 48;
 })();
 
 const celeshiraCanvas = document.createElement("canvas");
-celeshiraCanvas.width = 32;
-celeshiraCanvas.height = 48;
 (function() {
     const cCtx = celeshiraCanvas.getContext("2d");
     const p = {
@@ -102,7 +99,8 @@ celeshiraCanvas.height = 48;
         ".......kkk..khhkkhhk............",
         "........k...kkkkkkkk............"
     ];
-
+    celeshiraCanvas.width = Math.max(...sprite.map(row => row.length));
+    celeshiraCanvas.height = sprite.length;
     sprite.forEach((row, y) => {
         [...row].forEach((ch, x) => {
             if (p[ch]) {
@@ -114,8 +112,6 @@ celeshiraCanvas.height = 48;
 })();
 
 const merivellePlayableCanvas = document.createElement("canvas");
-merivellePlayableCanvas.width = 32;
-merivellePlayableCanvas.height = 48;
 (function() {
     const mCtx = merivellePlayableCanvas.getContext("2d");
     const p = {
@@ -160,7 +156,8 @@ merivellePlayableCanvas.height = 48;
                 "kbbhhbbhhbbhhbbhhbbhhbbhhbbhhbbk",
                 "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk"
             ];
-
+    merivellePlayableCanvas.width = Math.max(...sprite.map(row => row.length));
+    merivellePlayableCanvas.height = sprite.length;
     const offsetY = 5;
     sprite.forEach((row, y) => {
         [...row].forEach((ch, x) => {
@@ -173,8 +170,6 @@ merivellePlayableCanvas.height = 48;
 })();
 
 const hikuniCanvas = document.createElement("canvas");
-hikuniCanvas.width = 32;
-hikuniCanvas.height = 48;
 (function() {
     const rCtx = hikuniCanvas.getContext("2d");
 const p = {
@@ -217,7 +212,8 @@ const sprite = [
 "......kkwwwwkkkkkkkkwwwwkk......",
 "........kkkkkkkkkkkkkkkk........"
 ];
-
+    hikuniCanvas.width = Math.max(...sprite.map(row => row.length));
+    hikuniCanvas.height = sprite.length;
     sprite.forEach((row, y) => {
         [...row].forEach((ch, x) => {
             if (p[ch]) {
@@ -229,8 +225,6 @@ const sprite = [
 })();
 
 const akumaboshiCanvas = document.createElement("canvas");
-akumaboshiCanvas.width = 32;
-akumaboshiCanvas.height = 48;
 (function() {
     const rCtx = akumaboshiCanvas.getContext("2d");
     const p = {
@@ -274,7 +268,8 @@ akumaboshiCanvas.height = 48;
         "..kbbbbbbbbbkbbkkbbkbbbbbbbbbk..",
         ".kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk."
     ];
-
+    akumaboshiCanvas.width = Math.max(...sprite.map(row => row.length));
+    akumaboshiCanvas.height = sprite.length;
     sprite.forEach((row, y) => {
         [...row].forEach((ch, x) => {
             if (p[ch]) {
